@@ -7,7 +7,7 @@ const RIDES=Object.freeze([
   ["XXL", "More room for larger groups.", "akigo-xxl.png"],
   ["Pet", "A ride for you and your pet.", "akigo-car-basic.png"],
   ["Executive", "A premium ride for work or special occasions.", "akigo-black-executive.png"],
-  ["Executive SUV", "A premium SUV with extra space.", "akigo-comfort-XL.png"],
+  ["Executive SUV", "A premium SUV with extra space.", "akigo-black-suv.png"],
   ["Courier", "Delivery only. Send packages locally.", "akigo-delivery-box.png"],
   ["Car Seat", "A ride with a car-seat option.", "akigo-comfort-cars.png"],
   ["Airport Express", "An airport-oriented ride option.", "akigo-comfort-car.png"],

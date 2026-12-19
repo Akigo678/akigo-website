@@ -12,7 +12,7 @@ const CATALOG=Object.freeze([
   Object.freeze({"id":"xxl","name":"XXL","image":"akigo-xxl.png","delivery":false}),
   Object.freeze({"id":"pet","name":"Pet","image":"akigo-car-basic.png","delivery":false}),
   Object.freeze({"id":"executive","name":"Executive","image":"akigo-black-executive.png","delivery":false}),
-  Object.freeze({"id":"executiveSUV","name":"Executive SUV","image":"akigo-comfort-XL.png","delivery":false}),
+  Object.freeze({"id":"executiveSUV","name":"Executive SUV","image":"akigo-black-suv.png","delivery":false}),
   Object.freeze({"id":"courier","name":"Courier","image":"akigo-delivery-box.png","delivery":true}),
   Object.freeze({"id":"carSeat","name":"Car Seat","image":"akigo-comfort-cars.png","delivery":false}),
   Object.freeze({"id":"airportExpress","name":"Airport Express","image":"akigo-comfort-car.png","delivery":false}),
