@@ -1,0 +1,278 @@
+.page {
+  --lime: #a6f51a;
+  --paper: #f6f8f5;
+  --muted: #bec8bd;
+  --line: #394138;
+  color: var(--paper);
+  background: #101310;
+  padding-top: 88px;
+}
+
+.container {
+  width: min(calc(100% - 48px), 1200px);
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(26px, 4.5vw, 64px);
+  align-items: center;
+  padding-block: clamp(28px, 3.6vw, 51px) clamp(26px, 3vw, 38px);
+}
+
+.intro {
+  padding-bottom: clamp(18px, 2.4vw, 31px);
+  border-bottom: 1px solid var(--line);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.65rem, 4.5vw, 3.8rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.intro p, .summary, .interest p {
+  margin: .65rem 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.intro p { font-size: clamp(1rem, 1.4vw, 1.125rem); }
+
+.featureCopy { padding-top: clamp(18px, 2vw, 28px); }
+
+.region {
+  margin: 0 0 .55rem;
+  color: var(--lime);
+  font-weight: 700;
+  font-size: .94rem;
+}
+
+.featureCopy h2, .interest h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: url("/images/service-areas/akigo-lake-eola-sedan-pickup.webp") center / cover no-repeat;
+}
+
+.actions, .quickLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions {
+  gap: 4px clamp(12px, 1.7vw, 24px);
+  margin-top: 1.2rem;
+}
+
+.quickLinks {
+  gap: 4px clamp(22px, 6vw, 82px);
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.primary, .secondary, .textLink, .riderLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary, .secondary {
+  border: 1px solid transparent;
+  border-radius: 100px;
+  padding: .75rem 1.12rem;
+}
+
+.primary { color: #0c110a; background: var(--lime); }
+.primary:hover { background: #beff58; }
+.riderLink { color: var(--paper); }
+.textLink, .riderLink:hover { color: var(--lime); }
+.textLink:hover, .riderLink:hover { text-decoration: underline; text-underline-offset: .2em; }
+.page a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+.directoryBand {
+  --surface: #f1f4ef;
+  --ink: #151c15;
+  --detail: #4b594d;
+  --directory-line: #ccd6cb;
+  color: var(--ink);
+  background: var(--surface);
+  color-scheme: light;
+  padding-block: clamp(34px, 5vw, 66px);
+}
+
+.directory { scroll-margin-top: 110px; }
+
+.coveragePlan {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px clamp(20px, 4vw, 56px);
+  margin-bottom: clamp(30px, 4.5vw, 56px);
+  padding-bottom: clamp(24px, 3.5vw, 42px);
+  border-bottom: 1px solid var(--directory-line);
+}
+
+.coverageLabel {
+  margin: 0 0 .45rem;
+  color: #3c6134;
+  font-size: .9rem;
+  font-weight: 720;
+}
+
+.coveragePlan h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.coverageDetails {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--detail);
+  line-height: 1.55;
+}
+
+.directoryHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px clamp(24px, 4vw, 52px);
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.directoryHeader h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.directoryHeader p {
+  max-width: 66ch;
+  margin: .6rem 0 0;
+  color: var(--detail);
+  line-height: 1.55;
+}
+
+.stateSearch {
+  display: grid;
+  flex: 0 1 336px;
+  gap: .38rem;
+  min-width: 0;
+}
+
+.stateSearch label {
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.searchField { position: relative; }
+.searchIcon {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 13px;
+  height: 13px;
+  transform: translateY(-58%);
+  border: 1.5px solid var(--detail);
+  border-radius: 50%;
+}
+.searchIcon::after {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 5px;
+  height: 1.5px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--detail);
+  content: "";
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: .65rem .85rem .65rem 2.55rem;
+  border: 1px solid #778b77;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fbfcfa;
+  font: inherit;
+}
+.searchField input::placeholder { color: var(--detail); opacity: 1; }
+.searchField input:focus-visible { outline: 2px solid #315f27; outline-offset: 3px; }
+
+.results { margin: 0 0 10px; color: var(--detail); }
+.results:empty { margin: 0; }
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(14px, 2.5vw, 28px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.states li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  min-height: 54px;
+  padding: .45rem 0;
+  border-top: 1px solid var(--directory-line);
+  line-height: 1.3;
+}
+.stateCode { color: var(--detail); font-size: .8rem; font-weight: 700; }
+
+.interest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-block: clamp(30px, 5vw, 58px);
+}
+
+.secondary { flex-shrink: 0; color: var(--paper); border-color: #657759; }
+.secondary:hover { border-color: var(--lime); color: var(--lime); }
+
+@media (max-width: 960px) {
+  .states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 32px); }
+  .coveragePlan { grid-template-columns: minmax(0, 1fr); }
+  .directoryHeader { flex-direction: column; align-items: stretch; }
+  .stateSearch { flex: 0 1 auto; }
+  .states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .interest { flex-direction: column; align-items: flex-start; }
+}

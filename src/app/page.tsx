@@ -1,29 +1,16 @@
+import AkiGoHomeServiceDirectory from "./home-service-directory";
+import HomeRidePlanner from "@/components/marketing/HomeRidePlanner";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeDollarSign,
-  CarFront,
-  CreditCard,
-  Headphones,
-  MapPin,
-  PackageCheck,
-  ShieldCheck,
-  Store,
-  WalletCards,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, BadgeDollarSign, CarFront, CreditCard, Headphones, MapPin, PackageCheck, ShieldCheck, Store, WalletCards, Zap } from "lucide-react";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
-import {getPublishedHomepage} from "@/lib/website/homepage";
+import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
+import { getPublishedHomepage } from "@/lib/website/homepage";
 import HeroSlideshow from "@/components/marketing/HeroSlideshow";
 import AnnouncementTicker from "@/components/marketing/AnnouncementTicker";
 import HolidayAtmosphere from "@/components/marketing/HolidayAtmosphere";
 import TechnologyGallery from "@/components/marketing/TechnologyGallery";
+
 
 // Refresh published Website Studio content without requiring a new deployment.
 export const revalidate = 60;
@@ -169,10 +156,7 @@ export default async function Home() {
               </div>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="https://apps.apple.com/us/app/akigo/id6802560351" target="_blank" rel="noopener noreferrer" className={primaryButton}>
-                  {published.primaryButton || "Download AkiGO"}
-                  <ArrowRight size={18} />
-                </a>
+                <a href="/#ride-planner" data-akigo-get-ride="hero" className={primaryButton}>Get Ride <span aria-hidden="true">→</span></a>
 
                 <Link href="#services" className={secondaryButton}>
                   {published.secondaryButton || "Explore the platform"}
@@ -189,62 +173,17 @@ export default async function Home() {
           </div>
         </section>
 
-        <section
-          id="services"
-          className="scroll-mt-24 border-t border-white/[0.06] py-24 sm:py-28"
-        >
-          <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Explore AkiGO
-              </p>
+        {(process.env.NODE_ENV === "production" ||
+          (process.env.NODE_ENV === "development" && !process.env.K_SERVICE &&
+            process.env.AKIGO_WEB_RIDE_LOCAL_PILOT_ENABLED === "1")) && (
+          <HomeRidePlanner browserMapsKey={
+            process.env.NODE_ENV === "development" &&
+            process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY !== process.env.AKIGO_WEB_RIDE_MAPS_SERVER_KEY
+              ? process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY || "" : ""
+          } />
+        )}
 
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                One Platform. More Ways to Move.
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                From everyday rides to local deliveries and business solutions,
-                AkiGO helps you keep moving.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {visibleServices.map(
-                ({ icon: Icon, title, description, href, image, action }) => (
-                  <Link
-                    key={title}
-                    href={href}
-                    className="group overflow-hidden rounded-[1.5rem] border border-white/[0.12] bg-[#111511] transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/55 hover:shadow-[0_18px_55px_rgba(150,237,8,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/9]">
-                      <Image
-                        src={image}
-                        unoptimized
-                        alt={`${title} with AkiGO`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition duration-700 group-hover:scale-[1.045] motion-reduce:transition-none"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111511]/50 via-transparent to-transparent" />
-                      <div className="absolute left-5 top-5 grid size-12 place-items-center rounded-full border border-[#96ed08]/55 bg-black/65 text-[#96ed08] backdrop-blur-sm">
-                        <Icon size={22} strokeWidth={1.9} />
-                      </div>
-                    </div>
-                    <div className="p-6 sm:p-7">
-                      <h3 className="font-display text-2xl font-bold text-white">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-white/65">{description}</p>
-                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
-                        {action}
-                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-                      </span>
-                    </div>
-                  </Link>
-                ),
-              )}
-            </div>
-          </div>
-        </section>
+        <AkiGoHomeServiceDirectory />
 
         <section className="border-t border-white/[0.06] bg-[#080d06] py-12 sm:py-16">
           <div className="site-container">

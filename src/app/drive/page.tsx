@@ -19,12 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 
-import {
-  LaunchListForm,
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
 import { getPublishedHomepage } from "@/lib/website/homepage";
 
 export const revalidate = 60;
@@ -203,10 +198,7 @@ export default async function DrivePage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <a href="#driver-waitlist" className={primaryButton}>
-                  Join the driver waitlist
-                  <ArrowRight size={18} />
-                </a>
+                <a href="https://apps.apple.com/us/app/akigo-driver/id6802773874" data-akigo-driver-download="hero" className={primaryButton}>Download AkiGO Driver <span aria-hidden="true">→</span></a>
 
                 <Link href="/driver-requirements" className={secondaryButton}>
                   Driver Requirements
@@ -710,20 +702,12 @@ export default async function DrivePage() {
                     Drive with AkiGO
                   </p>
 
-                  <h2 className="font-display mt-2 text-2xl font-bold">
-                    Join the driver waitlist.
-                  </h2>
+                  <h2 className="font-display mt-2 text-2xl font-bold">Get the AkiGO Driver app.</h2>
 
-                  <p className="mt-2 text-sm leading-6 text-white/48">
-                    Receive onboarding information, launch-market updates, and
-                    driver availability notices.
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-white/48">Download the iPhone app to start driver onboarding.</p>
                 </div>
 
-                <LaunchListForm
-                  source="drive_page"
-                  buttonLabel="Join the Driver Waitlist"
-                />
+                <a href="https://apps.apple.com/us/app/akigo-driver/id6802773874" data-akigo-driver-download="section" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#96ed08] px-6 py-3 text-center font-bold text-[#10170a] hover:bg-[#b0fb36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:w-fit">Download AkiGO Driver <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>

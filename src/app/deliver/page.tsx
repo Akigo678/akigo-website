@@ -27,6 +27,7 @@ import {
   secondaryButton,
 } from "@/components/marketing";
 import {getPublishedHomepage} from "@/lib/website/homepage";
+import AkiGoDeliveryPhotoCards from "./delivery-photo-cards";
 
 export const revalidate = 60;
 
@@ -242,28 +243,7 @@ export default async function DeliverPage() {
             </div>
 
             <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {deliveryTypes.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
-                >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
-                    </div>
-
-                    <h3 className="font-display mt-8 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                    <div className="mt-7 h-px w-full bg-gradient-to-r from-[#96ed08]/25 to-transparent" />
-                  </div>
-                </article>
-              ))}
+              <AkiGoDeliveryPhotoCards items={deliveryTypes} />
             </div>
           </div>
         </section>

@@ -1,0 +1,135 @@
+:host {
+  display:block;
+  min-width:0;
+  color:#f3f6ee;
+  --showcase-lime:#a1f21a;
+  font-family:inherit;
+}
+*,*::before,*::after { box-sizing:border-box; }
+.ride-showcase[hidden] { display:none; }
+.ride-showcase {
+  width:min(100%,1180px);
+  margin:0 auto;
+  padding:0 0 clamp(30px,4.5vw,60px);
+}
+.ride-showcase-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px 24px;
+  margin-bottom:20px;
+}
+.ride-showcase-head h2 {
+  margin:0;
+  font-size:clamp(24px,3.2vw,39px);
+  line-height:1.12;
+  font-weight:820;
+  letter-spacing:-.043em;
+}
+.ride-showcase-actions,.ride-showcase-nav { display:flex; align-items:center; gap:10px; }
+.ride-showcase-actions { gap:16px; justify-content:space-between; }
+.all-rides {
+  color:var(--showcase-lime);
+  font-size:14px;
+  font-weight:680;
+  padding-block:9px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.all-rides:hover { text-decoration:underline; text-underline-offset:4px; }
+.all-rides span { margin-inline-start:3px; }
+.ride-showcase-nav button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid #41533a;
+  border-radius:12px;
+  background:#1a2318;
+  color:var(--showcase-lime);
+  font:inherit;
+  font-size:21px;
+  line-height:1;
+  cursor:pointer;
+}
+.ride-showcase-nav button:hover:not(:disabled) { background:#293b1f; }
+.ride-showcase-nav button:disabled { color:#81917b; border-color:#293328; background:#131913; cursor:default; }
+.ride-track {
+  display:grid;
+  grid-auto-flow:column;
+  --ride-edge-gap:clamp(16px,2vw,32px);
+  grid-auto-columns:clamp(210px,17vw,284px);
+  gap:14px;
+  width:var(--ride-rail-width,100%);
+  margin:0;
+  margin-left:var(--ride-rail-offset,0px);
+  padding:0 var(--ride-edge-gap) 9px;
+  scroll-padding-inline:var(--ride-edge-gap);
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  scrollbar-color:#485c41 transparent;
+  list-style:none;
+}
+.ride-showcase-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border-radius:14px;
+  border:1px solid #2b3528;
+  background:#151b15;
+  scroll-snap-align:start;
+}
+.ride-vehicle-frame {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  height:clamp(100px,12vw,143px);
+  padding:10px 13px;
+  background:radial-gradient(ellipse at 55% 70%,#293b20 0%,#1a2518 35%,#111611 77%);
+}
+.ride-vehicle-frame img { width:100%; height:100%; min-width:0; min-height:0; max-height:100%; object-fit:contain; }
+.ride-showcase-copy { padding:14px 14px 17px; }
+.ride-showcase-copy h3 { margin:0 0 5px; font-size:17px; line-height:1.21; font-weight:760; }
+.ride-showcase-copy p { margin:0; color:#bbc7b9; font-size:13px; line-height:1.42; }
+:where(button,a,.ride-track):focus-visible { outline:2px solid var(--showcase-lime); outline-offset:3px; }
+@media (max-width:900px) {
+  .ride-track { grid-auto-columns:clamp(185px,28vw,235px); }
+}
+@media (max-width:620px) {
+  .ride-showcase { padding-inline:8px; }
+  .ride-showcase-head { gap:10px; margin-bottom:14px; }
+  .ride-showcase-actions { width:100%; gap:10px; }
+  .ride-track { grid-auto-columns:minmax(158px, 58%); gap:10px; --ride-edge-gap:12px; }
+  .ride-showcase-copy { padding:12px; }
+}
+
+/* The option is a single link, with a clear action and a visible keyboard focus state. */
+.ride-open {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-width:0;
+  color:inherit;
+  text-decoration:none;
+  border-radius:inherit;
+}
+.ride-open:focus-visible { outline-offset:-3px; }
+.ride-showcase-card:hover,.ride-showcase-card:focus-within { border-color:#61774e; }
+.ride-open .ride-showcase-copy { display:flex; flex:1; flex-direction:column; }
+.rider-open-label {
+  display:block;
+  margin-top:auto;
+  padding-top:10px;
+  color:var(--showcase-lime);
+  font-size:13px;
+  font-weight:720;
+}
+.ride-open:hover .rider-open-label,.ride-open:focus-visible .rider-open-label {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}

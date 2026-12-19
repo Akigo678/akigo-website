@@ -1,0 +1,210 @@
+/* Desktop workspace: trip details, fare list, and a viewport-fitted route map. */
+.options{--route-panel-top:105px;--route-panel-gap:18px}
+.route-layout{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"heading" "details" "map" "choices";
+  gap:14px;
+  align-items:start;
+}
+.route-layout .ride-heading{grid-area:heading;min-width:0}
+.route-layout .choices{grid-area:choices;min-width:0}
+.ride-heading .title-row{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:8px 14px;margin:0;
+}
+.ride-heading .title-row h1{margin:0;font-size:clamp(30px,3.25vw,48px);line-height:1.08}
+.view-catalog{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border:1px solid #496639;border-radius:9px;background:#151e11;
+  color:var(--lime);font-size:14px;font-weight:750;cursor:pointer;
+}
+.view-catalog:hover{background:#24331c}
+
+.route-layout .trip{
+  grid-area:map;min-width:0;align-self:start;
+  padding:0;border:0;background:transparent;border-radius:16px;
+}
+.route-layout .trip .map{
+  width:100%;height:clamp(215px,36vh,290px);height:clamp(215px,36svh,290px);
+  min-height:0;margin:0;border-radius:15px;overflow:hidden;
+  border:1px solid #33432d;background:#162018;
+}
+.route-layout .map-status{
+  margin:0;border:1px solid #303a2d;border-radius:12px;
+  background:#131914;padding:12px 14px;
+}
+.route-details{
+  grid-area:details;min-width:0;padding:13px 16px;
+  border:1px solid #303a2d;border-radius:13px;background:#111612;
+}
+.route-details h2{font-size:17px;line-height:1.25;margin:0}
+.route-details .distance{margin:10px 0 0;padding-top:9px}
+.route-layout .catalog-list{grid-template-columns:minmax(0,1fr)}
+
+@media (min-width:980px){
+  .options{
+    --route-page-width:min(1880px,calc(100vw - clamp(52px,7vw,144px)));
+    width:var(--route-page-width);max-width:none;
+    margin-inline-start:calc((100% - var(--route-page-width))/2);
+  }
+  .route-layout{
+    grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);
+    grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-areas:"heading map" "details map" "choices map";
+    column-gap:clamp(20px,2vw,35px);row-gap:14px;
+  }
+  .route-details .stops{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .route-details .stops li:first-child::after{display:none}
+}
+@media (min-width:1200px){
+  .route-layout{
+    grid-template-columns:minmax(192px,.66fr) minmax(0,1.36fr) minmax(305px,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    grid-template-areas:"details heading map" "details choices map";
+    column-gap:clamp(22px,2vw,36px);
+  }
+  .route-details{align-self:start;padding:16px}
+  .route-details .stops{grid-template-columns:minmax(0,1fr)}
+  .route-details .stops li:first-child::after{display:block}
+}
+@media (min-width:980px) and (min-height:540px){
+  .route-layout .trip{position:sticky;top:var(--route-panel-top)}
+  .route-layout .trip .map{height:var(--route-visible-height,calc(100vh - 175px))}
+  @supports (height: 100svh){
+    .route-layout .trip .map{height:var(--route-visible-height,calc(100svh - 175px))}
+  }
+}
+
+/* Route editing belongs with the addresses. */
+.route-summary-heading{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:4px 10px;margin-bottom:9px;
+}
+.route-edit:not([hidden]){
+  display:inline-flex;align-items:center;min-height:36px;padding:0 4px;
+  color:var(--lime,#a4ee24);text-decoration:underline;text-underline-offset:3px;
+  font-size:13px;line-height:1.25;font-weight:650;
+}
+.route-edit:hover{color:#c5fa76}
+.route-edit:focus-visible,.ride-footer .rider:focus-visible{
+  outline:2px solid var(--lime,#a4ee24);outline-offset:3px;border-radius:5px;
+}
+.ride-heading .plan-trip{margin-top:6px}
+
+/* Consistent rows for trip quotes and catalog-only options. */
+.ride-scroll{
+  --ride-thumb:clamp(70px,13vw,126px);
+  min-width:0;
+}
+.ride-scroll:focus-visible{outline:2px solid var(--lime,#a4ee24);outline-offset:-2px;border-radius:12px}
+.ride-scroll .cards,.ride-scroll .catalog-list{gap:8px}
+.ride-scroll :is(.ride-card,.catalog-card){
+  display:grid;grid-template-columns:var(--ride-thumb) minmax(0,1fr) max-content;
+  align-items:center;gap:clamp(8px,1.25vw,15px);padding:10px 13px;min-height:82px;
+  box-sizing:border-box;
+  background:#121713;border:1px solid #2b342a;border-radius:12px;
+}
+.ride-scroll .car{
+  grid-area:1 / 1;display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;max-width:none;
+}
+.ride-scroll .car-detail{grid-area:1 / 2;min-width:0}
+.ride-scroll .car-detail h3{
+  font-size:clamp(15px,1.45vw,19px);line-height:1.2;
+  margin:0;overflow-wrap:anywhere;
+}
+.ride-scroll .seats{
+  margin:4px 0 0;font-size:13px;line-height:1.3;color:#bec9bb;
+}
+.ride-scroll .price{grid-area:1 / 3;justify-self:end;text-align:right;min-width:0}
+.ride-scroll .price strong{
+  font-size:clamp(16px,2vw,25px);line-height:1.1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ride-scroll .price span{font-size:12px;line-height:1.25;margin-top:4px}
+@media (max-width:430px){
+  .ride-scroll{--ride-thumb:clamp(51px,17vw,70px)}
+  .ride-scroll :is(.ride-card,.catalog-card){padding-inline:9px;gap:7px;min-height:72px}
+  .ride-scroll .price span{font-size:11px}
+}
+
+/* Booking stays in Rider; the bar is outside the scrolling cards. */
+.ride-footer:not([hidden]){
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;
+  padding:8px 12px;margin-top:5px;
+  border:1px solid #2b342a;border-radius:12px;background:#121713;
+}
+.ride-footer .rider{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;min-height:44px;margin:0;padding:0 14px;
+  border-radius:9px;background:var(--lime,#a4ee24);color:#0a0e08;
+  font-size:14px;font-weight:750;text-decoration:none;
+}
+.ride-footer .rider:hover{background:#c1f65e}
+.ride-footer .fine{
+  flex:1 1 180px;margin:0;min-width:0;
+  color:#bec9bb;font-size:13px;line-height:1.4;
+}
+@media (min-width:980px) and (min-height:620px){
+  .options{
+    margin-block-start:0;
+    padding-block-start:clamp(12px,1.4vh,18px);
+  }
+  .route-layout{row-gap:10px}
+  .route-layout .choices{
+    display:flex;flex-direction:column;box-sizing:border-box;
+    height:var(--fare-pane-height,calc(100vh - 230px));
+    min-height:0;
+  }
+  .ride-scroll{
+    flex:1 1 auto;min-height:0;
+    overflow-y:auto;overscroll-behavior-y:contain;
+    scrollbar-width:thin;scrollbar-color:#516347 transparent;scrollbar-gutter:stable;
+    padding:0 5px 6px 0;
+  }
+  .ride-footer{flex:0 0 auto}
+}
+
+/* A normal radio group makes the whole row selectable by mouse, touch, or keyboard. */
+.request-cards{
+  min-inline-size:0;padding:0;margin:0;border:0;
+}
+.request-cards[hidden]{display:none}
+.request-cards:not([hidden]){display:block}
+.request-cards .sr-only,.selectable-ride .ride-radio{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.ride-scroll .quote-list{display:grid;gap:8px}
+.ride-scroll .selectable-ride{
+  position:relative;cursor:pointer;
+}
+.ride-scroll .ride-hit{
+  position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer;
+}
+.ride-scroll .selectable-ride:hover{border-color:#637859;background:#182017}
+.ride-scroll .selectable-ride:has(.ride-radio:checked){
+  border-color:var(--lime,#a4ee24);background:#1a2914;
+  box-shadow:inset 3px 0 0 var(--lime,#a4ee24);
+}
+.ride-scroll .selectable-ride:has(.ride-radio:focus-visible){
+  outline:2px solid var(--lime,#a4ee24);outline-offset:-4px;
+}
+.ride-footer .request-ride{
+  border:1px solid transparent;font-family:inherit;cursor:pointer;text-align:center;
+  max-inline-size:100%;white-space:normal;
+}
+.ride-footer .request-ride:disabled{
+  background:#242e23;color:#aab7a8;border-color:#354134;cursor:default;
+}
+.ride-footer .request-store{
+  margin-inline-start:5px;color:var(--lime,#a4ee24);text-underline-offset:3px;
+}
+.ride-footer .request-store:focus-visible{
+  outline:2px solid var(--lime,#a4ee24);outline-offset:3px;
+}
+
+/* Long trips keep the custom-quote link in the same pinned action bar. */
+.ride-footer :is(.request-ride,.request-store,.custom-quote)[hidden]{display:none}
+.ride-footer .custom-quote{
+  flex:0 1 auto;max-inline-size:100%;white-space:normal;text-align:center;
+}
