@@ -1,3 +1,4 @@
+import HomeRideGuide from "@/components/marketing/HomeRideGuide";
 import AkiGoHomeServiceDirectory from "./home-service-directory";
 import HomeRidePlanner from "@/components/marketing/HomeRidePlanner";
 import Image from "next/image";
@@ -183,6 +184,7 @@ export default async function Home() {
           } />
         )}
 
+        <HomeRideGuide />
         <AkiGoHomeServiceDirectory />
 
         <section className="border-t border-white/[0.06] bg-[#080d06] py-12 sm:py-16">
