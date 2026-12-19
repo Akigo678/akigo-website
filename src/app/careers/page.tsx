@@ -12,6 +12,7 @@ import {
 
 import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
 import CareerInterestForm from "./CareerInterestForm";
+import AkiGoOpenPositions from "./open-positions";
 
 const fields = [
   {
@@ -81,6 +82,7 @@ export default function CareersPage() {
             </div>
           </div>
         </section>
+        <AkiGoOpenPositions />
 
         <section className="border-t border-white/10 py-20 sm:py-24">
           <div className="site-container">

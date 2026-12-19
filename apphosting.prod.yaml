@@ -1,0 +1,10 @@
+env:
+  - variable: CAREERS_TURNSTILE_SECRET
+    secret: CAREERS_TURNSTILE_SECRET
+    availability: [RUNTIME]
+  - variable: CAREERS_GMAIL_APP_PASSWORD
+    secret: CAREERS_GMAIL_APP_PASSWORD
+    availability: [RUNTIME]
+  - variable: CAREERS_FORM_ENABLED
+    value: "false"
+    availability: [RUNTIME]
