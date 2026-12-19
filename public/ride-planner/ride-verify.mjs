@@ -32,7 +32,7 @@ function loadWidget() {
   return scriptLoad;
 }
 
-function verification(api, siteKey, holder, signal) {
+function verification(api, siteKey, holder, signal, action = "ride_estimate") {
   return new Promise((resolve, reject) => {
     if (signal.aborted) return reject(new Error("verification_unavailable"));
     const container = document.createElement("div");
@@ -55,7 +55,7 @@ function verification(api, siteKey, holder, signal) {
     }
     try {
       widget = api.render(container, {
-        sitekey: siteKey, action: "ride_estimate", appearance: "interaction-only",
+        sitekey: siteKey, action, appearance: "interaction-only",
         callback: token => finish(null, token),
         "error-callback": canceled,
         "expired-callback": canceled,
@@ -64,6 +64,11 @@ function verification(api, siteKey, holder, signal) {
       if (finished && widget != null) api.remove(widget);
     } catch { canceled(); }
   });
+}
+
+export async function getAddressVerification(siteKey, holder, signal) {
+  const api = await loadWidget();
+  return verification(api, siteKey, holder, signal, "ride_autocomplete");
 }
 
 export async function fetchProtectedEstimate({ draft, holder, onStatus, signal }) {

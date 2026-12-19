@@ -14,3 +14,6 @@ env:
   - variable: AKIGO_WEB_RIDE_PUBLIC_ENABLED
     value: "true"
     availability: [RUNTIME]
+  - variable: AKIGO_WEB_RIDE_PUBLIC_AUTOCOMPLETE_ENABLED
+    value: "true"
+    availability: [RUNTIME]

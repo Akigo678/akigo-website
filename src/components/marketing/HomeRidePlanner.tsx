@@ -43,7 +43,7 @@ export default function HomeRidePlanner({ autocomplete = false, browserMapsKey =
     element.append(planner);
     const script = document.createElement("script");
     script.type = "module";
-    script.src = "/ride-planner/planner.mjs?v=public-estimates-2";
+    script.src = "/ride-planner/planner.mjs?v=address-1";
     let fallback: HTMLAnchorElement | undefined;
     script.onerror = () => {
       if (planner.isConnected) {

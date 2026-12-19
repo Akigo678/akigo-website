@@ -56,14 +56,15 @@ export async function readPublicEstimate(request: Request) {
   }
 }
 
-export async function verifyWebsiteEstimate(secret: string, verification: string, hostname: string) {
+export async function verifyWebsiteEstimate(secret: string, verification: string, hostname: string,
+  action: "ride_estimate" | "ride_autocomplete" = ACTION) {
   const result = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST", body: new URLSearchParams({ secret, response: verification }),
     cache: "no-store", redirect: "error", signal: AbortSignal.timeout(4000),
   });
   if (!result.ok) throw new Error("Verification unavailable");
   const value = await result.json();
-  return value?.success === true && value.hostname === hostname && value.action === ACTION;
+  return value?.success === true && value.hostname === hostname && value.action === action;
 }
 
 function readWindow(row: Record<string, unknown>, now: number, period: number) {

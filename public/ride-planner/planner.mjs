@@ -1,3 +1,4 @@
+import { createAddressLookup } from "./address-suggestions.mjs?v=1";
 const SVG = (path) => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
 const icons = {
   pickup: SVG('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/>'),
@@ -121,7 +122,7 @@ function routePath(value) {
   return path.length>=2?path:[];
 }
 class AkiGoRidePlanner extends HTMLElement {
-  disconnectedCallback() { this.restoreEvents?.abort(); }
+  disconnectedCallback() { this.restoreEvents?.abort(); this.addressLookup?.dispose(); }
 
   connectedCallback() {
     if (this.shadowRoot) return;
@@ -159,6 +160,7 @@ class AkiGoRidePlanner extends HTMLElement {
             <button class="price-button" type="submit"><span>See prices</span>${icons.arrow}</button>
           </div>
           <p class="error" id="planner-error" role="alert" hidden></p>
+          ${publicPlanner ? '<p class="preview-note">No suggestion? Enter the full street address, city, and state.</p>' : ""}
           <div class="planner-links">
             ${!demo && window.location.pathname === "/" ? '<a class="long-link" href="/service-areas" data-home-service-areas>See service areas <span aria-hidden="true">→</span></a>' : ""}
             <a class="long-link" href="${demo ? "https://akigo.org" : ""}/long-distance-quote#quote-form">Request a long-distance quote ${icons.arrow}</a>
@@ -189,6 +191,14 @@ class AkiGoRidePlanner extends HTMLElement {
       </div>
       <div class="outcome" tabindex="-1" aria-labelledby="planner-outcome" hidden><h3 id="planner-outcome"></h3><p></p><a class="long-link">Request a long-distance quote ${icons.arrow}</a></div>`;
     root.append(section);
+    let addressLookup;
+    if (publicPlanner) {
+      const addressVerification = newNode("div", "address-verification");
+      addressVerification.hidden = true;
+      section.querySelector("form").after(addressVerification);
+      addressLookup = createAddressLookup(addressVerification);
+      this.addressLookup = addressLookup;
+    }
     if (!demo && window.location.pathname === "/") {
       // The homepage showcase never blocks the planner or the shared map helpers.
       void import("./home-ride-showcase.mjs?v=5")
@@ -342,14 +352,17 @@ class AkiGoRidePlanner extends HTMLElement {
             paint(demoPlaces.filter((place) => place.toLowerCase().includes(value.toLowerCase())));
             return;
           }
-          if (publicPlanner) {
-            paint(pilotMatches(value), "pilot");
-            return;
-          }
           const controller = new AbortController();
-          const deadline = setTimeout(() => controller.abort(), 5000);
+          const deadline = addressLookup ? null : setTimeout(() => controller.abort(), 5000);
           request = controller;
           try {
+            if (addressLookup) {
+              const suggestions = await addressLookup.suggest(value, controller.signal);
+              if (request !== controller || controller.signal.aborted || clean(input.value) !== value ||
+                  root.activeElement !== input) return;
+              paint(suggestions.filter((s) => typeof s === "string" && s.length <= 180).slice(0,5), "google");
+              return;
+            }
             const response = pilot
               ? await fetch("/api/ride-estimates/autocomplete", {
                   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({input:value}),
@@ -366,11 +379,14 @@ class AkiGoRidePlanner extends HTMLElement {
             paint(payload.suggestions.filter((s) => typeof s === "string" && s.length <= 180).slice(0,5),"google");
           } catch {
             if (request === controller && clean(input.value) === value && root.activeElement === input) {
-              if (pilot) paint(pilotMatches(value),"pilot");
-              else status.textContent="Suggestions unavailable. You can still type an address.";
+              if (pilot || addressLookup) {
+                const local = pilotMatches(value);
+                if (local.length) paint(local, "pilot");
+                else status.textContent = "Suggestions unavailable. Type the full address, city, and state.";
+              } else status.textContent="Suggestions unavailable. You can still type an address.";
             }
           } finally { clearTimeout(deadline); if (request === controller) request = undefined; }
-        }, 260);
+        }, addressLookup ? 500 : 260);
       });
       input.addEventListener("blur", hide);
       input.addEventListener("keydown", (event) => {
