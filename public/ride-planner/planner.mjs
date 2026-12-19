@@ -129,8 +129,6 @@ class AkiGoRidePlanner extends HTMLElement {
     const pilot = this.hasAttribute("local-pilot") && !demo;
     const publicPlanner = this.hasAttribute("public-planner") && !demo;
     const opensRideOptions = pilot || publicPlanner;
-    const hero = !demo && this.hasAttribute("home-hero") && window.location.pathname === "/";
-    const priceLabel = hero ? "See ride prices" : "See prices";
     const browserKey = this.getAttribute("browser-maps-key") ?? "";
     const host = this;
     // Make homepage ride links land on the planner, even on same-page navigation.
@@ -149,12 +147,6 @@ class AkiGoRidePlanner extends HTMLElement {
       css.href = "/ride-planner/planner.css";
       root.append(css);
     }
-    if (hero) {
-      const heroCss = newNode("link");
-      heroCss.rel = "stylesheet";
-      heroCss.href = "/ride-planner/hero-planner.css?v=1";
-      root.append(heroCss);
-    }
     const section = newNode("section", "planner");
     section.setAttribute("aria-label", "Plan a ride with AkiGO");
     section.innerHTML = `
@@ -164,7 +156,7 @@ class AkiGoRidePlanner extends HTMLElement {
           <div class="fields">
             ${fieldHTML("pickup","Pickup location","Pickup location")}
             ${fieldHTML("dropoff","Drop-off location","Drop-off location")}
-            <button class="price-button" type="submit"><span>${priceLabel}</span>${icons.arrow}</button>
+            <button class="price-button" type="submit"><span>See prices</span>${icons.arrow}</button>
           </div>
           <p class="error" id="planner-error" role="alert" hidden></p>
           <div class="planner-links">
@@ -201,9 +193,7 @@ class AkiGoRidePlanner extends HTMLElement {
       // The homepage showcase never blocks the planner or the shared map helpers.
       void import("./home-ride-showcase.mjs?v=5")
         .then(({mountHomeRideShowcase}) => {
-          if (!host.isConnected) return;
-          const target = hero ? document.getElementById("akigo-home-ride-types") : root;
-          if (target) mountHomeRideShowcase(target);
+          if (host.isConnected) mountHomeRideShowcase(root);
         })
         .catch(() => {});
     }
@@ -263,7 +253,7 @@ class AkiGoRidePlanner extends HTMLElement {
       activeRequest?.abort();
       activeRequest = undefined;
       button.disabled = false;
-      buttonText.textContent = priceLabel;
+      buttonText.textContent = "See prices";
       results.hidden = outcome.hidden = true;
       errorText("");
       clearMap();
@@ -510,7 +500,7 @@ class AkiGoRidePlanner extends HTMLElement {
           window.location.assign("/ride-options");
         } catch {
           button.disabled=false;
-          buttonText.textContent=priceLabel;
+          buttonText.textContent="See prices";
           errorText("Couldn’t open ride options. Allow this site to use temporary tab storage and try again.");
         }
         return;
@@ -554,7 +544,7 @@ class AkiGoRidePlanner extends HTMLElement {
         if (activeRequest === controller) {
           activeRequest = undefined;
           button.disabled = false;
-          buttonText.textContent = priceLabel;
+          buttonText.textContent = "See prices";
         }
       }
     });

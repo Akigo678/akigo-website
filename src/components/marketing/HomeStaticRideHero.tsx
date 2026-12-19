@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import styles from "./home-static-ride-hero.module.css";
 
 const benefits = [
@@ -8,7 +7,7 @@ const benefits = [
   { label: "Support", mark: "?" },
 ] as const;
 
-export default function HomeStaticRideHero({ children }: { children: ReactNode }) {
+export default function HomeStaticRideHero() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="akigo-home-hero-title">
@@ -23,13 +22,15 @@ export default function HomeStaticRideHero({ children }: { children: ReactNode }
             decoding="async"
           />
         </figure>
-        <div className={`site-container ${styles.container}`}>
-          <div className={styles.headingGroup}>
+        <div className="site-container">
+          <div className={styles.copy}>
             <h1 id="akigo-home-hero-title" className="font-display">
               Rides and delivery, <span>made simple.</span>
             </h1>
-            <div className={styles.panel}>
-              {children}
+            <div className={styles.actions}>
+              <a className={styles.primary} href="#ride-planner">
+                Plan a ride <span aria-hidden="true">↓</span>
+              </a>
               <a className={styles.deliveryLink} href="/deliver">
                 Explore delivery <span aria-hidden="true">→</span>
               </a>
@@ -44,7 +45,6 @@ export default function HomeStaticRideHero({ children }: { children: ReactNode }
           ))}
         </ul>
       </div>
-      <div id="akigo-home-ride-types" />
     </>
   );
 }

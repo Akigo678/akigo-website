@@ -109,17 +109,17 @@ export default async function Home() {
   return (
     <MarketingLayout>
       <main className="bg-[#050505]">
-        <HomeStaticRideHero>
-          {(process.env.NODE_ENV === "production" ||
-            (process.env.NODE_ENV === "development" && !process.env.K_SERVICE &&
-              process.env.AKIGO_WEB_RIDE_LOCAL_PILOT_ENABLED === "1")) && (
-            <HomeRidePlanner hero browserMapsKey={
-              process.env.NODE_ENV === "development" &&
-              process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY !== process.env.AKIGO_WEB_RIDE_MAPS_SERVER_KEY
-                ? process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY || "" : ""
-            } />
-          )}
-        </HomeStaticRideHero>
+        <HomeStaticRideHero />
+
+        {(process.env.NODE_ENV === "production" ||
+          (process.env.NODE_ENV === "development" && !process.env.K_SERVICE &&
+            process.env.AKIGO_WEB_RIDE_LOCAL_PILOT_ENABLED === "1")) && (
+          <HomeRidePlanner browserMapsKey={
+            process.env.NODE_ENV === "development" &&
+            process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY !== process.env.AKIGO_WEB_RIDE_MAPS_SERVER_KEY
+              ? process.env.NEXT_PUBLIC_AKIGO_WEB_MAPS_BROWSER_KEY || "" : ""
+          } />
+        )}
 
         <HomeRideGuide />
         <AkiGoHomeServiceDirectory />
