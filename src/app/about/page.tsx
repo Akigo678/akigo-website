@@ -322,83 +322,94 @@ export default function AboutPage() {
         </section>
 
         {/* COMPANY PROFILE */}
-        <section className="border-t border-white/[0.06] bg-[#080a06] py-16 sm:py-20">
+        <section aria-labelledby="about-company-title" className="border-t border-white/[0.07] bg-[#050505] py-12 sm:py-16">
           <div className="site-container">
-            <div className="grid gap-9 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">Who we are</p>
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Rooted in Orlando. Built for local communities.
-                </h2>
-                <p className="mt-5 max-w-xl leading-7 text-white/65">
-                  AkiGO Technologies LLC is developing a connected rideshare and
-                  delivery platform, starting with a focus on Orlando, Florida.
-                  Our goal is to make transportation and local delivery easier
-                  to navigate for individuals, drivers, and businesses.
-                </p>
+            <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0b0e0c]">
+              <div className="relative isolate bg-[#070c0b]">
+                <div className="relative aspect-[2/1] sm:aspect-[5/2] lg:absolute lg:inset-0 lg:aspect-auto">
+                  <Image
+                    src="/images/about-profile/orlando.webp"
+                    alt="The Orlando skyline and Lake Eola fountain at dusk."
+                    width={1240}
+                    height={620}
+                    unoptimized
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover object-[center_73%]"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,#070c0b,transparent_32%)] lg:bg-[linear-gradient(90deg,#060b0a_0%,rgba(6,11,10,0.96)_24%,rgba(6,11,10,0.90)_43%,rgba(6,11,10,0.69)_52%,transparent_69%)]" />
+                </div>
+                <div className="relative px-6 pb-8 pt-2 sm:px-10 sm:pb-10 lg:flex lg:min-h-[360px] lg:flex-col lg:justify-center lg:py-12 xl:min-h-[398px] xl:px-12">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#96ed08]">Who we are</p>
+                  <h2 id="about-company-title" className="font-display mt-4 text-balance text-[clamp(2rem,3.8vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.05em] text-white">
+                    Rooted in <span className="text-[#96ed08]">Orlando.</span>
+                    <span className="block">Built for local communities.</span>
+                  </h2>
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 lg:max-w-[46%] xl:text-lg xl:leading-relaxed">
+                    AkiGO brings rides and local delivery together in one app. We design it around everyday needs, from getting to an early shift to sending flowers across town.
+                  </p>
+                </div>
               </div>
-              <dl className="grid gap-4 sm:grid-cols-3">
+              <dl className="grid gap-5 border-t border-white/10 px-6 py-6 sm:grid-cols-[1fr_0.9fr_1.6fr] sm:gap-0 sm:px-10 sm:py-7 xl:px-12">
                 {companyDetails.map(({ label, value }) => (
-                  <div key={label} className="rounded-2xl border border-white/10 bg-black/35 p-5">
-                    <dt className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#96ed08]">{label}</dt>
-                    <dd className="mt-3 text-base font-bold leading-6 text-white">{value}</dd>
+                  <div key={label} className="sm:border-l sm:border-white/15 sm:px-5 sm:first:border-0 sm:first:pl-0 sm:last:pr-0 lg:px-8">
+                    <dt className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">{label}</dt>
+                    <dd className="mt-1.5 text-base font-semibold leading-snug text-white">{value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-          </div>
-        </section>
 
-        {/* MISSION + VISION */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <Target size={28} />
+            {/* MISSION + VISION */}
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+              <article className="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0b0e0c] sm:grid-cols-[1fr_40%]">
+                <div className="self-center p-6 lg:self-start xl:p-8">
+                  <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.17em] text-[#96ed08]">
+                    <Target size={20} aria-hidden="true" /> Our mission
+                  </p>
+                  <h3 className="font-display mt-4 text-balance text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-white">
+                    Make everyday trips easier.
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-white/75">
+                    We help riders compare fares and give drivers and couriers the details they need before they accept a trip.
+                  </p>
                 </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                  Our mission
-                </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                  Make local movement clearer, more connected, and more useful.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  AkiGO’s mission is to build practical mobility and delivery
-                  technology that supports riders, drivers, couriers,
-                  businesses, and local communities.
-                </p>
-              </div>
-            </article>
-
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <Compass size={28} />
+                <div className="relative row-start-1 aspect-[1.5] sm:col-start-2 sm:aspect-auto sm:min-h-[240px]">
+                  <Image
+                    src="/images/about-profile/mission.webp"
+                    alt="A driver greets a rider through the window of his parked car."
+                    width={620}
+                    height={620}
+                    unoptimized
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover object-[center_42%]"
+                  />
                 </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                  Our vision
-                </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                  One trusted platform for everyday local mobility.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  The long-term vision is a connected platform where people and
-                  organizations can coordinate rides, delivery, driver
-                  opportunities, and business logistics in one ecosystem.
-                </p>
-              </div>
-            </article>
+              </article>
+              <article className="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0b0e0c] sm:grid-cols-[1fr_40%]">
+                <div className="self-center p-6 lg:self-start xl:p-8">
+                  <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.17em] text-[#96ed08]">
+                    <Compass size={20} aria-hidden="true" /> Our vision
+                  </p>
+                  <h3 className="font-display mt-4 text-balance text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-white">
+                    More opportunity close to home.
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-white/75">
+                    We want local shops to reach more customers and couriers to find work that fits their day.
+                  </p>
+                </div>
+                <div className="relative row-start-1 aspect-[1.5] sm:col-start-2 sm:aspect-auto sm:min-h-[240px]">
+                  <Image
+                    src="/images/about-profile/vision.webp"
+                    alt="A neighborhood florist hands a bouquet to a courier."
+                    width={620}
+                    height={620}
+                    unoptimized
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover object-[center_23%]"
+                  />
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
