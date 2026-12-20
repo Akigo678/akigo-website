@@ -4,7 +4,6 @@ import {
   BadgeCheck,
   Banknote,
   CalendarClock,
-  CarFront,
   Check,
   FileCheck2,
   Headphones,
@@ -12,7 +11,6 @@ import {
   Navigation,
   Route,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   WalletCards,
   Zap,
@@ -52,25 +50,25 @@ const driverBenefits = [
 const onboardingSteps = [
   {
     number: "01",
-    icon: Smartphone,
+    image: "create-profile.webp",
     title: "Create your profile",
     text: "Provide your contact information and set up your AkiGO Driver account.",
   },
   {
     number: "02",
-    icon: FileCheck2,
+    image: "submit-documents.webp",
     title: "Submit your documents",
     text: "Upload the required driver, vehicle, insurance, and eligibility documents.",
   },
   {
     number: "03",
-    icon: BadgeCheck,
+    image: "complete-review.webp",
     title: "Complete review",
     text: "AkiGO reviews your information and confirms whether your account is ready.",
   },
   {
     number: "04",
-    icon: CarFront,
+    image: "start-driving.webp",
     title: "Start driving",
     text: "Go online when your market is active and begin receiving eligible trip offers.",
   },
@@ -358,24 +356,24 @@ export default async function DrivePage() {
             </div>
 
             <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {onboardingSteps.map(({ number, icon: Icon, title, text }) => (
-                <article
-                  key={number}
-                  className="relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <span className="font-display text-5xl font-extrabold text-white/[0.05]">
-                    {number}
-                  </span>
-
-                  <div className="mt-[-0.75rem] grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                    <Icon size={22} />
+              {onboardingSteps.map(({ number, image, title, text }) => (
+                <article key={number} className={driverJourneyPhotos.card}>
+                  {/* These WebP photos illustrate the steps described in the adjacent text. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/images/driver-onboarding-photos/${image}`}
+                    alt=""
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    decoding="async"
+                    className={driverJourneyPhotos.image}
+                  />
+                  <span className={driverJourneyPhotos.number}>{number}</span>
+                  <div className={driverJourneyPhotos.copy}>
+                    <h3 className="font-display">{title}</h3>
+                    <p>{text}</p>
                   </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
                 </article>
               ))}
             </div>
