@@ -1,146 +1,163 @@
 .section {
   --lime: #96ed08;
   --ink: #f4f6f1;
-  --muted: #b5c0b2;
+  --muted: #b7c2b3;
   scroll-margin-top: 7rem;
-  padding-block: clamp(3.75rem, 7vw, 6rem);
+  padding-block: clamp(3.4rem, 6.7vw, 6rem);
   border-block: 1px solid #ffffff12;
-  background: radial-gradient(ellipse at 20% 0%, #182511 0, transparent 62%), #090d09;
+  background: radial-gradient(ellipse at 20% 0%, #182511 0, transparent 65%), #090d09;
   color: var(--ink);
 }
-.header { margin-block-end: clamp(1.6rem, 3vw, 2.65rem); }
+.header { margin-block-end: clamp(1.3rem, 2.4vw, 1.95rem); }
 .header h2 { margin: 0; font-size: clamp(2.45rem, 6vw, 4.5rem); line-height: 1; font-weight: 850; letter-spacing: -.06em; }
 .header h2 span { color: var(--lime); }
-.header p { margin: .8rem 0 0; max-width: 43ch; color: var(--muted); line-height: 1.55; font-size: clamp(.98rem, 1.45vw, 1.12rem); }
+.header p { margin: .85rem 0 0; max-width: 48ch; color: var(--muted); line-height: 1.55; font-size: clamp(.98rem, 1.45vw, 1.12rem); }
+
+.filters {
+  display: flex;
+  gap: .6rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: .22rem .22rem .85rem;
+  margin-block-end: 1.2rem;
+  border-bottom: 1px solid #354633;
+}
+.filters button {
+  flex: 0 0 auto;
+  min-height: 2.7rem;
+  padding: .35rem .92rem;
+  border: 1px solid #455840;
+  border-radius: .72rem;
+  background: #171f15;
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 775;
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #12190b; }
+.filters button:not([aria-pressed="true"]):hover { border-color: #a0bf86; }
+
 .explorer { display: grid; gap: 1rem; }
 .panel, .mapPanel {
   min-width: 0;
   overflow: hidden;
   border: 1px solid #354231;
-  border-radius: 1.3rem;
+  border-radius: 1.18rem;
   background: #101710;
 }
-.cityPhoto {
-  height: clamp(7.5rem, 13vw, 10.75rem);
-  background: #202f20 url("/images/home-orlando/orlando-lakefront.webp") center 54% / cover no-repeat;
-  border-bottom: 1px solid #354231;
-}
-.controlArea { padding: 1rem; }
-.filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
-.filters button, .places button {
-  color: var(--ink);
-  cursor: pointer;
-}
-.filters button {
-  min-height: 2.5rem;
-  padding: .32rem .71rem;
-  border: 1px solid #475940;
-  border-radius: 2rem;
-  background: #1a2418;
-  font-size: .82rem;
-  font-weight: 750;
-}
-.filters button[aria-pressed="true"] { color: #11190a; background: var(--lime); border-color: var(--lime); }
-.places { display: grid; gap: .53rem; list-style: none; padding: 0; margin: 0; }
-.places button {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: .8rem;
-  text-align: start;
-  border: 1px solid #32402f;
-  border-radius: .86rem;
-  padding: .73rem .81rem;
-  background: #151f14;
-}
-.places button:not([aria-pressed="true"]):hover, .filters button:not([aria-pressed="true"]):hover { border-color: #8ba882; }
-.places strong { display: block; font-weight: 775; font-size: .96rem; line-height: 1.23; }
-.places small { display: block; color: var(--muted); font-size: .8rem; margin-top: .23rem; }
-.mapPanel { display: flex; flex-direction: column; }
-.destination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.14rem; }
-.destinationCopy { min-width: 0; }
-.destination h3 { margin: 0 0 .28rem; font-size: 1.22rem; line-height: 1.22; font-weight: 800; overflow-wrap: anywhere; }
-.destination p, .status { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
-.destination .note { margin-top: .4rem; }
-.actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
-.actions a, .actions button { display: inline-flex; align-items: center; gap: .5rem; font-size: .89rem; min-height: 2.75rem; font-weight: 780; }
-.actions a, .status a { color: #b8f77a; text-underline-offset: .2rem; text-decoration: underline; }
-.primary { border: 1px solid var(--lime); border-radius: .75rem; background: var(--lime); color: #11190a; cursor: pointer; padding: .5rem .8rem; }
-.primary:hover { background: #b1f94b; }
-.status:not(:empty) { padding: 0 1.14rem 1.05rem; }
-.explorer :is(button, a, iframe):focus-visible { outline: 2px solid #e2ffce; outline-offset: 3px; }
-@media (min-width: 56rem) {
-  .explorer { grid-template-columns: minmax(18rem, 4fr) minmax(0, 7fr); }
-  .controlArea, .destination { padding: 1.25rem; }
-}
-@media (max-width: 30rem) {
-  .section { scroll-margin-top: 5.5rem; }
-  .destination { align-items: flex-start; flex-direction: column; }
-}
-
+.controlArea { padding: .9rem; }
+.listHeading { margin: .13rem .32rem .67rem; font-size: .98rem; font-weight: 780; line-height: 1.25; }
 .places {
-  max-height: 17.4rem;
+  display: grid;
+  gap: .52rem;
+  min-width: 0;
+  max-height: 30rem;
+  list-style: none;
+  align-content: start;
+  margin: 0;
+  padding: .22rem .3rem .22rem .22rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: #6a8854 #182317;
-  padding: .22rem .27rem .22rem .22rem;
-  align-content: start;
 }
-
 .placeRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: .32rem;
+  gap: .25rem;
   min-width: 0;
   border: 1px solid #34442f;
   background: #151f14;
-  border-radius: .86rem;
+  border-radius: .77rem;
 }
-
 .placeRow[data-selected="true"] { border-color: #85bd47; background: #22311a; }
-.places .placeName { min-width: 0; border: 0; background: transparent; padding: .68rem .72rem; }
-.places .placeName:hover { color: #d4f9b8; }
-.places .go {
+.placeName, .go { cursor: pointer; }
+.placeName {
+  min-width: 0;
+  text-align: start;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  padding: .68rem .69rem;
+}
+.placeName:hover { color: #d4f9b8; }
+.placeName strong, .placeName small { display: block; overflow-wrap: anywhere; }
+.placeName strong { font-size: .93rem; line-height: 1.2; font-weight: 780; }
+.placeName small { color: var(--muted); font-size: .78rem; margin-top: .24rem; }
+.go {
   display: inline-flex;
-  width: auto;
   align-items: center;
   justify-content: center;
-  gap: .3rem;
-  min-height: 2.55rem;
-  margin: .34rem .42rem .34rem 0;
-  padding: .25rem .58rem;
-  border-radius: .55rem;
-  border-color: #527041;
+  gap: .25rem;
+  min-height: 2.5rem;
+  margin: .32rem .42rem .32rem 0;
+  padding: .24rem .56rem;
+  border: 1px solid #527041;
+  border-radius: .54rem;
   background: #263922;
   color: #c5f5a7;
-  font-size: .82rem;
+  font-size: .81rem;
   font-weight: 800;
 }
+.go:hover { color: #0d1707; background: var(--lime); border-color: var(--lime); }
 
-.places .go:hover { color: #0d1707; background: var(--lime); border-color: var(--lime); }
-.mapShell { position: relative; flex: 1; min-height: clamp(19.25rem, 33vw, 28.25rem); background: #dfe8da; }
+.mapPanel { display: flex; flex-direction: column; }
+.mapShell { position: relative; flex: 1; min-height: clamp(19rem, 35vw, 32.5rem); background: #dfe8da; }
 .mapCanvas, .mapFallback { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .mapCanvas[data-ready="false"] { visibility: hidden; }
 .mapLoading { position: absolute; inset: 0; display: grid; place-items: center; color: #233820; margin: 0; }
-.mapCanvas :global(.akigo-orlando-pin) {
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #20381b;
-  box-shadow: 0 1px 5px #17221894;
-}
-.mapCanvas :global(.akigo-orlando-pin)::after {
-  position: absolute;
-  inset: 5px;
-  content: "";
-  border-radius: 50%;
-  background: #b2ef76;
-}
-.mapCanvas :global(.akigo-orlando-pin-active) { background: #5b891d; outline: 3px solid #96ed08; outline-offset: 1px; }
+.mapCanvas :global(.akigo-orlando-pin) { border: 2px solid white; border-radius: 50%; background: #20381b; box-shadow: 0 1px 5px #17221894; }
+.mapCanvas :global(.akigo-orlando-pin)::after { position: absolute; inset: 5px; content: ""; border-radius: 50%; background: #b2ef76; }
+.mapCanvas :global(.akigo-orlando-pin-active) { background: #5b891d; outline: 3px solid var(--lime); outline-offset: 1px; }
 .mapCanvas :global(.akigo-orlando-pin-active)::after { background: #ffffff; }
 .mapCanvas :global(.akigo-orlando-pin):focus-visible { outline: 3px solid #102b9b; outline-offset: 3px; }
+.destination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem; padding: 1rem; }
+.destinationCopy { min-width: 0; flex: 1 1 14ch; }
+.destination h3 { margin: 0 0 .26rem; font-size: 1.14rem; font-weight: 800; line-height: 1.23; overflow-wrap: anywhere; }
+.destination p, .status { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.5; }
+.destination .note { margin-top: .4rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .62rem; }
+.actions :is(a, button) { display: inline-flex; min-height: 2.7rem; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 780; }
+.actions a, .status a { color: #b8f77a; text-underline-offset: .2rem; text-decoration: underline; }
+.primary { border: 1px solid var(--lime); border-radius: .7rem; background: var(--lime); color: #11190a; cursor: pointer; padding: .42rem .69rem; }
+.primary:hover { background: #b1f94b; }
+.status:not(:empty) { padding: 0 1rem 1rem; }
 
-@media (max-width: 55.99rem) {
-  .places { max-height: 15rem; }
+.guides { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.guide {
+  display: block;
+  color: inherit;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid #354231;
+  background: #151e13;
+  border-radius: .94rem;
+}
+.guide:hover { border-color: #88b75f; }
+.guidePhoto { height: auto; aspect-ratio: 2.1 / 1; background: #233522 center center / cover no-repeat; border-bottom: 1px solid #354231; }
+.airportPhoto { background-image: url("/images/home-orlando/orlando-airport-arrivals.webp"); background-position: center 53%; }
+.cityPhoto { background-image: url("/images/home-orlando/orlando-lakefront.webp"); background-position: center 54%; }
+.guideCopy { padding: .8rem .85rem .92rem; }
+.guideCopy h3 { margin: 0 0 .35rem; font-size: 1.04rem; font-weight: 790; line-height: 1.25; }
+.guideCopy > span { color: #c0f28f; font-size: .83rem; font-weight: 680; line-height: 1.3; }
+.section :is(button, a, iframe):focus-visible { outline: 2px solid #e2ffce; outline-offset: 2px; }
+
+@media (min-width: 47.5rem) {
+  .explorer { grid-template-columns: minmax(14rem,.87fr) minmax(0,1.4fr); }
+  .guides { grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 68rem) {
+  .explorer { grid-template-columns: minmax(12.75rem, .90fr) minmax(20rem, 1.55fr) minmax(11rem, .8fr); }
+  .guides { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+  .panel, .mapPanel { min-height: 34rem; }
+}
+@media (max-width: 47.49rem) {
+  .places { max-height: 16rem; }
+}
+@media (max-width: 30rem) {
+  .section { scroll-margin-top: 5.5rem; }
+  .destination { align-items: flex-start; flex-direction: column; }
+  .destinationCopy { flex: auto; }
 }

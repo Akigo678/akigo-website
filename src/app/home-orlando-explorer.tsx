@@ -26,18 +26,18 @@ export default function HomeOrlandoExplorer() {
           <h2 id="explore-orlando-title" className="font-display">Explore <span>Orlando</span></h2>
           <p>Pick a destination, see where it is, and use it as the drop-off for your ride.</p>
         </header>
+        <div className={styles.filters} role="group" aria-label="Destination categories">
+          {destinations.map((category, index) => (
+            <button type="button" key={category.name} aria-pressed={group === index}
+              onClick={() => { if (group !== index) { selectGroup(index); changePlace(category.places[0].id); } }}>
+              {category.name}
+            </button>
+          ))}
+        </div>
         <div className={styles.explorer}>
           <div className={styles.panel}>
-            <div className={styles.cityPhoto} aria-hidden="true" />
             <div className={styles.controlArea}>
-              <div className={styles.filters} role="group" aria-label="Destination categories">
-                {destinations.map((category, index) => (
-                  <button type="button" key={category.name} aria-pressed={group === index}
-                    onClick={() => { if (group !== index) { selectGroup(index); changePlace(category.places[0].id); } }}>
-                    {category.name}
-                  </button>
-                ))}
-              </div>
+              <h3 className={styles.listHeading}>{destinations[group].name}</h3>
               <ul key={group} className={styles.places} aria-label={`${destinations[group].name} destinations`}>
                 {places.map(destination => (
                   <li key={destination.id} className={styles.placeRow} data-selected={destination.id === place.id}>
@@ -73,6 +73,24 @@ export default function HomeOrlandoExplorer() {
               {status === "unavailable" && <>The website planner is unavailable. Enter this address in <a href="/download">AkiGO Rider</a>.</>}
             </div>
           </div>
+
+          <aside className={styles.guides} aria-label="Orlando trip tips">
+            <a className={styles.guide} href="https://www.flymco.com/ground-transportation/ride-share/"
+              target="_blank" rel="noopener noreferrer">
+              <div aria-hidden="true" className={`${styles.guidePhoto} ${styles.airportPhoto}`} />
+              <div className={styles.guideCopy}>
+                <h3>Orlando airport pickup &amp; drop-off</h3>
+                <span>Check MCO terminal guidance <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            <a className={styles.guide} href="/ride">
+              <div aria-hidden="true" className={`${styles.guidePhoto} ${styles.cityPhoto}`} />
+              <div className={styles.guideCopy}>
+                <h3>Getting around Orlando</h3>
+                <span>Explore AkiGO rides <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </aside>
         </div>
       </div>
     </section>
