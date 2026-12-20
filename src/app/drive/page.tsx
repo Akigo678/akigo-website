@@ -603,7 +603,7 @@ export default async function DrivePage() {
                 {/* The decorative photo is already optimized as a local WebP. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/drive-safety/driver-safety.webp"
+                  src="/images/drive-safety/driver-safety.webp?v=2"
                   alt=""
                   width={1254}
                   height={1254}
