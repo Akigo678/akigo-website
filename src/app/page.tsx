@@ -13,6 +13,7 @@ import HolidayAtmosphere from "@/components/marketing/HolidayAtmosphere";
 import TechnologyGallery from "@/components/marketing/TechnologyGallery";
 import HomeTechnologyPhotoCard from "./home-technology-photo-card";
 import withStraightAppPhone from "./home-app-phone-image";
+import HomeOrlandoExplorer from "./home-orlando-explorer";
 
 
 // Refresh published Website Studio content without requiring a new deployment.
@@ -124,6 +125,7 @@ export default async function Home() {
         )}
 
         <HomeRideGuide />
+        <HomeOrlandoExplorer />
         <AkiGoHomeServiceDirectory />
 
         <section className="border-t border-white/[0.06] bg-[#080d06] py-12 sm:py-16">
