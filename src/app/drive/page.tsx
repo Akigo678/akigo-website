@@ -543,10 +543,10 @@ export default async function DrivePage() {
         {/* SAFETY + EARNINGS */}
         <section className="border-t border-white/[0.06] py-20 sm:py-24">
           <div className="site-container grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
+            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] flex flex-col pt-8">
               <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
 
-              <div className="relative">
+              <div className="relative px-8">
                 <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
                   <ShieldCheck size={29} />
                 </div>
@@ -590,6 +590,27 @@ export default async function DrivePage() {
                   Explore driver safety
                   <ArrowRight size={17} />
                 </Link>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none relative aspect-square w-full overflow-hidden sm:aspect-[5/4] lg:aspect-auto lg:min-h-64 lg:grow"
+                style={{
+                  WebkitMaskImage: "linear-gradient(to bottom, transparent, black 20%)",
+                  maskImage: "linear-gradient(to bottom, transparent, black 20%)",
+                }}
+              >
+                {/* The decorative photo is already optimized as a local WebP. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/drive-safety/driver-safety.webp"
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-[57%_50%]"
+                />
               </div>
             </article>
 
