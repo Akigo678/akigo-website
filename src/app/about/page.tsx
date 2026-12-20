@@ -166,150 +166,63 @@ export default function AboutPage() {
   return (
     <MarketingLayout>
       <main className="bg-[#050505]">
-        {/* The approved wide-screen artwork is shown at its original proportions.
-            The navigation remains live in MarketingLayout; interactive hotspots
-            preserve the hero's two calls to action. */}
-        <section className="hidden pt-[88px] xl:block" aria-label="About AkiGO introduction">
-          <div className="relative aspect-[1560/913] w-full overflow-hidden bg-[#050505] [container-type:inline-size]">
-            <Image
-              src="/images/about/akigo-about-hero.png"
-              alt=""
-              width={1560}
-              height={1008}
-              priority
-              unoptimized
-              sizes="100vw"
-              className="pointer-events-none absolute left-0 top-[-10.405%] h-auto w-full max-w-none select-none"
-            />
-            {/* Cover the rasterized copy; all visible copy below is real HTML text. */}
-            <div className="pointer-events-none absolute inset-0 bg-black/20" />
-
-            <div className="absolute left-[3.9%] top-[6.2%] flex items-center gap-[1cqw] text-[1.1cqw] font-bold uppercase tracking-[.26em] text-[#96ed08]">
-              <span className="size-[.8cqw] rounded-full bg-[#96ed08]" />
-              About AkiGO
-            </div>
-            <h1 className="font-display absolute left-[3.9%] top-[11.8%] text-[4.55cqw] font-extrabold leading-[1.07] tracking-[-.055em] text-white">
-              Moving people.
-              <br />
-              Connecting
-              <br />
-              <span className="text-[#96ed08]">communities.</span>
-            </h1>
-            <p className="absolute left-[4%] top-[38.5%] max-w-[35%] text-[1.53cqw] leading-[1.38] text-white/85">
-              AkiGO brings rides, deliveries, drivers, and local businesses together through one connected platform.
-            </p>
-            <div className="absolute left-[3.9%] top-[52.9%] flex h-[6.4%] items-stretch gap-[1cqw] text-[1.15cqw] font-bold">
-              <Link href="/ride" className="flex w-[14.75cqw] items-center justify-center rounded-full bg-[#96ed08] text-black transition-colors hover:bg-[#b1ff32] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white">
-                Explore AkiGO
-              </Link>
-              <Link href="/partners" className="flex w-[15.65cqw] items-center justify-center rounded-full border border-white bg-black/35 text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08]">
-                Partner with us
-              </Link>
+        <section className="bg-[#050505] pt-[88px]" aria-label="About AkiGO introduction">
+          <div className="mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-[31%_11%_58%]">
+            <div className="relative min-w-0 self-center lg:col-start-2 lg:col-end-4 lg:row-start-1">
+              <Image
+                src="/images/about/akigo-about-pickup.webp"
+                alt="An AkiGO driver helps a rider load her suitcase into an SUV."
+                width={1536}
+                height={1024}
+                priority
+                unoptimized
+                className="block h-auto w-full"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#050505,transparent_24%)] lg:bg-[linear-gradient(90deg,#050505_0%,rgba(5,5,5,.9)_8%,rgba(5,5,5,.6)_18%,transparent_36%)]"
+              />
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 h-[27.7%] bg-[#030904] px-[3.9%]">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_44%_100%,rgba(82,137,8,.18),transparent_55%)]" />
-              <div className="relative h-px bg-white/35" />
-              <div className="relative grid grid-cols-4 gap-[3cqw] pt-[3.1cqw]">
-                {[
-                  { icon: CarFront, title: "Rides", text: "Reliable, convenient rides across your city." },
-                  { icon: Users, title: "Driver opportunities", text: "Flexible earning opportunities with the support you deserve." },
-                  { icon: PackageCheck, title: "Local delivery", text: "Fast, dependable delivery for people and businesses nearby." },
-                  { icon: Store, title: "Business solutions", text: "Mobility and delivery tools to help local businesses grow." },
-                ].map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="min-w-0 border-r border-white/20 pr-[2cqw] last:border-r-0">
-                    <Icon className="h-[2.8cqw] w-[2.8cqw] text-[#96ed08]" strokeWidth={1.8} />
-                    <h2 className="mt-[.8cqw] text-[1.7cqw] font-bold leading-tight text-white">{title}</h2>
-                    <p className="mt-[.6cqw] max-w-[21cqw] text-[1.28cqw] leading-[1.35] text-white/80">{text}</p>
-                  </div>
-                ))}
+            <div className="relative min-w-0 self-center px-5 pb-10 pt-4 sm:px-10 sm:pb-14 lg:col-start-1 lg:col-end-3 lg:row-start-1 lg:py-9 lg:pl-[min(5vw,96px)] lg:pr-0">
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.23em] text-[#96ed08] xl:text-sm">
+                <span aria-hidden="true" className="size-2 rounded-full bg-[#96ed08]" />
+                About AkiGO
+              </p>
+              <h1 className="font-display mt-5 text-[clamp(2.25rem,11vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.055em] text-white lg:text-[clamp(3rem,4.85vw,5.8rem)]">
+                Moving people.
+                <br />
+                Connecting
+                <br />
+                <span className="text-[#96ed08]">communities.</span>
+              </h1>
+              <p className="mt-5 max-w-[32rem] text-base leading-relaxed text-white/80 xl:mt-6 xl:text-lg 2xl:text-xl">
+                AkiGO brings rides, deliveries, drivers, and local businesses
+                together through one connected platform.
+              </p>
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap xl:mt-9 xl:gap-4">
+                <Link href="/ride" className={`${primaryButton} max-sm:px-2 max-sm:text-sm`}>
+                  Explore AkiGO
+                </Link>
+                <Link href="/partners" className={`${secondaryButton} max-sm:px-2 max-sm:text-sm`}>
+                  Partner with us
+                </Link>
               </div>
             </div>
           </div>
-        </section>
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px] xl:hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(150,237,8,0.09),transparent_42%)]" />
-          <div className="relative mx-auto max-w-[1860px] px-6 pb-14 pt-8 sm:px-10">
-            <div className="relative">
-              <div className="pointer-events-none relative mb-10 aspect-[16/10] overflow-hidden rounded-[2rem] sm:aspect-[16/8]">
-                <Image
-                  src="/images/about/akigo-about-hero.png"
-                  alt="An AkiGO driver welcoming a passenger beside a black SUV in Orlando"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 70vw"
-                  className="object-cover object-[55%_center]"
-                />
-                <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(5,5,5,.45)_0%,transparent_33%)] lg:block" />
-                {/* Restrained green glass ribbon, following the image's left edge. */}
-                <svg
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 hidden h-full w-[24%] lg:block"
-                  viewBox="0 0 280 700"
-                  preserveAspectRatio="none"
-                >
-                  <defs>
-                    <linearGradient id="aboutGreenCurve" x1="0" x2="1" y1="0" y2="0">
-                      <stop offset="0" stopColor="#96ED08" stopOpacity="0.04" />
-                      <stop offset="0.48" stopColor="#96ED08" stopOpacity="0.13" />
-                      <stop offset="1" stopColor="#96ED08" stopOpacity="0" />
-                    </linearGradient>
-                    <linearGradient id="aboutGreenSweep" x1="0" x2="1" y1="0" y2="0">
-                      <stop offset="0" stopColor="#96ED08" stopOpacity="0.22" />
-                      <stop offset="0.65" stopColor="#96ED08" stopOpacity="0.68" />
-                      <stop offset="1" stopColor="#96ED08" stopOpacity="0.76" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M 116 0 C 35 42 47 153 16 260 C -15 366 1 443 71 509 C 45 399 86 311 124 231 C 161 145 146 65 207 0 Z"
-                    fill="url(#aboutGreenCurve)"
-                  />
-                  <path
-                    d="M 0 659 C 94 628 180 610 280 594 L 280 614 C 170 633 92 657 0 681 Z"
-                    fill="url(#aboutGreenSweep)"
-                  />
-                </svg>
-              </div>
 
-              <div className="relative z-10">
-                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#96ed08] sm:text-sm">
-                  <span className="size-2.5 shrink-0 rounded-full bg-[#96ed08] shadow-[0_0_18px_rgba(150,237,8,.6)]" />
-                  About AkiGO
-                </p>
-                <h1 className="font-display mt-8 max-w-[660px] text-[clamp(2.8rem,4vw,4.9rem)] font-extrabold leading-[1.03] tracking-[-0.06em] text-white">
-                  Moving people.
-                  <br />
-                  Connecting
-                  <br />
-                  <span className="text-[#96ed08]">communities.</span>
-                </h1>
-                <p className="mt-7 max-w-[31rem] text-base leading-8 text-white/80 sm:text-lg">
-                  AkiGO brings rides, deliveries, drivers, and local businesses
-                  together through one connected platform.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <Link href="/ride" className={primaryButton}>
-                    Explore AkiGO <ArrowRight size={18} />
-                  </Link>
-                  <Link href="/partners" className={secondaryButton}>
-                    Partner with us
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-8 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="border-t border-white/10 bg-[#030904]">
+            <div className="mx-auto grid max-w-[1920px] gap-8 px-5 py-10 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-6 lg:px-[min(5vw,96px)] xl:gap-10 xl:py-14">
               {[
                 { icon: CarFront, title: "Rides", text: "Reliable, convenient rides across your city." },
                 { icon: Users, title: "Driver opportunities", text: "Flexible earning opportunities with the support you deserve." },
                 { icon: PackageCheck, title: "Local delivery", text: "Fast, dependable delivery for people and businesses nearby." },
                 { icon: Store, title: "Business solutions", text: "Mobility and delivery tools to help local businesses grow." },
               ].map(({ icon: Icon, title, text }) => (
-                <div key={title} className="border-white/15 lg:border-r lg:pr-5 last:border-r-0">
-                  <Icon className="text-[#96ed08]" size={30} strokeWidth={1.8} />
-                  <h2 className="mt-4 text-lg font-bold text-white">{title}</h2>
-                  <p className="mt-2 max-w-xs text-sm leading-6 text-white/60">{text}</p>
+                <div key={title} className="min-w-0 border-white/15 last:border-r-0 lg:border-r lg:pr-5">
+                  <Icon aria-hidden="true" className="size-8 text-[#96ed08] xl:size-10" strokeWidth={1.8} />
+                  <h2 className="mt-4 text-lg font-bold leading-tight text-white xl:text-[clamp(1.25rem,1.6vw,1.875rem)]">{title}</h2>
+                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/75 xl:text-base 2xl:text-lg">{text}</p>
                 </div>
               ))}
             </div>
