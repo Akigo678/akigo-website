@@ -8,7 +8,7 @@ type DestinationLabel = {
 export type PinnedDestination = DestinationLabel & {
   address: string;
   point: readonly [number, number];
-  dropoff?: string;
+  rideAddress?: string;
   mapLink?: string;
 };
 
@@ -29,7 +29,7 @@ export const destinations: ReadonlyArray<{ name: string; places: ReadonlyArray<D
   { name: "Attractions", places: [
     { id: "universal", name: "Universal Studios Florida", area: "Universal Orlando Resort", address: "6000 Universal Blvd, Orlando, FL 32819", point: [28.4752, -81.467] },
     { id: "epic", name: "Universal Epic Universe", area: "Universal Orlando Resort", address: "1001 Epic Blvd, Orlando, FL 32819", point: [28.4422, -81.449] },
-    { id: "magic-kingdom", name: "Magic Kingdom Park", area: "Walt Disney World • via the Transportation & Ticket Center", address: "1180 Seven Seas Dr, Orlando, FL 32830", point: [28.41861, -81.58111], note: "For rideshare, use the Transportation & Ticket Center. Take the monorail or ferry to the park.", dropoff: "Transportation & Ticket Center, 1180 Seven Seas Dr, Orlando, FL 32830" },
+    { id: "magic-kingdom", name: "Magic Kingdom Park", area: "Walt Disney World • via the Transportation & Ticket Center", address: "1180 Seven Seas Dr, Orlando, FL 32830", point: [28.41861, -81.58111], note: "For rideshare, use the Transportation & Ticket Center. Take the monorail or ferry to the park." },
     { id: "animal-kingdom", name: "Disney’s Animal Kingdom Theme Park", area: "Walt Disney World", address: "2901 Osceola Pkwy, Lake Buena Vista, FL 32830", point: [28.35433, -81.59006], note: "Follow the park’s designated rideshare drop-off signs." },
     { id: "epcot", name: "EPCOT", area: "Walt Disney World", address: "200 Epcot Center Dr, Lake Buena Vista, FL 32830", point: [28.3764, -81.5493] },
     { id: "islands", name: "Universal Islands of Adventure", area: "Universal Orlando Resort", address: "6000 Universal Blvd, Orlando, FL 32819", point: [28.47109, -81.47157], note: "Follow the ride-app drop-off signs at the Universal Orlando parking garages." },
@@ -49,7 +49,7 @@ export const destinations: ReadonlyArray<{ name: string; places: ReadonlyArray<D
     { id: "ttc", name: "Transportation & Ticket Center (TTC)", area: "Walt Disney World", address: "1180 Seven Seas Dr, Orlando, FL 32830", point: [28.40507, -81.57931], note: "For Magic Kingdom, transfer here to the monorail or ferry." },
     { id: "kissimmee-amtrak", name: "Kissimmee Amtrak Train Station", area: "Downtown Kissimmee", address: "111 E Dakin Ave, Kissimmee, FL 34741", point: [28.29348, -81.40569] },
     { id: "sanford-sunrail", name: "Sanford SunRail Station", area: "Sanford • not the Amtrak Auto Train station", address: "2720 W State Rd 46, Sanford, FL 32771", point: [28.81317, -81.29867] },
-    { id: "magic-kingdom-monorail", name: "Magic Kingdom Monorail Station", area: "Walt Disney World • via the Transportation & Ticket Center", address: "1180 Seven Seas Dr, Orlando, FL 32830", point: [28.41591, -81.58216], note: "For rideshare, use the Transportation & Ticket Center. Take the monorail or ferry to the park.", dropoff: "Transportation & Ticket Center, 1180 Seven Seas Dr, Orlando, FL 32830" },
+    { id: "magic-kingdom-monorail", name: "Magic Kingdom Monorail Station", area: "Walt Disney World • via the Transportation & Ticket Center", address: "1180 Seven Seas Dr, Orlando, FL 32830", point: [28.41591, -81.58216], note: "For rideshare, use the Transportation & Ticket Center. Take the monorail or ferry to the park." },
   ] },
   { name: "Hotels", places: [
     { id: "hyatt", name: "Hyatt Regency Orlando", area: "International Drive", address: "9801 International Dr, Orlando, FL 32819", point: [28.4273, -81.4672] },
@@ -67,7 +67,7 @@ export const destinations: ReadonlyArray<{ name: string; places: ReadonlyArray<D
     { id: "occc-north", name: "Orange County Convention Center - North Concourse", area: "Universal Boulevard entrance", address: "9400 Universal Blvd, Orlando, FL 32819", point: [28.42882, -81.46198], mapLink: "https://goo.gl/maps/7doqASQ9Evn", note: "Check which concourse your event uses." },
     { id: "kia", name: "Kia Center", area: "Downtown Orlando", address: "400 W Church St, Orlando, FL 32801", point: [28.5392, -81.3839] },
     { id: "occc-south", name: "Orange County Convention Center-South Building", area: "International Drive entrance", address: "9899 International Dr, Orlando, FL 32819", point: [28.42718, -81.46392], mapLink: "https://goo.gl/maps/9gajV2Nf9cv", note: "The map shows the North/South Building. Follow your event’s South Concourse signs." },
-    { id: "regal-pointe", name: "Regal Cinemas", area: "Regal Pointe Orlando • International Drive", address: "9101 International Dr, Ste 2100, Orlando, FL 32819", point: [28.43239, -81.46960] },
+    { id: "regal-pointe", name: "Regal Cinemas", area: "Regal Pointe Orlando • International Drive", address: "9101 International Dr, Ste 2100, Orlando, FL 32819", rideAddress: "9101 International Dr, Orlando, FL 32819", point: [28.43239, -81.46960] },
     { id: "dr-phillips", name: "Dr. Phillips Center for the Performing Arts", area: "Downtown Orlando", address: "445 S Magnolia Ave, Orlando, FL 32801", point: [28.5373, -81.3761] },
     { id: "swan-convention", name: "Convention Center at Walt Disney World Swan and Dolphin", area: "Dolphin convention entrance", address: "1500 Epcot Resorts Blvd, Lake Buena Vista, FL 32830", point: [28.36894, -81.56063], note: "Check your event instructions: the Swan and Dolphin have separate entrances." },
     { id: "medieval-times", name: "Medieval Times Dinner & Tournament", area: "Kissimmee", address: "4510 W Vine St, Kissimmee, FL 34746", point: [28.30438, -81.46257] },
@@ -99,6 +99,11 @@ export function mapUrls([lat, lng]: PinnedDestination["point"]) {
   };
 }
 
+// Keep the venue label in the explorer, not in the address sent to the quote planner.
+export function plannerStreetAddress(place: PinnedDestination) {
+  return place.rideAddress ?? place.address;
+}
+
 export function prefillOrlandoDropoff(place: Destination, doc: Document) {
   if (!isPinned(place)) return false;
   const planner = doc.querySelector("#ride-planner akigo-ride-planner, akigo-ride-planner#ride-planner");
@@ -107,7 +112,7 @@ export function prefillOrlandoDropoff(place: Destination, doc: Document) {
   if (!planner || !field || field.disabled || field.readOnly) return false;
 
   // Trigger the planner's normal input handling without submitting an estimate or ride.
-  field.value = place.dropoff ?? `${place.name}, ${place.address}`;
+  field.value = plannerStreetAddress(place);
   field.dispatchEvent(new Event("input", { bubbles: true }));
   planner.scrollIntoView({ block: "center" });
   const pickup = controls?.querySelector<HTMLInputElement>('input[name="pickup"]');

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import HomeRidePlanner from "../components/marketing/HomeRidePlanner";
-import { destinations, isPinned, type PinnedDestination } from "./orlando-destinations";
+import { destinations, isPinned, plannerStreetAddress, type PinnedDestination } from "./orlando-destinations";
 import styles from "./orlando-guide-pages.module.css";
 
 const knownPlaces = new Map(destinations.flatMap(group => group.places.filter(isPinned)).map(place => [place.id, place]));
@@ -18,11 +18,8 @@ function plannerFields(container: HTMLElement | null) {
   };
 }
 
-function plannerValue(place: PinnedDestination) {
-  return place.dropoff ?? `${place.name}, ${place.address}`;
-}
 function updateField(field: HTMLInputElement, place: PinnedDestination) {
-  field.value = plannerValue(place);
+  field.value = plannerStreetAddress(place);
   field.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
