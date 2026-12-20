@@ -162,3 +162,35 @@
     column-gap: clamp(15px,1.4vw,22px);
   }
 }
+
+/* akigo-ride-card-visibility-v2: keep light ride cards and their artwork readable. */
+:host .options .choices :is(.ride-card,.catalog-card) {
+  background: #fff !important;
+  color: var(--ride-ink) !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card):is(:hover,:focus-within) {
+  background: #f6f7f6 !important;
+  border-color: #aebbb2 !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card):is(.selected,.is-selected,.active,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"],[data-selected="true"]),
+:host .options .choices :is(.ride-card,.catalog-card):has(input:checked) {
+  border-color: #4d8457 !important;
+  box-shadow: inset 0 0 0 1px #4d845735 !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card) img.car:not([hidden]) {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  background: transparent !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card) :is(h2,h3) {
+  color: var(--ride-ink) !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card) :is(.seats,.price span) {
+  color: var(--ride-muted) !important;
+}
+:host .options .choices :is(.ride-card,.catalog-card) .price strong {
+  color: var(--ride-green) !important;
+}
