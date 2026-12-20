@@ -1,0 +1,164 @@
+/* Appended after the existing fare and map styles, inside the Ride Options shadow root. */
+:host {
+  display: block;
+  color-scheme: light;
+  background: #fff;
+  color: #142018;
+  font-family: inherit;
+  --ride-ink: #142018;
+  --ride-muted: #45564b;
+  --ride-green: #255936;
+  --ride-lime: #a2ed1f;
+  --ride-line: #dce7dd;
+  --ride-soft: #f4f8f4;
+  --ride-selected: #f0fbe3;
+}
+:host [hidden] { display: none !important; }
+:host .options {
+  --lime: var(--ride-lime);
+  --text: var(--ride-ink);
+  --muted: var(--ride-muted);
+  --route-panel-top: 105px;
+  width: min(1344px, calc(100vw - clamp(32px, 7vw, 88px)));
+  max-width: none;
+  min-height: min(720px,calc(100svh - 100px));
+  margin-inline-start: calc((100% - min(1344px, calc(100vw - clamp(32px, 7vw, 88px)))) / 2);
+  padding: clamp(20px, 3vw, 38px) 0 28px;
+  background: #fff;
+  color: var(--ride-ink);
+  box-sizing: border-box;
+}
+:host .route-layout { row-gap: 13px; align-items: start; }
+:host :is(h1,h2,h3,#route-from,#route-to) { color: var(--ride-ink); }
+:host .ride-heading .title-row { margin: 0; }
+:host .ride-heading .title-row h1 {
+  font-size: clamp(35px, 4.2vw, 60px);
+  letter-spacing: -.064em;
+  line-height: 1.04;
+  font-weight: 850;
+}
+:host .ride-heading { margin-block-end: 1px; }
+:host :is(.view-catalog,.retry,.manual) {
+  background: #fff;
+  color: var(--ride-green);
+  border: 1px solid #a4bda9;
+  border-radius: 9px;
+  font-weight: 720;
+}
+:host :is(.view-catalog,.retry,.manual):hover { background: var(--ride-soft); border-color: #5c8965; }
+:host :is(.back,.edit-trip,.delivery-link,.actions a:not(.rider)) { color: var(--ride-green); }
+:host :is(.route-details,.state,.map-status) {
+  background: var(--ride-soft);
+  color: var(--ride-ink);
+  border: 1px solid var(--ride-line);
+  border-radius: 14px;
+}
+:host .route-details { padding: 16px; }
+:host .route-details h2 { font-size: 17px; letter-spacing: -.03em; }
+:host :is(.stop-label,.seats,.distance,.price span,.fine,.actions p) { color: var(--ride-muted); }
+:host .distance { border-color: var(--ride-line); }
+:host .stops li:first-child::after { border-color: #9bb2a1; }
+:host .stops .point { background: #fff; border: 2px solid #377347; }
+:host .stops .point.destination { background: var(--ride-lime); border: 1px solid #4a8637; }
+:host :is(.ride-card,.catalog-card) {
+  color: var(--ride-ink);
+  background: #fff;
+  border: 1px solid var(--ride-line);
+  border-radius: 13px;
+  min-height: 75px;
+  box-sizing: border-box;
+}
+:host :is(button.ride-card,.ride-card[role="button"],.ride-card[aria-pressed],.ride-card[aria-checked]):hover {
+  background: var(--ride-soft);
+  border-color: #9eba9f;
+}
+:host :is(.ride-card,.catalog-card):is(.selected,.is-selected,.active,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"],[data-selected="true"]),
+:host :is(.ride-card,.catalog-card):has(input:checked) {
+  background: var(--ride-selected);
+  border-color: #6da450;
+  box-shadow: inset 0 0 0 1px #6da45035;
+}
+:host :is(.ride-card,.catalog-card) .car {
+  border-radius: 8px;
+  object-fit: contain;
+}
+:host :is(.ride-card,.catalog-card) :is(h2,h3) { font-weight: 780; letter-spacing: -.024em; }
+:host .price strong {
+  color: var(--ride-green);
+  font-size: clamp(18px, 2.05vw, 24px);
+  font-weight: 830;
+  letter-spacing: -.034em;
+}
+:host .catalog { border-color: var(--ride-line); }
+:host .ride-scroll { scrollbar-color: #8fa892 #f3f7f3; }
+:host .ride-footer:not([hidden]) {
+  background: #fff;
+  color: var(--ride-ink);
+  border: 1px solid var(--ride-line);
+  border-radius: 14px;
+  box-shadow: 0 5px 15px #1b412512;
+  padding: 10px 12px;
+}
+:host .ride-footer :is(.rider,.request-ride,[data-action="request-ride"],.actions button) {
+  background: var(--ride-lime);
+  border: 1px solid #7aaf31;
+  border-radius: 9px;
+  color: #142018;
+  font-weight: 790;
+}
+:host .ride-footer :is(.rider,.request-ride,[data-action="request-ride"],.actions button):hover:not(:disabled):not([aria-disabled="true"]) { background: #b6f353; }
+:host .ride-footer :is(button,.rider,.request-ride):is(:disabled,[aria-disabled="true"]) {
+  color: #4b5d50;
+  background: #e6eee6;
+  border-color: #d3dfd4;
+  box-shadow: none;
+  opacity: 1;
+}
+:host :is(button,a,[tabindex]):focus-visible { outline: 2px solid var(--ride-green); outline-offset: 2px; }
+:host .ride-scroll:focus-visible { outline-offset: -3px; }
+
+:host .route-layout .trip {
+  color: var(--ride-ink);
+  background: #fff;
+  border: 1px solid var(--ride-line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+:host .route-layout .trip .map { background: #e7eee8; border: 0; border-radius: 0; }
+:host .route-layout .map-status { border: 0; border-radius: 0; }
+:host .ride-light-map-header { padding: 13px 14px; border-bottom: 1px solid var(--ride-line); }
+:host .ride-light-map-header h2 { font-size: 16px; line-height: 1.2; margin: 0; letter-spacing: -.03em; }
+:host .ride-light-map-key { display: none; }
+:host .trip:has(.map:not([hidden])) .ride-light-map-key {
+  display: flex;
+  gap: 15px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ride-line);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ride-muted);
+}
+:host .ride-light-map-key span { display: inline-flex; gap: 6px; align-items: center; }
+:host .ride-light-map-key span::before {
+  content: "";
+  height: 9px;
+  width: 9px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ride-green);
+  border-radius: 50%;
+  background: #fff;
+}
+:host .ride-light-map-key span + span::before { border-radius: 2px; background: var(--ride-lime); }
+@media (min-width:980px) and (min-height:540px) {
+  :host .route-layout .trip:has(.map:not([hidden])) .map {
+    height: max(205px, calc(var(--route-visible-height, 100svh - 200px) - 37px));
+  }
+}
+@media (min-width:1200px) {
+  :host .route-layout {
+    grid-template-columns: minmax(185px,.68fr) minmax(0,1.58fr) minmax(290px,1.27fr);
+    grid-template-rows: auto minmax(0,1fr);
+    grid-template-areas: "heading heading heading" "details choices map";
+    column-gap: clamp(15px,1.4vw,22px);
+  }
+}

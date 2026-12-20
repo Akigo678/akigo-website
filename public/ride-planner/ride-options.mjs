@@ -274,7 +274,18 @@ class AkiGoRideOptions extends HTMLElement{
     const mapCss=make("link");
     mapCss.rel="stylesheet";
     mapCss.href="/ride-planner/ride-options-map.css?v=9";
-    root.append(css,mapCss);
+    // akigo-ride-light-theme-v1: presentation only.
+    const lightCss=document.createElement("link");
+    lightCss.rel="stylesheet";
+    lightCss.href="/ride-planner/ride-options-light.css?v=1";
+    root.append(css,mapCss,lightCss);
+    if(!document.head.querySelector("link[data-akigo-ride-light-shell]")){
+      const lightShell=document.createElement("link");
+      lightShell.rel="stylesheet";
+      lightShell.href="/ride-planner/ride-options-light-shell.css?v=1";
+      lightShell.setAttribute("data-akigo-ride-light-shell","");
+      document.head.append(lightShell);
+    }
     const body=make("section","options");
     body.setAttribute("aria-labelledby","options-heading");
     body.innerHTML=`
@@ -336,6 +347,17 @@ class AkiGoRideOptions extends HTMLElement{
         </section>
       </div>
     `;
+    const lightMap=body.querySelector(".trip .map");
+    if(lightMap){
+      const lightTitle=document.createElement("div");
+      lightTitle.className="ride-light-map-header";
+      lightTitle.innerHTML="<h2>Route preview</h2>";
+      const lightLegend=document.createElement("div");
+      lightLegend.className="ride-light-map-key";
+      lightLegend.innerHTML="<span>Pickup</span><span>Drop-off</span>";
+      lightMap.before(lightTitle);
+      lightMap.after(lightLegend);
+    }
     root.append(body);
     const verificationHolder = make("div");
     verificationHolder.slot = "estimate-verification";
@@ -463,21 +485,21 @@ class AkiGoRideOptions extends HTMLElement{
         const map=new maps.Map(mapBox,{
           center:points[0],zoom:12,maxZoom:17,mapTypeControl:false,streetViewControl:false,
           fullscreenControl:false,clickableIcons:false,gestureHandling:"cooperative",zoomControl:true,
-          ...(maps.ColorScheme?.DARK ? {colorScheme:maps.ColorScheme.DARK} : {}),
+          ...(maps.ColorScheme?.LIGHT ? {colorScheme:maps.ColorScheme.LIGHT} : {}),
         });
         overlays.push(new maps.Polyline({
-          path:points,map,clickable:false,strokeColor:"#14210a",strokeWeight:10,strokeOpacity:0.92,zIndex:1,
+          path:points,map,clickable:false,strokeColor:"#ffffff",strokeWeight:10,strokeOpacity:0.92,zIndex:1,
         }));
         const endpoint=(offset,fillColor)=>({
           offset,
           icon:{
             path:maps.SymbolPath?.CIRCLE??"M 0,-1 A 1,1 0 1,1 0,1 A 1,1 0 1,1 0,-1 Z",
-            scale:6,fillColor,fillOpacity:1,strokeColor:"#f7fde9",strokeWeight:2,strokeOpacity:1,
+            scale:6,fillColor,fillOpacity:1,strokeColor:"#255936",strokeWeight:2,strokeOpacity:1,
           },
         });
         overlays.push(new maps.Polyline({
-          path:points,map,clickable:false,strokeColor:"#a1f21a",strokeWeight:4,strokeOpacity:1,zIndex:2,
-          icons:[endpoint("0%","#a1f21a"),endpoint("100%","#151a11")],
+          path:points,map,clickable:false,strokeColor:"#255936",strokeWeight:4,strokeOpacity:1,zIndex:2,
+          icons:[endpoint("0%","#ffffff"),endpoint("100%","#a2ed1f")],
         }));
         const bounds=new maps.LatLngBounds();
         for(const point of points)bounds.extend(point);

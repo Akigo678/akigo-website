@@ -1,0 +1,26 @@
+/* Only the route with the Ride Options component gets the white shell. */
+body:has(akigo-ride-options),
+body:has(akigo-ride-options) main:has(akigo-ride-options) {
+  background: #fff !important;
+  color: #142018;
+}
+body:has(akigo-ride-options) :is(header,[role="banner"]):has(nav[aria-label="Primary navigation"]) {
+  background: #fff !important;
+  border-color: #e4ece5 !important;
+  color: #142018 !important;
+}
+body:has(akigo-ride-options) :is(header,[role="banner"]):has(nav[aria-label="Primary navigation"]) :is(nav[aria-label="Primary navigation"],[aria-label="AkiGO homepage"],a[href="/launch-markets"]) {
+  background: transparent !important;
+  border-color: #e4ece5 !important;
+  color: #142018 !important;
+  box-shadow: none !important;
+}
+body:has(akigo-ride-options) :is(header,[role="banner"]):has(nav[aria-label="Primary navigation"]) :is(nav[aria-label="Primary navigation"] a,nav[aria-label="Primary navigation"] button,[aria-label="AkiGO homepage"] *) {
+  color: #142018 !important;
+}
+body:has(akigo-ride-options) :is(header,[role="banner"]):has(nav[aria-label="Primary navigation"]) [aria-label="AkiGO homepage"] span + span { color: #3d721f !important; }
+body:has(akigo-ride-options) :is(header,[role="banner"]):has(nav[aria-label="Primary navigation"]) a[href="/#ride-planner"] {
+  background: #a2ed1f !important;
+  border-color: #83b935 !important;
+  color: #142018 !important;
+}
