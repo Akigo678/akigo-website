@@ -1,0 +1,60 @@
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: 1.45rem;
+  background: linear-gradient(150deg, #141a11, #0b0d0a 78%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #182016;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.number {
+  position: absolute;
+  top: .66rem;
+  left: .66rem;
+  display: grid;
+  min-width: 2.12rem;
+  min-height: 2.12rem;
+  place-items: center;
+  padding-inline: .35rem;
+  border-radius: .62rem;
+  background: #96ed08;
+  color: #0b1205;
+  box-shadow: 0 .15rem .55rem #0007;
+  font-size: .8rem;
+  line-height: 1;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.copy {
+  flex: 1;
+  padding: clamp(1rem, 1.5vw, 1.4rem);
+}
+
+.copy h3 {
+  margin: 0;
+  color: #f5f6ef;
+  font-size: clamp(1.14rem, 1.5vw, 1.4rem);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.024em;
+}
+
+.copy p {
+  margin: .7rem 0 0;
+  color: #c0c8bb;
+  font-size: .94rem;
+  line-height: 1.55;
+}

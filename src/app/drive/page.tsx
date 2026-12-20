@@ -24,6 +24,7 @@ import { getPublishedHomepage } from "@/lib/website/homepage";
 export const revalidate = 60;
 
 import driverBenefitPhotos from "./driver-benefit-photos.module.css";
+import driverJourneyPhotos from "./driver-journey-photos.module.css";
 
 const driverBenefits = [
   {
@@ -105,31 +106,31 @@ const requirements = [
 const driverJourney = [
   {
     number: "01",
-    icon: Zap,
+    image: "go-online.webp",
     title: "Go online",
     text: "Choose when you are available to receive eligible trip opportunities.",
   },
   {
     number: "02",
-    icon: MapPinned,
+    image: "review-the-offer.webp",
     title: "Review the offer",
     text: "See pickup, destination, route, and driver-pay details before accepting.",
   },
   {
     number: "03",
-    icon: Navigation,
+    image: "navigate-to-pickup.webp",
     title: "Navigate to pickup",
     text: "Use live navigation and trip progress tools inside the driver app.",
   },
   {
     number: "04",
-    icon: CarFront,
+    image: "complete-the-trip.webp",
     title: "Complete the trip",
     text: "Follow the ride workflow from pickup through safe completion.",
   },
   {
     number: "05",
-    icon: WalletCards,
+    image: "view-your-earnings.webp",
     title: "View your earnings",
     text: "Review recorded driver pay and completed-trip activity in one place.",
   },
@@ -310,28 +311,24 @@ export default async function DrivePage() {
               <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-[#96ed08] via-[#96ed08]/45 to-white/10 xl:block" />
 
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-                {driverJourney.map(({ number, icon: Icon, title, text }) => (
-                  <article
-                    key={number}
-                    className="relative rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6"
-                  >
-                    <div className="relative z-10 flex items-center justify-between">
-                      <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black shadow-[0_0_24px_rgba(150,237,8,.12)]">
-                        <Icon size={22} />
-                      </div>
-
-                      <span className="font-display text-3xl font-extrabold text-white/[0.06]">
-                        {number}
-                      </span>
+                {driverJourney.map(({ number, image, title, text }) => (
+                  <article key={number} className={driverJourneyPhotos.card}>
+                    {/* Locally optimized photo; the step text describes the action. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/images/driver-journey-photos/${image}`}
+                      alt=""
+                      width={600}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
+                      className={driverJourneyPhotos.image}
+                    />
+                    <span className={driverJourneyPhotos.number}>{number}</span>
+                    <div className={driverJourneyPhotos.copy}>
+                      <h3 className="font-display">{title}</h3>
+                      <p>{text}</p>
                     </div>
-
-                    <h3 className="font-display mt-7 text-xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
-                      {text}
-                    </p>
                   </article>
                 ))}
               </div>
