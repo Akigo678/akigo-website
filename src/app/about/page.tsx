@@ -137,24 +137,28 @@ const companyDetails = [
 
 const whyChooseAkigo = [
   {
-    icon: CarFront,
-    title: "Rider value",
-    text: "Ride choices with clear information so customers can compare options and make informed decisions.",
+    title: "Ride choices",
+    text: "Compare estimated fares and see how many people each vehicle seats before you book.",
+    image: "/images/about-approach/ride-choices.webp",
+    imageAlt: "A rider compares a sedan and an SUV on her phone.",
   },
   {
-    icon: Users,
-    title: "Driver opportunity",
-    text: "Tools designed around flexible work, earnings visibility, and fair treatment of drivers.",
+    title: "Flexible driving",
+    text: "Choose when to go online, review trip offers, and see what you earned after each trip.",
+    image: "/images/about-approach/flexible-driving.webp",
+    imageAlt: "A driver checks his watch beside his parked car.",
   },
   {
-    icon: PackageCheck,
-    title: "Convenient delivery",
-    text: "One platform designed to coordinate local food, package, and everyday deliveries.",
+    title: "Local delivery",
+    text: "Send a meal, a package, or everyday essentials across town. Choose where the courier picks up and drops off your items.",
+    image: "/images/about-approach/local-delivery.webp",
+    imageAlt: "A courier hands a bag of groceries to a customer at his door.",
   },
   {
-    icon: Store,
-    title: "Local business support",
-    text: "Practical transportation and delivery coordination for restaurants, merchants, and other organizations.",
+    title: "Business services",
+    text: "Arrange rides for your team and local deliveries for your customers, from lunch orders to fresh flowers.",
+    image: "/images/about-approach/business-services.webp",
+    imageAlt: "A florist reviews orders on a tablet as a delivery van waits outside.",
   },
 ];
 
@@ -454,22 +458,38 @@ export default function AboutPage() {
         <section className="border-t border-white/[0.06] py-20 sm:py-24">
           <div className="site-container">
             <div className="max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">The AkiGO approach</p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Designed around people who move our communities.
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                The AkiGO approach
+              </p>
+              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] text-balance sm:text-5xl">
+                Rides and deliveries that fit your day.
               </h2>
-              <p className="mt-5 max-w-2xl leading-7 text-white/60">
-                We are building toward affordable ride choices, fair driver
-                opportunities, convenient delivery, and practical partnerships.
-                Specific services depend on market availability.
+              <p className="mt-5 max-w-2xl leading-7 text-white/65">
+                With AkiGO, you can find a ride within your budget, earn on your
+                schedule, or get an order to a customer’s door. Services vary
+                by location.
               </p>
             </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {whyChooseAkigo.map(({ icon: Icon, title, text }) => (
-                <article key={title} className="rounded-[1.5rem] border border-white/10 bg-[#0b0d09] p-6">
-                  <Icon size={27} className="text-[#96ed08]" />
-                  <h3 className="mt-5 text-xl font-bold text-white">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-white/60">{text}</p>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {whyChooseAkigo.map(({ title, text, image, imageAlt }) => (
+                <article
+                  key={title}
+                  className="min-w-0 overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] transition duration-300 hover:border-[#96ed08]/30 motion-safe:hover:-translate-y-1"
+                >
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    width={716}
+                    height={537}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="p-5 xl:p-6">
+                    <h3 className="font-display text-xl font-bold">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-white/65">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
