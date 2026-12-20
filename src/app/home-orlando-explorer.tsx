@@ -1,19 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { destinations, mapUrls, prefillOrlandoDropoff } from "./orlando-destinations";
+import { useCallback, useState } from "react";
+import { destinations, mapUrls, prefillOrlandoDropoff, type Destination } from "./orlando-destinations";
+import OrlandoCategoryMap from "./orlando-category-map";
 import styles from "./home-orlando-explorer.module.css";
 
 export default function HomeOrlandoExplorer() {
   const [group, selectGroup] = useState(0);
-  const [placeIndex, selectPlace] = useState(0);
+  const [placeId, selectPlace] = useState(destinations[0].places[0].id);
   const [status, setStatus] = useState<"idle" | "filled" | "unavailable">("idle");
   const places = destinations[group].places;
-  const place = places[placeIndex];
+  const place = places.find(destination => destination.id === placeId) ?? places[0];
   const urls = mapUrls(place.point);
+  const changePlace = useCallback((id: string) => { selectPlace(id); setStatus("idle"); }, []);
 
-  function useDropoff() {
-    setStatus(prefillOrlandoDropoff(place, document) ? "filled" : "unavailable");
+  function useDropoff(destination: Destination) {
+    selectPlace(destination.id);
+    setStatus(prefillOrlandoDropoff(destination, document) ? "filled" : "unavailable");
   }
 
   return (
@@ -30,18 +33,21 @@ export default function HomeOrlandoExplorer() {
               <div className={styles.filters} role="group" aria-label="Destination categories">
                 {destinations.map((category, index) => (
                   <button type="button" key={category.name} aria-pressed={group === index}
-                    onClick={() => { if (group !== index) { selectGroup(index); selectPlace(0); setStatus("idle"); } }}>
+                    onClick={() => { if (group !== index) { selectGroup(index); changePlace(category.places[0].id); } }}>
                     {category.name}
                   </button>
                 ))}
               </div>
-              <ul className={styles.places} aria-label={`${destinations[group].name} destinations`}>
-                {places.map((destination, index) => (
-                  <li key={destination.id}>
-                    <button type="button" aria-pressed={placeIndex === index}
-                      onClick={() => { selectPlace(index); setStatus("idle"); }}>
+              <ul key={group} className={styles.places} aria-label={`${destinations[group].name} destinations`}>
+                {places.map(destination => (
+                  <li key={destination.id} className={styles.placeRow} data-selected={destination.id === place.id}>
+                    <button className={styles.placeName} type="button" aria-pressed={destination.id === place.id}
+                      onClick={() => changePlace(destination.id)}>
                       <span><strong>{destination.name}</strong><small>{destination.area}</small></span>
-                      <span className={styles.placeCue} aria-hidden="true">›</span>
+                    </button>
+                    <button className={styles.go} type="button" aria-label={`Use ${destination.name} as drop-off`}
+                      onClick={() => useDropoff(destination)}>
+                      Go <span aria-hidden="true">↗</span>
                     </button>
                   </li>
                 ))}
@@ -50,8 +56,7 @@ export default function HomeOrlandoExplorer() {
           </div>
 
           <div className={styles.mapPanel}>
-            <iframe className={styles.map} src={urls.embedded} title={`Map near ${place.name}`}
-              loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+            <OrlandoCategoryMap places={places} place={place} select={changePlace} fallback={urls.embedded} />
             <div className={styles.destination}>
               <div className={styles.destinationCopy}>
                 <h3>{place.name}</h3>
@@ -59,7 +64,7 @@ export default function HomeOrlandoExplorer() {
                 {place.note && <p className={styles.note}>{place.note}</p>}
               </div>
               <div className={styles.actions}>
-                <button type="button" onClick={useDropoff} className={styles.primary}>Use as drop-off <span aria-hidden="true">↗</span></button>
+                <button type="button" onClick={() => useDropoff(place)} className={styles.primary}>Use as drop-off <span aria-hidden="true">↗</span></button>
                 <a href={urls.open} target="_blank" rel="noopener noreferrer">Open map <span aria-hidden="true">↗</span></a>
               </div>
             </div>
