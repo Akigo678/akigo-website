@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -33,33 +34,45 @@ import { SafetyHero } from "./SafetyHero";
 const safetyPillars = [
   {
     icon: UserCheck,
-    title: "Identity and eligibility",
-    text: "Account, driver, document, and eligibility controls support responsible platform access.",
+    image: "/images/safety-pillars/identity.webp",
+    alt: "A reviewer compares a driver’s ID with his profile photo.",
+    title: "Driver checks",
+    text: "AkiGO reviews drivers’ documents and checks that they meet local eligibility requirements.",
   },
   {
     icon: MapPinned,
-    title: "Trip visibility",
-    text: "Important ride and delivery progress can remain visible throughout the journey.",
+    image: "/images/safety-pillars/progress.webp",
+    alt: "A car follows a marked route toward a pickup location.",
+    title: "Trip updates",
+    text: "Follow your ride or delivery from pickup to drop-off when trip updates are available.",
   },
   {
     icon: BellRing,
-    title: "Safety actions",
-    text: "Access trip sharing, communication, reporting, and emergency workflows when needed.",
+    image: "/images/safety-pillars/tools.webp",
+    alt: "A passenger shares her trip with trusted contacts from the back seat.",
+    title: "Safety tools",
+    text: "Use available tools to share your trip, report a concern, or find emergency guidance.",
   },
   {
     icon: Headphones,
-    title: "Support workflows",
-    text: "Reach support for ride, delivery, driver, payment, and safety-related concerns.",
+    image: "/images/safety-pillars/support.webp",
+    alt: "An AkiGO support agent wears a headset at his desk.",
+    title: "Trip support",
+    text: "Contact support for help with a ride, delivery, driver, payment, or safety concern.",
   },
   {
     icon: LockKeyhole,
-    title: "Platform protection",
-    text: "Permissions, backend controls, and protected data access are part of AkiGO’s design.",
+    image: "/images/safety-pillars/access.webp",
+    alt: "A phone displays a lock symbol beside a set of car keys.",
+    title: "Account permissions",
+    text: "AkiGO uses permissions to help limit who can see your account and trip details.",
   },
   {
     icon: ShieldCheck,
-    title: "Continuous improvement",
-    text: "Safety systems are reviewed and strengthened as the platform develops.",
+    image: "/images/safety-pillars/review.webp",
+    alt: "Two teammates review feedback together at a desk.",
+    title: "Ongoing safety reviews",
+    text: "We review our safety tools to spot problems and make them easier to use.",
   },
 ];
 
@@ -298,43 +311,51 @@ export default function SafetyPage() {
         </section>
 
         {/* SAFETY PILLARS */}
-        <section id="safety-pillars" className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          id="safety-pillars"
+          aria-labelledby="safety-pillars-heading"
+          className="scroll-mt-[88px] border-t border-white/[0.06] bg-[#050705] py-10 sm:py-12"
+        >
           <div className="site-container">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#96ed08]">
                 AkiGO safety
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Safety is part of the platform.
+              <h2
+                id="safety-pillars-heading"
+                className="font-display mt-3 text-balance text-[clamp(2rem,3.5vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.05em] text-white"
+              >
+                Safety at <span className="text-[#96ed08]">every step.</span>
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                Safety depends on thoughtful product design, responsible
-                platform access, clear reporting, and continuous improvement.
+              <p className="mx-auto mt-3 max-w-xl text-balance text-base leading-6 text-white/75">
+                Here’s how AkiGO supports riders, drivers, and couriers before,
+                during, and after a trip.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {safetyPillars.map(({ icon: Icon, title, text }) => (
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">
+              {safetyPillars.map(({ icon: Icon, image, alt, title, text }) => (
                 <article
                   key={title}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
+                  className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#0e100e]"
                 >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
-                    </div>
-
-                    <h3 className="font-display mt-8 text-2xl font-bold">
+                  <div className="aspect-[2.18] overflow-hidden">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={680}
+                      height={340}
+                      loading="lazy"
+                      unoptimized
+                      className="size-full object-cover object-[center_35%]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-display flex items-center gap-2.5 text-xl font-bold leading-6 tracking-[-0.025em] text-white">
+                      <Icon size={21} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
                       {title}
                     </h3>
-
-                    <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                    <div className="mt-7 h-px w-full bg-gradient-to-r from-[#96ed08]/25 to-transparent" />
+                    <p className="mt-2 text-[0.9375rem] leading-[1.5] text-white/75">{text}</p>
                   </div>
                 </article>
               ))}
