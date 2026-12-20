@@ -1,0 +1,37 @@
+.card {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ffffff1c;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #171e14, #10160e);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  border-bottom: 1px solid #ffffff1a;
+  background: #182116;
+}
+
+.copy {
+  padding: clamp(.8rem, 1.65vw, 1.17rem);
+}
+
+.copy h3 {
+  margin: 0;
+  color: #f5f6ef;
+  font-size: clamp(1.02rem, 1.4vw, 1.19rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.copy p {
+  margin: .38rem 0 0;
+  color: #c6cec3;
+  font-size: .92rem;
+  line-height: 1.5;
+}

@@ -11,6 +11,7 @@ import { getPublishedHomepage } from "@/lib/website/homepage";
 import AnnouncementTicker from "@/components/marketing/AnnouncementTicker";
 import HolidayAtmosphere from "@/components/marketing/HolidayAtmosphere";
 import TechnologyGallery from "@/components/marketing/TechnologyGallery";
+import HomeTechnologyPhotoCard from "./home-technology-photo-card";
 
 
 // Refresh published Website Studio content without requiring a new deployment.
@@ -164,15 +165,7 @@ export default async function Home() {
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {technologyBenefits.map(({ icon: Icon, title, description }) => (
-                  <div key={title} className="group rounded-2xl border border-white/[0.12] bg-[#111a12]/90 p-5 transition-colors hover:border-[#96ed08]/50 hover:bg-[#172218]">
-                    <div className="grid size-11 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={22} strokeWidth={1.9} />
-                    </div>
-                    <h3 className="mt-4 text-base font-bold text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/60">{description}</p>
-                  </div>
-                ))}
+                {technologyBenefits.map(({ title, description }, __akigoTechnologyIndex) => (<HomeTechnologyPhotoCard key={title} index={__akigoTechnologyIndex} label={title}><h3>{title}</h3><p>{description}</p></HomeTechnologyPhotoCard>))}
               </div>
 
               <Link href="/download" className={`${primaryButton} mt-8 w-fit`}>
