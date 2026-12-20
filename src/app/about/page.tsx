@@ -210,22 +210,63 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="border-t border-white/10 bg-[#030904]">
-            <div className="mx-auto grid max-w-[1920px] gap-8 px-5 py-10 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-6 lg:px-[min(5vw,96px)] xl:gap-10 xl:py-14">
-              {[
-                { icon: CarFront, title: "Rides", text: "Reliable, convenient rides across your city." },
-                { icon: Users, title: "Driver opportunities", text: "Flexible earning opportunities with the support you deserve." },
-                { icon: PackageCheck, title: "Local delivery", text: "Fast, dependable delivery for people and businesses nearby." },
-                { icon: Store, title: "Business solutions", text: "Mobility and delivery tools to help local businesses grow." },
-              ].map(({ icon: Icon, title, text }) => (
-                <div key={title} className="min-w-0 border-white/15 last:border-r-0 lg:border-r lg:pr-5">
-                  <Icon aria-hidden="true" className="size-8 text-[#96ed08] xl:size-10" strokeWidth={1.8} />
-                  <h2 className="mt-4 text-lg font-bold leading-tight text-white xl:text-[clamp(1.25rem,1.6vw,1.875rem)]">{title}</h2>
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/75 xl:text-base 2xl:text-lg">{text}</p>
-                </div>
-              ))}
-            </div>
+        <section aria-label="AkiGO services" className="border-t border-white/10 bg-[#030904]">
+          <div className="mx-auto grid max-w-[1920px] grid-cols-1 gap-x-5 gap-y-9 px-5 py-9 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:px-[min(5vw,96px)] xl:gap-x-7 xl:py-12">
+            {[
+              {
+                title: "Rides",
+                text: "Find a ride for your morning commute, an airport pickup, or a night out.",
+                href: "/ride",
+                image: "/images/about-services/rides.webp",
+                icon: CarFront,
+              },
+              {
+                title: "Driver opportunities",
+                text: "Choose when to drive and see what you earn on each trip.",
+                href: "/drive",
+                image: "/images/about-services/drive.webp",
+                icon: Users,
+              },
+              {
+                title: "Local delivery",
+                text: "Send meals, documents, and packages across town with a local courier.",
+                href: "/deliver",
+                image: "/images/about-services/delivery.webp",
+                icon: PackageCheck,
+              },
+              {
+                title: "Business solutions",
+                text: "Arrange rides for your team and deliveries for your customers.",
+                href: "/business",
+                image: "/images/about-services/business.webp",
+                icon: Store,
+              },
+            ].map(({ title, text, href, image, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
+              >
+                <Image
+                  src={image}
+                  alt=""
+                  width={768}
+                  height={432}
+                  loading="lazy"
+                  unoptimized
+                  className="block h-auto w-full rounded-2xl"
+                />
+                <h2 className="mt-4 flex items-center gap-2 text-lg font-bold leading-tight tracking-tight text-white transition-colors group-hover:text-[#96ed08] group-focus-visible:text-[#96ed08] lg:text-base xl:text-xl 2xl:text-2xl">
+                  <Icon aria-hidden="true" className="size-5 shrink-0 text-[#96ed08] xl:size-6" strokeWidth={1.8} />
+                  {title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-white/75 xl:text-base">
+                  {text}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
 
