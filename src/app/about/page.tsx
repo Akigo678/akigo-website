@@ -5,11 +5,7 @@ import {
   CarFront,
   Check,
   Compass,
-  Handshake,
-  HeartHandshake,
-  Lightbulb,
   PackageCheck,
-  ShieldCheck,
   Store,
   Target,
   Users,
@@ -56,32 +52,38 @@ const platformAreas = [
 
 const values = [
   {
-    icon: Target,
+    image: "/images/about-values/clarity.webp",
+    imageAlt: "A rider follows the pickup route on her phone as her car arrives.",
     title: "Clarity",
     text: "People should understand what is happening, what comes next, and what information matters.",
   },
   {
-    icon: ShieldCheck,
+    image: "/images/about-values/responsibility.webp",
+    imageAlt: "A reviewer checks a driver profile and its access permissions.",
     title: "Responsibility",
     text: "Safety, permissions, review processes, and controlled access belong in the core product.",
   },
   {
-    icon: HeartHandshake,
+    image: "/images/about-values/respect.webp",
+    imageAlt: "A driver holds the car door open for an older passenger.",
     title: "Respect",
     text: "Riders, drivers, couriers, businesses, and communities should all be treated with dignity.",
   },
   {
-    icon: Lightbulb,
+    image: "/images/about-values/practical-innovation.webp",
+    imageAlt: "A courier on an electric bike uses a bike lane beside slow traffic.",
     title: "Practical innovation",
     text: "Technology should solve real transportation and delivery problems without unnecessary complexity.",
   },
   {
-    icon: Handshake,
+    image: "/images/about-values/local-partnership.webp",
+    imageAlt: "A café owner and a courier shake hands beside a takeaway order.",
     title: "Local partnership",
     text: "AkiGO is being built to work with local businesses, organizations, drivers, and communities.",
   },
   {
-    icon: Compass,
+    image: "/images/about-values/long-term-thinking.webp",
+    imageAlt: "Two planners study a map of possible routes across the city.",
     title: "Long-term thinking",
     text: "Growth should follow product readiness, operational discipline, and responsible market preparation.",
   },
@@ -590,21 +592,25 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {values.map(({ icon: Icon, title, text }) => (
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {values.map(({ image, imageAlt, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/30"
+                  className="min-w-0 overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] transition duration-300 hover:border-[#96ed08]/30 motion-safe:hover:-translate-y-1"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    width={584}
+                    height={438}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="p-5 sm:p-6 xl:p-7">
+                    <h3 className="font-display text-2xl font-bold">{title}</h3>
+                    <p className="mt-3 leading-7 text-white/65">{text}</p>
                   </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
                 </article>
               ))}
             </div>
