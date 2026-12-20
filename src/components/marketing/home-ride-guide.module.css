@@ -2,51 +2,53 @@
   --guide-accent: #96ed08;
   --guide-ink: #f5f6ee;
   --guide-muted: #c4cebf;
+  --guide-edge: #343e30;
+  scroll-margin-top: 7rem;
   color: var(--guide-ink);
-  padding-block: clamp(3.25rem, 7vw, 6.5rem);
-  background: radial-gradient(ellipse at 55% 105%, #1a2811 0, transparent 64%), #0b0e0a;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: radial-gradient(ellipse at 95% 35%, #182310, transparent 67%), #0b0e0a;
   border-block: 1px solid #ffffff14;
 }
 
+.inner {
+  width: min(100% - 2rem, 69rem);
+  margin-inline: auto;
+}
+
 .heading {
-  max-width: 19ch;
-  margin: 0 auto clamp(1.75rem, 4.5vw, 3.5rem);
-  font-size: clamp(2.35rem, 5vw, 4.75rem);
-  line-height: 1;
+  margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(2.25rem, 5vw, 4.35rem);
+  line-height: 1.02;
   font-weight: 800;
   letter-spacing: -.06em;
   text-wrap: balance;
-  text-align: center;
 }
 
 .heading span {
   color: var(--guide-accent);
-  white-space: nowrap;
 }
 
 .steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.9rem, 2.1vw, 1.75rem);
   list-style: none;
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
   margin: 0;
   padding: 0;
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding: .6rem;
-  border: 1px solid #ffffff20;
-  border-radius: clamp(1.125rem, 2.6vw, 1.75rem);
-  background: #151c13;
+  padding: clamp(.5rem, 1vw, .8rem);
+  border: 1px solid var(--guide-edge);
+  border-radius: clamp(1rem, 2vw, 1.55rem);
+  background: linear-gradient(119deg, #172016, #10160f 80%);
 }
 
 .art {
-  margin: 0;
   overflow: hidden;
-  border-radius: clamp(.8rem, 1.8vw, 1.2rem);
+  border-radius: clamp(.7rem, 1.18vw, 1rem);
   aspect-ratio: 3 / 2;
   background: #253a23;
 }
@@ -56,51 +58,52 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
 }
 
 .copy {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: clamp(.65rem, 1vw, 1rem);
-  padding: clamp(1rem, 1.9vw, 1.55rem) clamp(.55rem, 1.25vw, .95rem);
+  align-content: center;
+  gap: clamp(.75rem, 1.6vw, 1.2rem);
+  padding: 1.3rem .65rem 1.5rem;
 }
 
 .stepNumber {
-  width: 2.3rem;
-  height: 2.3rem;
   display: grid;
   place-items: center;
-  border-radius: .72rem;
-  background: #96ed0821;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid #96ed086b;
+  border-radius: 50%;
+  background: #96ed081a;
   color: var(--guide-accent);
-  font-size: 1rem;
-  font-weight: 850;
+  font-size: .94rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .copy h3 {
-  margin: .05rem 0 .4rem;
-  font-size: clamp(1.12rem, 1.7vw, 1.45rem);
-  line-height: 1.22;
+  margin: .06rem 0 .55rem;
+  font-size: clamp(1.27rem, 2.65vw, 2rem);
+  line-height: 1.14;
   font-weight: 760;
-  letter-spacing: -.025em;
+  letter-spacing: -.037em;
 }
 
 .copy p {
+  max-width: 36ch;
   margin: 0;
   color: var(--guide-muted);
-  font-size: .9375rem;
-  line-height: 1.55;
+  font-size: clamp(.97rem, 1.32vw, 1.12rem);
+  line-height: 1.56;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: .75rem;
-  margin-top: clamp(1.5rem, 3.5vw, 2.7rem);
+  margin-top: clamp(1.4rem, 3vw, 2.25rem);
 }
 
 .primary,
@@ -109,13 +112,13 @@
   min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: .6rem;
+  gap: .55rem;
   padding: .65rem 1.05rem;
-  border-radius: .85rem;
+  border-radius: .75rem;
+  text-align: center;
   text-decoration: none;
   font-size: .9375rem;
   font-weight: 800;
-  white-space: nowrap;
 }
 
 .primary {
@@ -129,7 +132,7 @@
 
 .secondary {
   color: var(--guide-ink);
-  border: 1px solid #ffffff35;
+  border: 1px solid #ffffff38;
 }
 
 .secondary:hover {
@@ -143,16 +146,24 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 767px) {
-  .steps {
-    max-width: 30rem;
-    grid-template-columns: minmax(0, 1fr);
-    margin-inline: auto;
+@media (min-width: 45rem) {
+  .card {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+
+  .copy {
+    padding: 1rem clamp(1.3rem, 4.15vw, 3.9rem);
+  }
+
+  .stepNumber {
+    width: 2.55rem;
+    height: 2.55rem;
+    font-size: 1rem;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 26rem) {
   .actions > a {
-    width: 100%;
+    flex: 1 0 100%;
   }
 }

@@ -4,8 +4,8 @@ const steps = [
   {
     title: "Plan your trip",
     detail: "Enter a pickup and destination above to check an estimated fare.",
-    image: "plan-your-trip-phone-angle.webp",
-    alt: "Cartoon of a rider checking a route on her phone",
+    image: "plan-your-trip-over-the-shoulder.webp",
+    alt: "Over-the-shoulder cartoon of a rider viewing her route on a phone",
   },
   {
     title: "Book in AkiGO Rider",
@@ -24,7 +24,7 @@ const steps = [
 export default function HomeRideGuide() {
   return (
     <section id="how-to-ride" className={styles.section} aria-labelledby="how-to-ride-title">
-      <div className="site-container">
+      <div className={styles.inner}>
         <h2 id="how-to-ride-title" className={`font-display ${styles.heading}`}>
           How to ride <span>with AkiGO</span>
         </h2>
