@@ -101,23 +101,31 @@ const technologyPrinciples = [
 const roadmap = [
   {
     number: "01",
-    title: "Build the core platform",
-    text: "Develop the rider, driver, delivery, business, admin, payment, dispatch, and support experiences.",
+    title: "Rides and deliveries",
+    text: "AkiGO connects riders with drivers and helps local shops and restaurants deliver orders to their customers.",
+    image: "/images/about-growth/rides-and-deliveries.webp",
+    imageAlt: "A rider waves to her driver as a courier cycles past a local shop.",
   },
   {
     number: "02",
-    title: "Strengthen production readiness",
-    text: "Review security, permissions, reliability, monitoring, operational controls, and end-to-end workflows.",
+    title: "Trip support",
+    text: "Riders and drivers can review trip details, report a problem, and reach support directly from the app.",
+    image: "/images/about-growth/trip-support.webp",
+    imageAlt: "A support specialist reviews a trip route on her screen.",
   },
   {
     number: "03",
-    title: "Validate in controlled markets",
-    text: "Test real operations carefully before expanding availability.",
+    title: "Local feedback",
+    text: "Feedback from drivers and shop owners helps us give riders clearer directions, like which entrance to use for pickup.",
+    image: "/images/about-growth/local-feedback.webp",
+    imageAlt: "A driver and a shop owner share ideas with a team member at a café.",
   },
   {
     number: "04",
-    title: "Expand responsibly",
-    text: "Grow into additional markets only when technology, operations, support, and compliance are ready.",
+    title: "New markets",
+    text: "Before we enter a new city, we assess driver availability, plan for customer support, and review local requirements.",
+    image: "/images/about-growth/new-markets.webp",
+    imageAlt: "A car heads toward a city skyline beneath two connected map pins.",
   },
 ];
 
@@ -684,39 +692,45 @@ export default function AboutPage() {
                 Responsible growth
               </p>
 
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Build carefully. Validate thoroughly. Expand responsibly.
+              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] text-balance sm:text-5xl">
+                Reliable service starts locally.
               </h2>
 
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                AkiGO’s launch path is based on readiness rather than unsupported
-                dates, market claims, or artificial growth targets.
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/65">
+                Orlando is AkiGO’s home market. What we learn from riders,
+                drivers, couriers, and local businesses guides how we improve
+                service and where we grow next.
               </p>
             </div>
 
-            <div className="relative mt-12">
-              <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-[#96ed08] via-[#96ed08]/45 to-white/10 xl:block" />
-
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                {roadmap.map(({ number, title, text }) => (
-                  <article
-                    key={number}
-                    className="relative rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6"
-                  >
-                    <div className="relative z-10 grid size-12 place-items-center rounded-2xl bg-[#96ed08] font-extrabold text-black">
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {roadmap.map(({ number, title, text, image, imageAlt }) => (
+                <article
+                  key={number}
+                  className="min-w-0 overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] transition duration-300 hover:border-[#96ed08]/30 motion-safe:hover:-translate-y-1"
+                >
+                  <Image
+                    src={image}
+                    alt={imageAlt}
+                    width={716}
+                    height={537}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="relative -mt-5 px-5 pb-6 xl:px-6">
+                    <span className="grid size-10 place-items-center rounded-xl bg-[#96ed08] text-sm font-extrabold text-black ring-4 ring-[#0b0b0b]">
                       {number}
-                    </div>
-
-                    <h3 className="font-display mt-7 text-xl font-bold">
+                    </span>
+                    <h3 className="font-display mt-4 text-xl font-bold">
                       {title}
                     </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
+                    <p className="mt-3 text-sm leading-6 text-white/65">
                       {text}
                     </p>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
