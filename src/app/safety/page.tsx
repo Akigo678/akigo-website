@@ -364,104 +364,93 @@ export default function SafetyPage() {
         </section>
 
         {/* RIDER DRIVER DELIVERY */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="safety-roles-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 lg:py-16"
+        >
           <div className="site-container">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+            <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-10">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#96ed08]">
                   Across the platform
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+                <h2
+                  id="safety-roles-heading"
+                  className="font-display mt-3 text-balance text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.07] tracking-[-0.05em] text-white"
+                >
                   Safety for riders, drivers, and deliveries.
                 </h2>
               </div>
-
-              <p className="max-w-2xl text-base leading-7 text-white/55 lg:justify-self-end">
+              <p className="max-w-xl text-base leading-7 text-white/75 lg:pb-1 lg:text-lg">
                 Different journeys need different tools, but they should all
                 support visibility, communication, reporting, and access to
                 help.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <CarFront size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Rider safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Stay connected throughout the trip.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {riderSafety.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
+            <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-3">
+              {[
+                {
+                  label: "Rider safety",
+                  title: "Stay connected throughout the trip.",
+                  image: "/images/safety-roles/rider.webp",
+                  alt: "A passenger wearing a seat belt checks her phone in the back seat.",
+                  icon: CarFront,
+                  items: riderSafety,
+                },
+                {
+                  label: "Driver safety",
+                  title: "Tools built for real driving situations.",
+                  image: "/images/safety-roles/driver.webp",
+                  alt: "A driver looks ahead with both hands on the steering wheel.",
+                  icon: UserCheck,
+                  items: driverSafety,
+                },
+                {
+                  label: "Delivery safety",
+                  title: "Clear progress from pickup to drop-off.",
+                  image: "/images/safety-roles/delivery.webp",
+                  alt: "A courier hands a parcel to a customer at his front door.",
+                  icon: PackageCheck,
+                  items: deliverySafety,
+                },
+              ].map(({ label, title, image, alt, icon: Icon, items }) => (
+                <article
+                  key={label}
+                  className="overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0e100e] sm:grid sm:grid-cols-2 sm:items-center lg:block"
+                >
+                  <div>
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={960}
+                      height={480}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                    <div className="px-5 pt-5 sm:pb-5 lg:pb-0 xl:px-6 xl:pt-6">
+                      <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
+                        <Icon size={19} aria-hidden="true" />
+                        {label}
+                      </p>
+                      <h3 className="font-display mt-2.5 text-balance text-2xl font-bold leading-[1.14] tracking-[-0.035em] text-white xl:text-[1.7rem]">
+                        {title}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <UserCheck size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Driver safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Tools built for real driving situations.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {driverSafety.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <PackageCheck size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Delivery safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Clear progress from pickup to drop-off.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {deliverySafety.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
+                  </div>
+                  <ul className="mx-5 mt-5 space-y-3 border-t border-white/10 py-5 sm:mt-0 sm:border-t-0 lg:mt-5 lg:border-t xl:mx-6 xl:pb-6">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm leading-[1.4rem] text-white/80 xl:text-[0.9375rem]">
+                        <span aria-hidden="true" className="mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
         </section>
