@@ -6,7 +6,6 @@ import {
   CalendarClock,
   CarFront,
   Check,
-  Clock3,
   FileCheck2,
   Headphones,
   MapPinned,
@@ -24,24 +23,26 @@ import { getPublishedHomepage } from "@/lib/website/homepage";
 
 export const revalidate = 60;
 
+import driverBenefitPhotos from "./driver-benefit-photos.module.css";
+
 const driverBenefits = [
   {
-    icon: Clock3,
+    image: "drive-on-your-schedule.webp",
     title: "Drive on your schedule",
     text: "Go online when you are ready and manage your availability from the driver app.",
   },
   {
-    icon: Route,
+    image: "clear-trip-details.webp",
     title: "Clear trip details",
     text: "Review pickup, destination, route, and driver-pay information before accepting.",
   },
   {
-    icon: ShieldCheck,
+    image: "driver-safety-tools.webp",
     title: "Driver safety tools",
     text: "Access support, reporting, trip sharing, and safety features designed for the road.",
   },
   {
-    icon: WalletCards,
+    image: "earnings-visibility.webp",
     title: "Earnings visibility",
     text: "Track completed trips, earnings activity, incentives, and payout progress in one place.",
   },
@@ -262,25 +263,22 @@ export default async function DrivePage() {
             </div>
 
             <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {driverBenefits.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
-                >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
-                    </div>
-
-                    <h3 className="font-display mt-8 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                    <div className="mt-7 h-px w-full bg-gradient-to-r from-[#96ed08]/25 to-transparent" />
+              {driverBenefits.map(({ image, title, text }) => (
+                <article key={title} className={driverBenefitPhotos.card}>
+                  {/* Locally optimized WebP; the adjacent text explains the feature. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/images/driver-benefit-photos/${image}`}
+                    alt=""
+                    width={720}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                    className={driverBenefitPhotos.photo}
+                  />
+                  <div className={driverBenefitPhotos.copy}>
+                    <h3 className="font-display">{title}</h3>
+                    <p>{text}</p>
                   </div>
                 </article>
               ))}
