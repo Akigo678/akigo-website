@@ -271,59 +271,53 @@ export default function AboutPage() {
         </section>
 
         {/* WHY AKIGO */}
-        <section className="relative isolate overflow-hidden border-t border-white/[0.06] bg-[#020503] py-24 sm:py-28 lg:py-36">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_3%_3%,rgba(150,237,8,.09),transparent_32%),radial-gradient(ellipse_at_96%_92%,rgba(150,237,8,.12),transparent_33%)]" />
-          <svg aria-hidden="true" className="pointer-events-none absolute -bottom-9 -left-10 hidden h-[45%] w-[60%] opacity-80 lg:block" viewBox="0 0 900 330" fill="none" preserveAspectRatio="none">
-            <path d="M-20 296 C145 296 144 252 219 252 H294 C361 252 348 205 429 205 H520 C586 205 551 148 635 148 H940" stroke="#96ed08" strokeOpacity=".12" strokeWidth="2" />
-            <path d="M-20 275 C135 275 142 225 231 225 H301 C362 225 350 176 439 176 H514 C589 176 574 126 646 126 H940" stroke="#96ed08" strokeOpacity=".88" strokeWidth="3" />
-            <circle cx="363" cy="175" r="19" fill="#101a06" stroke="#96ed08" strokeWidth="2" />
-            <path d="m354 174 16-7-5 17-4-7-7-3Z" fill="#d2ff83" />
-            <path d="M0 312 250 312 320 275 500 275 610 320 860 320" stroke="#96ed08" strokeOpacity=".09" strokeWidth="2" />
-          </svg>
-          <svg aria-hidden="true" className="pointer-events-none absolute right-0 top-0 hidden h-[34%] w-[42%] lg:block" viewBox="0 0 650 230" fill="none" preserveAspectRatio="none">
-            <path d="M-20 15 110 100 H330 C396 100 360 48 428 48 H620" stroke="#96ed08" strokeOpacity=".15" strokeWidth="2" />
-            <path d="M-20 0 125 82 H330 C396 82 364 28 428 28 H620" stroke="#96ed08" strokeOpacity=".76" strokeWidth="3" />
-            <path d="M620 26a15 15 0 0 0-30 0c0 11 15 28 15 28s15-17 15-28Z" fill="#96ed08" />
-            <circle cx="605" cy="25" r="5" fill="#142104" />
-          </svg>
-
-          <div className="site-container relative grid items-center gap-14 lg:grid-cols-[1fr_1.04fr] lg:gap-16 xl:gap-24">
-            <div className="relative z-10 max-w-[670px]">
+        <section aria-labelledby="about-why-title" className="border-t border-white/[0.07] bg-[#050805] py-14 sm:py-20 lg:py-24">
+          <div className="site-container grid items-center gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 xl:gap-20">
+            <div className="max-w-[36rem]">
               <p className="text-sm font-extrabold uppercase tracking-[0.25em] text-[#96ed08]">Why AkiGO</p>
-              <h2 className="font-display mt-8 text-[clamp(2.6rem,4.3vw,4.7rem)] font-extrabold leading-[1.08] tracking-[-0.055em] text-white">
-                Local movement should feel <span className="text-[#96ed08]">more connected.</span>
+              <h2 id="about-why-title" className="font-display mt-5 text-[clamp(2.65rem,5.2vw,4.75rem)] font-extrabold leading-[1.03] tracking-[-0.055em] text-white">
+                One morning. <span className="block text-[#96ed08]">Two trips.</span>
               </h2>
-              <p className="mt-9 max-w-[590px] text-lg leading-[1.6] text-white/85 sm:text-xl">
-                Rides, deliveries, drivers, and local businesses should work together, not in separate systems.
+              <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl sm:leading-relaxed">
+                At sunrise, a baker catches a ride to open her shop. A courier delivers her first order of croissants across town while she serves customers at the counter.
               </p>
-              <p className="mt-7 max-w-[590px] text-lg leading-[1.6] text-white/85 sm:text-xl">
-                AkiGO is building one connected platform to make everyday movement simpler, clearer, and more dependable.
+              <p className="mt-4 text-lg font-semibold leading-relaxed text-white sm:text-xl sm:leading-relaxed">
+                With AkiGO, she can arrange both trips in one place.
               </p>
+              <Link href="/launch-markets#market-interest" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-bold text-[#96ed08] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:text-lg">
+                Bring AkiGO to your city <ArrowRight size={20} aria-hidden="true" />
+              </Link>
             </div>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/30 bg-[linear-gradient(135deg,rgba(20,32,10,.87)_0%,#080b07_40%,rgba(21,36,10,.88)_100%)] p-6 shadow-[0_20px_90px_rgba(0,0,0,.35)] sm:p-9">
-              <div className="pointer-events-none absolute -right-28 -top-36 size-80 rounded-full bg-[#96ed08]/10 blur-[90px]" />
-              <div className="relative">
-                <p className="text-sm font-extrabold uppercase tracking-[0.24em] text-[#96ed08] sm:text-base">The opportunity</p>
-                <div className="mt-7 space-y-3">
-                  {[
-                    "Clear choices for riders",
-                    "Flexible tools for drivers",
-                    "Everyday local delivery",
-                    "Smarter solutions for businesses",
-                    "Stronger community connections",
-                  ].map((item, index) => (
-                    <div key={item} className="flex min-h-[75px] items-center gap-5 rounded-[1.2rem] border border-white/20 bg-black/55 px-5 py-4 sm:gap-6 sm:px-6">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#96ed08] text-base font-extrabold text-[#96ed08]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="h-9 w-px shrink-0 bg-[#96ed08]/35" />
-                      <p className="text-base font-bold leading-snug text-white sm:text-lg">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <fieldset className="relative grid min-w-0 grid-cols-2 gap-x-2 gap-y-3 border-0 p-0 sm:gap-x-3 sm:gap-y-4">
+              <legend className="sr-only">Choose a scene from the baker’s morning</legend>
+              <input type="radio" name="about-bakery" id="why-ride" value="ride" className="peer/ride sr-only" defaultChecked />
+              <input type="radio" name="about-bakery" id="why-delivery" value="delivery" className="peer/delivery sr-only" />
+              <Image
+                src="/images/about-why/ride.webp"
+                alt="A baker waves goodbye to her driver outside the bakery at sunrise."
+                width={960}
+                height={640}
+                loading="lazy"
+                unoptimized
+                className="col-start-1 col-end-3 row-start-1 block h-auto w-full rounded-3xl peer-checked/delivery:invisible"
+              />
+              <Image
+                src="/images/about-why/delivery.webp"
+                alt="The baker hands a box of fresh croissants to a courier at the counter."
+                width={960}
+                height={640}
+                loading="lazy"
+                unoptimized
+                className="invisible col-start-1 col-end-3 row-start-1 block h-auto w-full rounded-3xl peer-checked/delivery:visible"
+              />
+              <label htmlFor="why-ride" className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-2 py-2 text-center text-sm font-bold text-white hover:border-[#96ed08] peer-checked/ride:border-[#96ed08] peer-checked/ride:bg-[#96ed08] peer-checked/ride:text-black peer-focus-visible/ride:outline-2 peer-focus-visible/ride:outline-offset-4 peer-focus-visible/ride:outline-white sm:text-base">
+                <CarFront aria-hidden="true" size={19} className="shrink-0" /> Ride to work
+              </label>
+              <label htmlFor="why-delivery" className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-2 py-2 text-center text-sm font-bold text-white hover:border-[#96ed08] peer-checked/delivery:border-[#96ed08] peer-checked/delivery:bg-[#96ed08] peer-checked/delivery:text-black peer-focus-visible/delivery:outline-2 peer-focus-visible/delivery:outline-offset-4 peer-focus-visible/delivery:outline-white sm:text-base">
+                <PackageCheck aria-hidden="true" size={19} className="shrink-0" /> First delivery
+              </label>
+            </fieldset>
           </div>
         </section>
 
