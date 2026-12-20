@@ -100,19 +100,18 @@ export default function HomeOrlandoExplorer() {
           </div>
 
           <aside className={styles.guides} aria-label="Orlando trip tips">
-            <a className={styles.guide} href="https://www.flymco.com/ground-transportation/ride-share/"
-              target="_blank" rel="noopener noreferrer">
+            <a className={styles.guide} href="/ride/orlando-airport">
               <div aria-hidden="true" className={`${styles.guidePhoto} ${styles.airportPhoto}`} />
               <div className={styles.guideCopy}>
                 <h3>Orlando airport pickup &amp; drop-off</h3>
-                <span>Check MCO terminal guidance <span aria-hidden="true">↗</span></span>
+                <span className={styles.guideLink}>Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <a className={styles.guide} href="/ride">
+            <a className={styles.guide} href="/ride/orlando">
               <div aria-hidden="true" className={`${styles.guidePhoto} ${styles.cityPhoto}`} />
               <div className={styles.guideCopy}>
                 <h3>Getting around Orlando</h3>
-                <span>Explore AkiGO rides <span aria-hidden="true">→</span></span>
+                <span className={styles.guideLink}>Learn more <span aria-hidden="true">→</span></span>
               </div>
             </a>
           </aside>

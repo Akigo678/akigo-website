@@ -24,7 +24,6 @@
 }
 .header h2 span {
   color: var(--accent);
-  background: linear-gradient(transparent 79%, #b5ef73 79%, #b5ef73 93%, transparent 93%);
 }
 .header p {
   margin: .85rem 0 0;
@@ -173,27 +172,36 @@
 .primary:hover { background: #adee47; }
 .status:not(:empty) { padding: 0 1rem .95rem; }
 
-.guides { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.guides { display: grid; gap: 1.35rem; align-content: start; min-width: 0; }
 .guide {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: .64rem;
   color: inherit;
-  box-sizing: border-box;
   min-width: 0;
-  overflow: hidden;
   text-decoration: none;
-  border: 1px solid var(--border);
-  background: var(--soft);
-  border-radius: 1.12rem;
-  box-shadow: 0 9px 24px -20px #1e421d38;
+  border-radius: .95rem .95rem .35rem .35rem;
 }
-.guide:hover { border-color: #7ca385; }
-.guidePhoto { height: auto; aspect-ratio: 1.9 / 1; background: #e6eee8 center center / cover no-repeat; border-bottom: 1px solid var(--border); }
+.guidePhoto {
+  aspect-ratio: 1.9 / 1;
+  background: #e6eee8 center center / cover no-repeat;
+  border-radius: .95rem;
+}
 .airportPhoto { background-image: url("/images/home-orlando/orlando-airport-arrivals.webp"); background-position: center 53%; }
 .cityPhoto { background-image: url("/images/home-orlando/orlando-lakefront.webp"); background-position: center 54%; }
-.guideCopy { padding: .8rem .84rem .9rem; }
-.guideCopy h3 { margin: 0 0 .36rem; font-size: 1.04rem; font-weight: 780; line-height: 1.25; }
-.guideCopy > span { color: var(--accent); font-size: .84rem; font-weight: 710; line-height: 1.35; }
-.guide:hover .guideCopy > span { text-decoration: underline; text-underline-offset: .17em; }
+.guideCopy { display: flex; gap: .38rem .7rem; align-items: center; flex-wrap: wrap; padding-inline: .08rem; }
+.guideCopy h3 { flex: 1 1 10ch; margin: 0; font-size: 1.045rem; font-weight: 780; line-height: 1.24; }
+.guideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 1.8rem;
+  color: var(--accent);
+  font-size: .815rem;
+  font-weight: 740;
+  white-space: nowrap;
+}
+.guide:hover .guideLink, .guide:focus-visible .guideLink { text-decoration: underline; text-underline-offset: .17em; }
 .section :is(button, a, iframe):focus-visible { outline: 2px solid #255734; outline-offset: 2px; }
 
 @media (min-width: 47.5rem) {
