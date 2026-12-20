@@ -12,7 +12,7 @@ export default function RideOptionsView({browserMapsKey}: {browserMapsKey:string
     if(browserMapsKey) view.setAttribute("browser-maps-key",browserMapsKey);
     const moduleScript=document.createElement("script");
     moduleScript.type="module";
-    moduleScript.src="/ride-planner/ride-options.mjs?v=akigo-ride-white-2";
+    moduleScript.src="/ride-planner/ride-options.mjs?v=akigo-ride-white-2-original-header";
     moduleScript.onerror=()=>{
       if(!view.isConnected) return;
       const link=document.createElement("a");

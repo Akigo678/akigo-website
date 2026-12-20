@@ -282,7 +282,7 @@ class AkiGoRideOptions extends HTMLElement{
     if(!document.head.querySelector("link[data-akigo-ride-light-shell]")){
       const lightShell=document.createElement("link");
       lightShell.rel="stylesheet";
-      lightShell.href="/ride-planner/ride-options-light-shell.css?v=1";
+      lightShell.href="/ride-planner/ride-options-light-shell.css?v=3-original-header";
       lightShell.setAttribute("data-akigo-ride-light-shell","");
       document.head.append(lightShell);
     }
