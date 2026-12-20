@@ -88,6 +88,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
   gap: .25rem;
   min-height: 2.5rem;
   margin: .32rem .42rem .32rem 0;
@@ -120,6 +121,7 @@
 .actions :is(a, button) { display: inline-flex; min-height: 2.7rem; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 780; }
 .actions a, .status a { color: #b8f77a; text-underline-offset: .2rem; text-decoration: underline; }
 .primary { border: 1px solid var(--lime); border-radius: .7rem; background: var(--lime); color: #11190a; cursor: pointer; padding: .42rem .69rem; }
+.actions a.primary { color: #11190a; text-decoration: none; }
 .primary:hover { background: #b1f94b; }
 .status:not(:empty) { padding: 0 1rem 1rem; }
 

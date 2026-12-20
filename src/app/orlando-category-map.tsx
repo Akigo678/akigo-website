@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Destination } from "./orlando-destinations";
+import type { PinnedDestination } from "./orlando-destinations";
 import styles from "./home-orlando-explorer.module.css";
 
-type Point = Destination["point"];
+type Point = PinnedDestination["point"];
 type LeafletMap = {
   remove(): void;
   fitBounds(points: readonly Point[], options: { padding: [number, number]; maxZoom: number; animate: boolean }): void;
@@ -60,11 +60,12 @@ function loadMap(): Promise<Leaflet> {
   return loading;
 }
 
-export default function OrlandoCategoryMap({ places, place, select, fallback }: {
-  places: readonly Destination[];
-  place: Destination;
+export default function OrlandoCategoryMap({ places, place, select, fallback, fallbackName }: {
+  places: readonly PinnedDestination[];
+  place: PinnedDestination | undefined;
   select(id: string): void;
   fallback: string;
+  fallbackName: string;
 }) {
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
@@ -138,14 +139,16 @@ export default function OrlandoCategoryMap({ places, place, select, fallback }: 
     const active = model.current;
     if (!initialized || !active) return;
     for (const [id, marker] of markers.current) {
-      marker.getElement()?.classList.toggle("akigo-orlando-pin-active", place.id === id);
+      marker.getElement()?.classList.toggle("akigo-orlando-pin-active", place?.id === id);
     }
-    active.map.panInside(place.point, { padding: [40, 40], animate: false });
+    if (place) active.map.panInside(place.point, { padding: [40, 40], animate: false });
+    else if (places.length === 1) active.map.setView(places[0].point, 14);
+    else if (places.length) active.map.fitBounds(places.map(stop => stop.point), { padding: [42, 40], maxZoom: 14, animate: false });
   }, [initialized, places, place]);
 
   return (
     <div ref={shell} className={styles.mapShell}>
-      {!tilesReady && fallbackReady && <iframe className={styles.mapFallback} src={fallback} title={`Map near ${place.name}`}
+      {!tilesReady && fallbackReady && <iframe className={styles.mapFallback} src={fallback} title={`Map near ${fallbackName}`}
         loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />}
       {!tilesReady && !fallbackReady && attempted && <p className={styles.mapLoading} role="status">Loading map…</p>}
       <div ref={canvas} className={styles.mapCanvas} data-ready={tilesReady} role="region"

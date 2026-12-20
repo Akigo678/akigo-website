@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { destinations, mapUrls, prefillOrlandoDropoff, type Destination } from "./orlando-destinations";
+import { useCallback, useMemo, useState } from "react";
+import { branchSearchUrl, destinations, isPinned, mapUrls, prefillOrlandoDropoff,
+  type PinnedDestination } from "./orlando-destinations";
 import OrlandoCategoryMap from "./orlando-category-map";
 import styles from "./home-orlando-explorer.module.css";
 
@@ -11,10 +12,13 @@ export default function HomeOrlandoExplorer() {
   const [status, setStatus] = useState<"idle" | "filled" | "unavailable">("idle");
   const places = destinations[group].places;
   const place = places.find(destination => destination.id === placeId) ?? places[0];
-  const urls = mapUrls(place.point);
+  const pins = useMemo(() => places.filter(isPinned), [places]);
+  const selectedPin = isPinned(place) ? place : undefined;
+  const previewPin = selectedPin ?? pins[0];
+  const urls = previewPin ? mapUrls(previewPin.point) : undefined;
   const changePlace = useCallback((id: string) => { selectPlace(id); setStatus("idle"); }, []);
 
-  function useDropoff(destination: Destination) {
+  function useDropoff(destination: PinnedDestination) {
     selectPlace(destination.id);
     setStatus(prefillOrlandoDropoff(destination, document) ? "filled" : "unavailable");
   }
@@ -24,7 +28,7 @@ export default function HomeOrlandoExplorer() {
       <div className="site-container">
         <header className={styles.header}>
           <h2 id="explore-orlando-title" className="font-display">Explore <span>Orlando</span></h2>
-          <p>Pick a destination, see where it is, and use it as the drop-off for your ride.</p>
+          <p>Find a destination on the map or use a listed address as your ride drop-off.</p>
         </header>
         <div className={styles.filters} role="group" aria-label="Destination categories">
           {destinations.map((category, index) => (
@@ -45,10 +49,18 @@ export default function HomeOrlandoExplorer() {
                       onClick={() => changePlace(destination.id)}>
                       <span><strong>{destination.name}</strong><small>{destination.area}</small></span>
                     </button>
-                    <button className={styles.go} type="button" aria-label={`Use ${destination.name} as drop-off`}
-                      onClick={() => useDropoff(destination)}>
-                      Go <span aria-hidden="true">↗</span>
-                    </button>
+                    {isPinned(destination) ? (
+                      <button className={styles.go} type="button" aria-label={`Use ${destination.name} as drop-off`}
+                        onClick={() => useDropoff(destination)}>
+                        Go <span aria-hidden="true">↗</span>
+                      </button>
+                    ) : (
+                      <a className={styles.go} href={branchSearchUrl(destination)} target="_blank" rel="noopener noreferrer"
+                        aria-label={`Find a location for ${destination.name} in Google Maps (opens in a new tab)`}
+                        onClick={() => changePlace(destination.id)}>
+                        Go <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -56,16 +68,29 @@ export default function HomeOrlandoExplorer() {
           </div>
 
           <div className={styles.mapPanel}>
-            <OrlandoCategoryMap places={places} place={place} select={changePlace} fallback={urls.embedded} />
+            {urls && previewPin && (
+              <OrlandoCategoryMap places={pins} place={selectedPin} select={changePlace}
+                fallback={urls.embedded} fallbackName={previewPin.name} />
+            )}
             <div className={styles.destination}>
               <div className={styles.destinationCopy}>
                 <h3>{place.name}</h3>
-                <p>{place.address}</p>
+                <p>{isPinned(place) ? place.address : "Find the location in Google Maps, then enter its address in the ride planner."}</p>
                 {place.note && <p className={styles.note}>{place.note}</p>}
               </div>
               <div className={styles.actions}>
-                <button type="button" onClick={() => useDropoff(place)} className={styles.primary}>Use as drop-off <span aria-hidden="true">↗</span></button>
-                <a href={urls.open} target="_blank" rel="noopener noreferrer">Open map <span aria-hidden="true">↗</span></a>
+                {isPinned(place) ? (
+                  <>
+                    <button type="button" onClick={() => useDropoff(place)} className={styles.primary}>
+                      Use as drop-off <span aria-hidden="true">↗</span>
+                    </button>
+                    {urls && <a href={place.mapLink ?? urls.open} target="_blank" rel="noopener noreferrer">Open map <span aria-hidden="true">↗</span></a>}
+                  </>
+                ) : (
+                  <a className={styles.primary} href={branchSearchUrl(place)} target="_blank" rel="noopener noreferrer">
+                    Find a location <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
             <div className={styles.status} role="status">
