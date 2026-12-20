@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  Building2,
   CarFront,
   Check,
   Compass,
@@ -24,31 +23,31 @@ import {
 
 const platformAreas = [
   {
-    icon: CarFront,
+    image: "/images/about-platform/ride.webp",
     title: "Ride",
     text: "A rider experience for requesting trips, comparing options, reviewing pricing, and following progress.",
     href: "/ride",
   },
   {
-    icon: Users,
+    image: "/images/about-platform/drive.webp",
     title: "Drive",
     text: "A driver platform focused on flexibility, trip clarity, safety, and earnings visibility.",
     href: "/drive",
   },
   {
-    icon: PackageCheck,
+    image: "/images/about-platform/deliver.webp",
     title: "Deliver",
     text: "Local delivery tools for meals, packages, documents, retail items, and everyday essentials.",
     href: "/deliver",
   },
   {
-    icon: Building2,
+    image: "/images/about-platform/business.webp",
     title: "Business",
     text: "Mobility, delivery, and logistics solutions designed around practical local operations.",
     href: "/business",
   },
   {
-    icon: ShieldCheck,
+    image: "/images/about-platform/safety.webp",
     title: "Safety",
     text: "Visibility, reporting, communication, support, and protected platform workflows.",
     href: "/safety",
@@ -531,33 +530,36 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-              {platformAreas.map(({ icon: Icon, title, text, href }) => (
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-5">
+              {platformAreas.map(({ image, title, text, href }) => (
                 <Link
                   key={title}
                   href={href}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
+                  className="group flex min-w-0 flex-col overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] transition duration-300 hover:border-[#96ed08]/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] motion-safe:hover:-translate-y-1 sm:col-span-2 sm:max-lg:last:col-start-2 lg:max-xl:nth-4:col-start-2 xl:col-span-1"
                 >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
+                  <Image
+                    src={image}
+                    alt=""
+                    width={584}
+                    height={438}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
 
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
-                    </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6 xl:p-5">
+                    <h3 className="font-display text-2xl font-bold">{title}</h3>
 
-                    <h3 className="font-display mt-7 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
+                    <p className="mt-3 text-sm leading-6 text-white/65">
                       {text}
                     </p>
 
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-[#96ed08]">
                       Explore {title}
                       <ArrowRight
                         size={15}
-                        className="transition group-hover:translate-x-1"
+                        aria-hidden="true"
+                        className="transition motion-safe:group-hover:translate-x-1"
                       />
                     </span>
                   </div>
