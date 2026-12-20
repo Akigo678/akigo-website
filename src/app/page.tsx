@@ -12,6 +12,7 @@ import AnnouncementTicker from "@/components/marketing/AnnouncementTicker";
 import HolidayAtmosphere from "@/components/marketing/HolidayAtmosphere";
 import TechnologyGallery from "@/components/marketing/TechnologyGallery";
 import HomeTechnologyPhotoCard from "./home-technology-photo-card";
+import withStraightAppPhone from "./home-app-phone-image";
 
 
 // Refresh published Website Studio content without requiring a new deployment.
@@ -183,7 +184,7 @@ export default async function Home() {
               <div className="pointer-events-none absolute -right-20 top-[-160px] size-[390px] rounded-full bg-[#96ed08]/10 blur-[110px]" />
               <div className="relative grid items-center gap-9 px-7 py-10 sm:px-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:px-12 lg:py-14">
                 <div className="relative min-w-0">
-                  <TechnologyGallery images={published.downloadImages?.length ? published.downloadImages : ["/images/home/technology.png"]} intervalSeconds={published.downloadIntervalSeconds || 5} />
+                  <TechnologyGallery images={withStraightAppPhone(published.downloadImages?.length ? published.downloadImages : ["/images/home/technology.png"])} intervalSeconds={published.downloadIntervalSeconds || 5} />
                 </div>
                 <div className="relative z-10">
                   <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
