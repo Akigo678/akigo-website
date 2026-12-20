@@ -4,7 +4,7 @@ const steps = [
   {
     title: "Plan your trip",
     detail: "Enter a pickup and destination above to check an estimated fare.",
-    image: "plan-your-trip.webp",
+    image: "plan-your-trip-phone-angle.webp",
     alt: "Cartoon of a rider checking a route on her phone",
   },
   {
