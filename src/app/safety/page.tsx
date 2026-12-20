@@ -106,24 +106,32 @@ const deliverySafety = [
 const responseFlow = [
   {
     number: "01",
+    image: "/images/safety-reporting/recognize.webp",
+    alt: "A rider checks the trip on her phone beside a waiting car.",
     icon: AlertTriangle,
     title: "Recognize the issue",
     text: "Use the relevant safety, support, or reporting option available in the app.",
   },
   {
     number: "02",
+    image: "/images/safety-reporting/share.webp",
+    alt: "A phone shows a trip route next to two message bubbles.",
     icon: MessageCircle,
     title: "Share the details",
     text: "Provide accurate trip, delivery, rider, driver, or incident information.",
   },
   {
     number: "03",
+    image: "/images/safety-reporting/escalate.webp",
+    alt: "The rider makes a call from the sidewalk as an ambulance approaches.",
     icon: ShieldAlert,
     title: "Escalate when needed",
     text: "Use emergency services for immediate danger and AkiGO support for platform-related follow-up.",
   },
   {
     number: "04",
+    image: "/images/safety-reporting/document.webp",
+    alt: "A hand fills out a report beside a photo of the car.",
     icon: FileWarning,
     title: "Document the concern",
     text: "Reports can support review, investigation, and account or trip follow-up.",
@@ -456,54 +464,57 @@ export default function SafetyPage() {
         </section>
 
         {/* RESPONSE FLOW */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="safety-reporting-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 lg:py-16"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#96ed08]">
                 When something goes wrong
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                A clear path for reporting and follow-up.
+              <h2
+                id="safety-reporting-heading"
+                className="font-display mt-3 text-balance text-[clamp(2rem,3.55vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.05em] text-white"
+              >
+                A clear path for reporting and <span className="whitespace-nowrap text-[#96ed08]">follow-up.</span>
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                Immediate danger should be handled through local emergency
-                services. Platform concerns can be documented through the
-                appropriate AkiGO support or reporting workflow.
+              <p className="mx-auto mt-5 max-w-[40rem] text-balance text-base leading-6 text-white/75">
+                <strong className="mb-1 block font-bold text-white">
+                  Immediate danger should be handled through local emergency services.
+                </strong>{" "}
+                Platform concerns can be documented through the appropriate AkiGO support or reporting workflow.
               </p>
             </div>
 
-            <div className="relative mt-12">
-              <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-[#96ed08] via-[#96ed08]/45 to-white/10 xl:block" />
-
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                {responseFlow.map(({ number, icon: Icon, title, text }) => (
-                  <article
-                    key={number}
-                    className="relative rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6"
-                  >
-                    <div className="relative z-10 flex items-center justify-between">
-                      <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                        <Icon size={22} />
-                      </div>
-
-                      <span className="font-display text-3xl font-extrabold text-white/[0.06]">
-                        {number}
-                      </span>
+            <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4 xl:gap-5">
+              {responseFlow.map(({ number, icon: Icon, title, text, image, alt }) => (
+                <li key={number} className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#0e100e]">
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={756}
+                    height={504}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="p-5 lg:px-4 xl:px-5">
+                    <div aria-hidden="true" className="flex items-center gap-3 text-[#96ed08]">
+                      <span className="font-display text-2xl font-extrabold leading-none tracking-[-0.04em]">{number}</span>
+                      <span className="h-px flex-1 bg-white/15" />
+                      <Icon size={20} />
                     </div>
-
-                    <h3 className="font-display mt-7 text-xl font-bold">
+                    <h3 className="font-display mt-4 text-balance text-xl font-bold leading-tight tracking-[-0.03em] text-white lg:text-lg xl:text-xl">
                       {title}
                     </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
+                    <p className="mt-2 text-balance text-[0.9375rem] leading-[1.55] text-white/75">
                       {text}
                     </p>
-                  </article>
-                ))}
-              </div>
-            </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
