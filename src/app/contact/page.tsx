@@ -703,104 +703,138 @@ export default function ContactPage() {
         </section>
 
         {/* LOCATION + COMPANY */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <MapPinned size={28} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+        <section
+          aria-label="Service availability and privacy"
+          className="border-t border-white/[.08] pt-10 sm:pt-14 lg:pt-16"
+        >
+          <div className="site-container grid gap-5 md:grid-cols-2 lg:gap-6">
+            <article
+              aria-labelledby="contact-availability-title"
+              className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/[.14] bg-[#0e100f]"
+            >
+              <Image
+                src="/images/contact-guidance/service-availability.webp"
+                alt=""
+                width={1160}
+                height={408}
+                loading="lazy"
+                unoptimized
+                className="block h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 lg:pt-7">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[.16em] text-[#96ed08]">
+                  <MapPinned aria-hidden="true" size={18} className="shrink-0" />
                   Service availability
                 </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
+                <h2
+                  id="contact-availability-title"
+                  className="font-display mt-3 text-balance text-[clamp(1.625rem,2.55vw,1.875rem)] font-extrabold leading-[1.14] tracking-[-.04em] text-white"
+                >
                   AkiGO is preparing for launch.
                 </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
+                <p className="mt-3 mb-3 text-pretty text-base leading-[1.6] text-white/75">
                   Ride, delivery, driver, and business availability depends on
                   confirmed market, operational, compliance, and platform
                   readiness.
                 </p>
-
                 <Link
                   href="/about"
-                  className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]"
+                  className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-md font-bold text-[#96ed08] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
                 >
                   Learn about AkiGO
-                  <ArrowRight size={17} />
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                 </Link>
               </div>
             </article>
 
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <FileText size={28} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+            <article
+              aria-labelledby="contact-privacy-title"
+              className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/[.14] bg-[#0e100f]"
+            >
+              <Image
+                src="/images/contact-guidance/privacy-reminder.webp"
+                alt=""
+                width={1160}
+                height={408}
+                loading="lazy"
+                unoptimized
+                className="block h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 lg:pt-7">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[.16em] text-[#96ed08]">
+                  <FileText aria-hidden="true" size={18} className="shrink-0" />
                   Privacy reminder
                 </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
+                <h2
+                  id="contact-privacy-title"
+                  className="font-display mt-3 text-balance text-[clamp(1.625rem,2.55vw,1.875rem)] font-extrabold leading-[1.14] tracking-[-.04em] text-white"
+                >
                   Share only the information needed.
                 </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
+                <p className="mt-3 mb-3 text-pretty text-base leading-[1.6] text-white/75">
                   Never send passwords, authentication codes, complete
                   payment-card numbers, or other unnecessary sensitive
                   information through email.
                 </p>
-
-                <div className="mt-7 flex items-start gap-3 rounded-xl border border-[#96ed08]/15 bg-[#96ed08]/[0.05] p-4">
-                  <AlertTriangle
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                    size={18}
-                  />
-                  <p className="text-sm leading-6 text-white/58">
-                    For immediate danger, contact the appropriate local
-                    emergency service rather than using this contact form.
-                  </p>
-                </div>
+                <Link
+                  href="/privacy"
+                  className="group mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-md font-bold text-[#96ed08] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
+                >
+                  Read the Privacy Policy
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
               </div>
             </article>
+
+            <div
+              role="note"
+              className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#efbb65]/25 bg-[#17140e] p-4 sm:px-6 sm:py-5 md:col-span-2 lg:justify-center"
+            >
+              <AlertTriangle aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-[#ffcc79]" />
+              <p className="text-pretty text-[.9375rem] leading-6 text-[#f3ebde] sm:text-base">
+                <strong className="font-bold text-[#ffcf82]">For immediate danger,</strong>{" "}
+                contact the appropriate local emergency service rather than using this contact form.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* FINAL CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Need guidance first?
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Explore the AkiGO Help Center.
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Review rider, driver, delivery, business, payment, and
-                    safety information before contacting support.
-                  </p>
-                </div>
-
-                <Link href="/help" className={`${primaryButton} shrink-0`}>
-                  Open Help Center
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
+        <section
+          aria-labelledby="contact-help-title"
+          className="pt-5 pb-10 sm:pb-14 lg:pt-6 lg:pb-16"
+        >
+          <div className="site-container relative isolate overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#0d140a]">
+            <div className="pointer-events-none relative md:absolute md:inset-y-0 md:right-0 md:w-[57%]">
+              <Image
+                src="/images/contact-guidance/help-center.webp"
+                alt=""
+                width={1248}
+                height={408}
+                loading="lazy"
+                unoptimized
+                className="block aspect-[2.45] h-auto w-full object-cover object-[62%_center] md:absolute md:inset-0 md:h-full"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,#0d140a,transparent_25%)] md:bg-[linear-gradient(90deg,#0d140a_0%,rgba(13,20,10,.96)_10%,rgba(13,20,10,.75)_22%,transparent_47%)]" />
+            </div>
+            <div className="relative px-5 pt-4 pb-6 sm:px-7 sm:pb-8 md:w-[58%] md:py-8 lg:px-10 lg:py-9">
+              <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#96ed08]">
+                Need guidance first?
+              </p>
+              <h2
+                id="contact-help-title"
+                className="font-display mt-3 text-balance text-[clamp(1.75rem,3.1vw,2.25rem)] font-extrabold leading-[1.1] tracking-[-.04em] text-white"
+              >
+                Explore the AkiGO Help Center.
+              </h2>
+              <p className="mt-3 max-w-[32rem] text-pretty text-base leading-[1.6] text-white/80">
+                Review rider, driver, delivery, business, payment, and
+                safety information before contacting support.
+              </p>
+              <Link href="/help" className={`${primaryButton} mt-6 max-w-full text-center motion-reduce:transition-none motion-reduce:hover:translate-y-0`}>
+                Open Help Center
+                <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
+              </Link>
             </div>
           </div>
         </section>
