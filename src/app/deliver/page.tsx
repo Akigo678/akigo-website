@@ -6,7 +6,6 @@ import {
   Box,
   Building2,
   CalendarClock,
-  Check,
   Clock3,
   FileText,
   MapPin,
@@ -20,6 +19,7 @@ import {
   Store,
   UtensilsCrossed,
 } from "lucide-react";
+import DeliveryLifecycle from "./DeliveryLifecycle";
 import DeliveryTrackingPreview from "./DeliveryTrackingPreview";
 
 import {
@@ -127,29 +127,6 @@ const trackingItems = [
   { icon: MapPin, label: "Drop-off confirmation" },
   { icon: MessageCircle, label: "In-app messaging" },
   { icon: Headset, label: "Delivery support" },
-];
-
-const deliveryFlow = [
-  {
-    title: "Request created",
-    text: "Pickup and delivery details confirmed",
-    complete: true,
-  },
-  {
-    title: "Courier assigned",
-    text: "Courier is preparing for pickup",
-    complete: true,
-  },
-  {
-    title: "In transit",
-    text: "Live route and delivery updates",
-    complete: false,
-  },
-  {
-    title: "Delivered",
-    text: "Completion confirmation",
-    complete: false,
-  },
 ];
 
 export default async function DeliverPage() {
@@ -352,62 +329,7 @@ export default async function DeliverPage() {
         </section>
 
         {/* DELIVERY FLOW */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="grid gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  Delivery lifecycle
-                </p>
-
-                <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Every important stage stays visible.
-                </h2>
-
-                <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                  A clear status flow helps customers and participating
-                  businesses understand what has happened and what comes next.
-                </p>
-              </div>
-
-              <div className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-6 sm:p-7">
-                <div className="space-y-3">
-                  {deliveryFlow.map((step, index) => (
-                    <div
-                      key={step.title}
-                      className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <div
-                        className={`grid size-10 shrink-0 place-items-center rounded-full ${
-                          step.complete
-                            ? "bg-[#96ed08] text-black"
-                            : "border border-white/[0.12] bg-white/[0.03] text-white/45"
-                        }`}
-                      >
-                        {step.complete ? (
-                          <Check size={18} strokeWidth={3} />
-                        ) : (
-                          <span className="text-sm font-bold">{index + 1}</span>
-                        )}
-                      </div>
-
-                      <div className="flex-1">
-                        <p className="font-bold text-white">{step.title}</p>
-                        <p className="mt-1 text-sm text-white/42">{step.text}</p>
-                      </div>
-
-                      {step.complete && (
-                        <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#96ed08]">
-                          Complete
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <DeliveryLifecycle />
 
         {/* USE CASES */}
         <section className="border-t border-white/[0.06] py-20 sm:py-24">
