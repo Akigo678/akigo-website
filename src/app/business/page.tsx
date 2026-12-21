@@ -146,23 +146,31 @@ const managementItems = [
 const useCases = [
   {
     icon: Truck,
-    title: "Local fulfillment",
-    text: "Coordinate eligible customer orders and last-mile delivery needs.",
+    title: "Local deliveries",
+    text: "Arrange delivery from your shop to a customer when an eligible order is ready.",
+    image: "/images/business-operations/orders.webp",
+    alt: "A baker packs a customer’s order of fresh pastries.",
   },
   {
     icon: Route,
-    title: "Recurring logistics",
-    text: "Support repeat routes and scheduled operational activity.",
+    title: "Recurring routes",
+    text: "Plan regular pickups, like a pastry delivery to the same office every Friday.",
+    image: "/images/business-operations/routes.webp",
+    alt: "A delivery van follows a neighborhood route past the bakery.",
   },
   {
     icon: ClipboardList,
     title: "Business requests",
-    text: "Organize transportation and delivery requests from one account.",
+    text: "Manage rides for your team and deliveries for customers from one account.",
+    image: "/images/business-operations/requests.webp",
+    alt: "The bakery owner reviews ride and delivery requests on her laptop.",
   },
   {
     icon: ShieldCheck,
-    title: "Operational support",
-    text: "Access business support and issue-resolution workflows when needed.",
+    title: "Business support",
+    text: "Contact AkiGO for help with a missed pickup, a delayed order, or a ride issue.",
+    image: "/images/business-operations/support.webp",
+    alt: "An AkiGO support agent wearing a headset helps a business customer.",
   },
 ];
 
@@ -505,31 +513,47 @@ export default async function BusinessPage() {
         </section>
 
         {/* USE CASES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="business-operations-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Local operations
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Practical tools for recurring business needs.
+              <h2
+                id="business-operations-heading"
+                className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-[clamp(2.5rem,4vw,3.25rem)]"
+              >
+                From one order to <span className="text-[#96ed08]">a weekly route.</span>
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {useCases.map(({ icon: Icon, title, text }) => (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 min-[72rem]:grid-cols-4">
+              {useCases.map(({ icon: Icon, image, alt, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition hover:border-[#96ed08]/30"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
                 >
-                  <Icon className="text-[#96ed08]" size={31} />
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="p-5">
+                    <h3 className="font-display flex items-center gap-2 text-xl font-bold leading-tight tracking-[-0.03em] xl:text-[1.3125rem]">
+                      <Icon size={21} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-pretty text-base leading-6 text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
