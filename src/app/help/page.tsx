@@ -143,12 +143,30 @@ const paymentTopics = [
 ];
 
 const safetyGuidance = [
-  "Use local emergency services when there is immediate danger",
-  "Move to a safer location when possible",
-  "Use the in-app safety or support workflow",
-  "Share accurate trip, delivery, or account details",
-  "Preserve relevant messages, photos, and information",
-  "Follow up through the correct AkiGO support path",
+  {
+    text: "Use local emergency services when there is immediate danger",
+    image: "/images/help-safety/emergency-services.webp",
+  },
+  {
+    text: "Move to a safer location when possible",
+    image: "/images/help-safety/safer-location.webp",
+  },
+  {
+    text: "Use the in-app safety or support workflow",
+    image: "/images/help-safety/in-app-support.webp",
+  },
+  {
+    text: "Share accurate trip, delivery, or account details",
+    image: "/images/help-safety/trip-details.webp",
+  },
+  {
+    text: "Preserve relevant messages, photos, and information",
+    image: "/images/help-safety/save-records.webp",
+  },
+  {
+    text: "Follow up through the correct AkiGO support path",
+    image: "/images/help-safety/follow-up.webp",
+  },
 ];
 
 const commonQuestions = [
@@ -478,57 +496,61 @@ export default function HelpPage() {
         {/* SAFETY */}
         <section
           id="safety-help"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="safety-help-title"
+          className="scroll-mt-28 border-t border-white/[0.06] py-12 sm:py-14"
         >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.8rem] border border-[#96ed08]/20 bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8 sm:p-10">
-              <div className="pointer-events-none absolute right-[-6rem] top-[-6rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[105px]" />
+            <div className="grid gap-y-6 rounded-[1.6rem] border border-[#96ed08]/20 bg-[radial-gradient(ellipse_at_top_left,#14200f_0%,#0c100d_40%,#090b0a_82%)] px-4 py-6 sm:rounded-[1.875rem] sm:p-7 lg:grid-cols-[.7fr_1.3fr] lg:gap-x-7 lg:gap-y-7 min-[74rem]:gap-x-10 min-[74rem]:p-9">
+              <div className="min-w-0 self-end">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">
+                  <ShieldCheck aria-hidden="true" size={23} strokeWidth={2.2} />
+                  Safety help
+                </p>
 
-              <div className="relative grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-                <div>
-                  <div className="grid size-14 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                    <ShieldCheck size={27} />
-                  </div>
+                <h2 id="safety-help-title" className="font-display mt-4 max-w-[24ch] text-balance text-[clamp(1.625rem,7.65vw,2.125rem)] font-extrabold leading-[1.07] tracking-[-.045em] text-white sm:text-[2.5rem] lg:text-[clamp(2.125rem,3.3vw,2.625rem)]">
+                  Immediate danger requires emergency services.
+                </h2>
 
-                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Safety help
-                  </p>
-
-                  <h2 className="font-display mt-3 text-4xl font-extrabold tracking-[-0.05em]">
-                    Immediate danger requires emergency services.
-                  </h2>
-
-                  <p className="mt-4 max-w-lg leading-7 text-white/52">
-                    AkiGO support can assist with platform reporting and
-                    follow-up, but it does not replace police, fire, ambulance,
-                    or other local emergency services.
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {safetyGuidance.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={15} strokeWidth={3} />
-                      </div>
-
-                      <p className="font-semibold leading-6 text-white/72">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                <p className="mt-4 max-w-[60ch] text-pretty text-base leading-[1.65] text-white/80">
+                  AkiGO support can assist with platform reporting and
+                  follow-up, but it does not replace police, fire, ambulance,
+                  or other local emergency services.
+                </p>
               </div>
+
+              <ul role="list" className="grid min-w-0 gap-3 sm:grid-cols-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                {safetyGuidance.map(({ text, image }) => (
+                  <li
+                    key={text}
+                    className="flex min-w-0 items-center gap-4 rounded-[1.125rem] border border-white/[.12] bg-[#111512] p-2.5 pr-3.5 sm:pr-4"
+                  >
+                    <div className="relative size-[clamp(4.25rem,21vw,6rem)] shrink-0 sm:size-[clamp(5rem,12.5vw,6.5rem)] lg:size-[clamp(5rem,8vw,6.5rem)]">
+                      <Image
+                        src={image}
+                        alt=""
+                        width={384}
+                        height={384}
+                        unoptimized
+                        loading="lazy"
+                        className="size-full rounded-xl"
+                      />
+                      <span aria-hidden="true" className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full border-[3px] border-[#111512] bg-[#96ed08] text-black">
+                        <Check size={12} strokeWidth={3.25} />
+                      </span>
+                    </div>
+                    <span className="min-w-0 text-pretty text-[.9375rem] font-semibold leading-[1.42] tracking-[-.01em] text-white sm:text-base">
+                      {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
               <Link
                 href="/safety"
-                className="relative mt-8 inline-flex items-center gap-2 font-bold text-[#96ed08]"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 self-start justify-self-start rounded-full bg-[#96ed08] px-5 py-3 text-[.9375rem] font-extrabold text-black transition-colors hover:bg-[#b1ff3b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 lg:col-start-1 lg:row-start-2"
               >
                 Open the Safety Center
-                <ArrowRight size={17} />
+                <ArrowRight aria-hidden="true" size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
