@@ -719,60 +719,76 @@ export default function SafetyPage() {
         {/* SAFETY CONCERN FORM */}
         <section
           id="safety-concern"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="safety-concern-heading"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-10 sm:py-14 lg:py-16"
         >
-          <div className="site-container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Safety concern
+          <div className="site-container grid items-start gap-6 sm:gap-8 lg:grid-cols-[0.83fr_1.17fr] lg:gap-10 xl:gap-14">
+            <div className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 sm:gap-x-7 lg:block lg:pt-2">
+              <div className="col-span-2 sm:col-span-1">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.17em] text-[#96ed08]">
+                  <ShieldCheck size={19} aria-hidden="true" />
+                  Your safety matters
+                </p>
+                <h2
+                  id="safety-concern-heading"
+                  className="font-display mt-3 text-[clamp(2rem,9vw,3.2rem)] font-extrabold leading-[1.06] tracking-[-0.055em] text-white lg:text-[clamp(2.65rem,4.3vw,3.55rem)]"
+                >
+                  We’re here to <span className="text-[#96ed08]">help.</span>
+                </h2>
+              </div>
+
+              <p className="col-start-1 text-[0.95rem] leading-6 text-white/75 sm:text-[1.0625rem] sm:leading-7 lg:mt-4">
+                Use this form for non-emergency safety concerns. Tell us what happened so our team can review your report and help.
               </p>
 
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Tell AkiGO what happened.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/56">
-                Use this form for non-emergency platform safety concerns,
-                conduct reports, trip or delivery follow-up, and safety-related
-                website questions.
-              </p>
-
-              <div className="mt-8 rounded-[1.5rem] border border-[#96ed08]/20 bg-[#96ed08]/[0.035] p-6">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                    size={21}
-                  />
-
-                  <div>
-                    <h3 className="font-display text-2xl font-bold">
-                      Immediate danger
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/54">
-                      Do not wait for a form response. Contact local police,
-                      fire, ambulance, or another appropriate emergency service
-                      first.
-                    </p>
-                  </div>
+              <div className="col-span-2 flex items-start gap-3 rounded-2xl border border-[#ff727b]/25 bg-[#ff5360]/[0.055] p-4 sm:col-span-1 lg:mt-6 lg:p-5">
+                <AlertTriangle size={21} className="mt-0.5 shrink-0 text-[#ff8189]" aria-hidden="true" />
+                <div>
+                  <h3 className="text-base font-bold tracking-[-0.01em] text-[#ff939a]">
+                    In immediate danger?
+                  </h3>
+                  <p className="mt-1 text-[0.9375rem] leading-6 text-white/80">
+                    Contact local emergency services now. Don’t wait for a reply from AkiGO.
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-6 space-y-3">
-                {[
-                  "Provide the trip, delivery, rider, driver, or account reference when available",
-                  "Describe what happened in chronological order",
-                  "Do not include passwords, authentication codes, or complete payment-card numbers",
-                  "Preserve relevant messages, photos, or records for later review",
-                ].map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <Check
-                      className="mt-1 shrink-0 text-[#96ed08]"
-                      size={17}
-                    />
-                    <p className="leading-7 text-white/54">{item}</p>
-                  </div>
-                ))}
+              <Image
+                src="/images/safety/akigo-safety-support.webp"
+                alt="An AkiGO support specialist wearing a headset reviews a trip route."
+                width={1080}
+                height={1080}
+                loading="lazy"
+                unoptimized
+                className="col-start-2 row-start-2 aspect-square h-auto w-[clamp(5.5rem,29vw,10rem)] rounded-2xl object-cover sm:row-span-3 sm:row-start-1 sm:w-[clamp(10rem,28vw,16rem)] sm:rounded-[1.5rem] lg:mt-6 lg:w-full"
+              />
+
+              <details className="col-span-2 border-b border-white/15 pb-3 text-[0.9375rem] leading-6 lg:hidden">
+                <summary className="cursor-pointer rounded py-1 font-semibold text-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08]">
+                  Before you submit
+                </summary>
+                <p className="mt-2 text-white/75">
+                  Add a trip, delivery or account reference if you have one. Describe what happened in order and what help you need. Keep relevant messages, photos or receipts for follow-up.
+                </p>
+              </details>
+
+              <div className="mt-6 hidden rounded-[1.5rem] border border-white/10 bg-[#0d0e0d] p-6 lg:block">
+                <h3 className="font-display text-[1.375rem] font-bold tracking-[-0.03em] text-white">
+                  Before you submit
+                </h3>
+                <ul className="mt-4 space-y-3.5 text-base leading-6 text-white/75">
+                  {[
+                    "Include a trip, delivery or account reference if you have one.",
+                    "Describe what happened in order, including when, where and who was involved.",
+                    "Let us know what help you need.",
+                    "Keep relevant messages, photos or receipts for follow-up.",
+                  ].map((tip) => (
+                    <li key={tip} className="flex items-start gap-3">
+                      <Check size={18} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-[#96ed08]" />
+                      {tip}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 

@@ -6,8 +6,12 @@ import {
   AlertTriangle,
   Check,
   ChevronDown,
+  FileText,
   Loader2,
+  LockKeyhole,
+  MapPin,
   Send,
+  UserRound,
 } from "lucide-react";
 
 type SafetyConcernFormState = {
@@ -159,16 +163,15 @@ export function SafetyConcernForm() {
   }
 
   const inputClass =
-    "mt-2 min-h-14 w-full rounded-2xl border border-white/[0.10] bg-black/50 px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10";
+    "mt-1.5 block min-h-12 w-full min-w-0 max-w-full rounded-xl border border-white/25 bg-[#070807] px-3.5 text-base text-white outline-none transition-colors placeholder:text-white/55 hover:border-white/40 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20 sm:text-[0.9375rem]";
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0b0b0b] p-6 sm:p-8"
+      aria-label="Report a safety concern"
+      className="relative min-w-0 rounded-[1.625rem] border border-white/[0.14] bg-[#0d0e0d] px-4 py-6 sm:p-7 xl:p-8"
     >
-      <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.07] blur-[110px]" />
-
       <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="safety-website">Website</label>
         <input
@@ -182,323 +185,386 @@ export function SafetyConcernForm() {
         />
       </div>
 
-      <div className="relative grid gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Full name <span className="text-[#96ed08]">*</span>
+      <fieldset className="min-w-0">
+        <legend className="w-full">
+          <span className="flex w-full items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
+              <UserRound size={20} aria-hidden="true" />
+            </span>
+            <span className="font-display text-xl font-bold leading-tight tracking-[-0.035em] text-white sm:text-[1.45rem]">
+              Your information
+            </span>
+            <span className="ml-auto text-sm font-bold tabular-nums tracking-[0.08em] text-[#96ed08]" aria-hidden="true">
+              01
+            </span>
           </span>
-          <input
-            required
-            type="text"
-            autoComplete="name"
-            minLength={2}
-            maxLength={120}
-            value={form.name}
-            onChange={(event) => updateField("name", event.target.value)}
-            className={inputClass}
-            placeholder="Enter your full name"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Email address <span className="text-[#96ed08]">*</span>
-          </span>
-          <input
-            required
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            value={form.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            className={inputClass}
-            placeholder="Enter your email address"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Phone number
-          </span>
-          <input
-            type="tel"
-            autoComplete="tel"
-            maxLength={32}
-            value={form.phone}
-            onChange={(event) => updateField("phone", event.target.value)}
-            className={inputClass}
-            placeholder="Optional"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Your role <span className="text-[#96ed08]">*</span>
-          </span>
-          <span className="relative block">
-            <select
+        </legend>
+        <div className="mt-4 grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Full name <span className="text-[#96ed08]">*</span>
+            </span>
+            <input
               required
-              value={form.role}
-              onChange={(event) =>
-                updateField("role", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {roles.map((role) => (
-                <option key={role} value={role}>
-                  {role}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
+              type="text"
+              autoComplete="name"
+              minLength={2}
+              maxLength={120}
+              value={form.name}
+              onChange={(event) => updateField("name", event.target.value)}
+              className={inputClass}
+              placeholder="Your full name"
             />
-          </span>
-        </label>
+          </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Concern type <span className="text-[#96ed08]">*</span>
-          </span>
-          <span className="relative block">
-            <select
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Email address <span className="text-[#96ed08]">*</span>
+            </span>
+            <input
               required
-              value={form.concernType}
-              onChange={(event) =>
-                updateField("concernType", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {concernTypes.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              value={form.email}
+              onChange={(event) => updateField("email", event.target.value)}
+              className={inputClass}
+              placeholder="you@example.com"
             />
-          </span>
-        </label>
+          </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Urgency <span className="text-[#96ed08]">*</span>
-          </span>
-          <span className="relative block">
-            <select
-              required
-              value={form.urgency}
-              onChange={(event) =>
-                updateField("urgency", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {urgencyOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Phone number
+            </span>
+            <input
+              type="tel"
+              autoComplete="tel"
+              maxLength={32}
+              value={form.phone}
+              onChange={(event) => updateField("phone", event.target.value)}
+              className={inputClass}
+              placeholder="Optional"
             />
-          </span>
-        </label>
+          </label>
 
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-bold text-white/72">
-            Trip, delivery, driver, rider, or account reference
-          </span>
-          <input
-            type="text"
-            maxLength={180}
-            value={form.reference}
-            onChange={(event) =>
-              updateField("reference", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Optional reference"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Incident date
-          </span>
-          <input
-            type="date"
-            value={form.incidentDate}
-            onChange={(event) =>
-              updateField("incidentDate", event.target.value)
-            }
-            className={inputClass}
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Emergency services contacted?
-          </span>
-          <span className="relative block">
-            <select
-              value={form.contactedEmergencyServices}
-              onChange={(event) =>
-                updateField(
-                  "contactedEmergencyServices",
-                  event.target.value,
-                )
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {emergencyServiceOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
-            />
-          </span>
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            City
-          </span>
-          <input
-            type="text"
-            autoComplete="address-level2"
-            maxLength={100}
-            value={form.city}
-            onChange={(event) => updateField("city", event.target.value)}
-            className={inputClass}
-            placeholder="Optional"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            State
-          </span>
-          <input
-            type="text"
-            autoComplete="address-level1"
-            maxLength={100}
-            value={form.state}
-            onChange={(event) => updateField("state", event.target.value)}
-            className={inputClass}
-            placeholder="Optional"
-          />
-        </label>
-
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-bold text-white/72">
-            Describe what happened{" "}
-            <span className="text-[#96ed08]">*</span>
-          </span>
-          <textarea
-            required
-            rows={8}
-            minLength={30}
-            maxLength={7000}
-            value={form.description}
-            onChange={(event) =>
-              updateField("description", event.target.value)
-            }
-            className="mt-2 w-full resize-y rounded-2xl border border-white/[0.10] bg-black/50 px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-            placeholder="Describe the incident, timeline, people involved, location, and what assistance or follow-up you need."
-          />
-        </label>
-
-        <label className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/30 p-4 sm:col-span-2">
-          <input
-            required
-            type="checkbox"
-            checked={form.privacyConsent}
-            onChange={(event) =>
-              updateField("privacyConsent", event.target.checked)
-            }
-            className="mt-1 size-4 shrink-0 accent-[#96ed08]"
-          />
-
-          <span className="text-sm leading-6 text-white/52">
-            I agree that AkiGO may use this information to review and respond
-            to the safety concern in accordance with the{" "}
-            <Link
-              href="/privacy"
-              className="font-semibold text-[#96ed08] underline-offset-4 hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            . <span className="text-[#96ed08]">*</span>
-          </span>
-        </label>
-
-        <div className="sm:col-span-2">
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#96ed08] px-7 font-extrabold text-black transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
-          >
-            {status === "submitting" ? (
-              <>
-                <Loader2 size={18} className="animate-spin" />
-                Submitting concern...
-              </>
-            ) : (
-              <>
-                Submit Safety Concern
-                <Send size={18} />
-              </>
-            )}
-          </button>
-
-          <div aria-live="polite" aria-atomic="true">
-            {status === "success" ? (
-              <div
-                className="mt-5 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.05] p-4"
-                role="status"
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Your role <span className="text-[#96ed08]">*</span>
+            </span>
+            <span className="relative block">
+              <select
+                required
+                value={form.role}
+                onChange={(event) =>
+                  updateField("role", event.target.value)
+                }
+                className={`${inputClass} appearance-none truncate pr-10`}
               >
-                <p className="flex items-start gap-2 text-sm leading-6 text-white/70">
-                  <Check
+                {roles.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={18}
+                className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/60"
+              />
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div className="my-6 h-px bg-white/[0.12]" />
+
+      <fieldset className="min-w-0">
+        <legend className="w-full">
+          <span className="flex w-full items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
+              <MapPin size={20} aria-hidden="true" />
+            </span>
+            <span className="font-display text-xl font-bold leading-tight tracking-[-0.035em] text-white sm:text-[1.45rem]">
+              Incident details
+            </span>
+            <span className="ml-auto text-sm font-bold tabular-nums tracking-[0.08em] text-[#96ed08]" aria-hidden="true">
+              02
+            </span>
+          </span>
+        </legend>
+        <div className="mt-4 grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Concern type <span className="text-[#96ed08]">*</span>
+            </span>
+            <span className="relative block">
+              <select
+                required
+                value={form.concernType}
+                onChange={(event) =>
+                  updateField("concernType", event.target.value)
+                }
+                className={`${inputClass} appearance-none truncate pr-10`}
+              >
+                {concernTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={18}
+                className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/60"
+              />
+            </span>
+          </label>
+
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Urgency <span className="text-[#96ed08]">*</span>
+            </span>
+            <span className="relative block">
+              <select
+                required
+                value={form.urgency}
+                onChange={(event) =>
+                  updateField("urgency", event.target.value)
+                }
+                className={`${inputClass} appearance-none truncate pr-10`}
+              >
+                {urgencyOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={18}
+                className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/60"
+              />
+            </span>
+          </label>
+
+          <label className="block min-w-0 sm:col-span-2">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Trip, delivery, driver, rider or account reference
+            </span>
+            <input
+              type="text"
+              maxLength={180}
+              value={form.reference}
+              onChange={(event) =>
+                updateField("reference", event.target.value)
+              }
+              className={inputClass}
+              placeholder="Optional reference"
+            />
+          </label>
+
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Incident date
+            </span>
+            <input
+              type="date"
+              value={form.incidentDate}
+              onChange={(event) =>
+                updateField("incidentDate", event.target.value)
+              }
+              className={inputClass}
+            />
+          </label>
+
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              Emergency services contacted?
+            </span>
+            <span className="relative block">
+              <select
+                value={form.contactedEmergencyServices}
+                onChange={(event) =>
+                  updateField(
+                    "contactedEmergencyServices",
+                    event.target.value,
+                  )
+                }
+                className={`${inputClass} appearance-none truncate pr-10`}
+              >
+                {emergencyServiceOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={18}
+                className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/60"
+              />
+            </span>
+          </label>
+
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              City
+            </span>
+            <input
+              type="text"
+              autoComplete="address-level2"
+              maxLength={100}
+              value={form.city}
+              onChange={(event) => updateField("city", event.target.value)}
+              className={inputClass}
+              placeholder="Optional"
+            />
+          </label>
+
+          <label className="block min-w-0">
+            <span className="text-sm font-semibold leading-5 text-white/90">
+              State
+            </span>
+            <input
+              type="text"
+              autoComplete="address-level1"
+              maxLength={100}
+              value={form.state}
+              onChange={(event) => updateField("state", event.target.value)}
+              className={inputClass}
+              placeholder="Optional"
+            />
+          </label>
+        </div>
+      </fieldset>
+
+      <div className="my-6 h-px bg-white/[0.12]" />
+
+      <fieldset className="min-w-0">
+        <legend className="w-full">
+          <span className="flex w-full items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
+              <FileText size={20} aria-hidden="true" />
+            </span>
+            <span className="font-display text-xl font-bold leading-tight tracking-[-0.035em] text-white sm:text-[1.45rem]">
+              Your report
+            </span>
+            <span className="ml-auto text-sm font-bold tabular-nums tracking-[0.08em] text-[#96ed08]" aria-hidden="true">
+              03
+            </span>
+          </span>
+        </legend>
+        <div className="mt-4 grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">
+          <label className="block min-w-0 sm:col-span-2">
+            <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <span className="text-sm font-semibold leading-5 text-white/90">
+                Describe what happened <span className="text-[#96ed08]">*</span>
+              </span>
+              <span id="safety-description-hint" className="text-[0.8125rem] leading-5 text-white/65">
+                At least 30 characters
+              </span>
+            </span>
+            <textarea
+              required
+              rows={5}
+              aria-describedby="safety-description-hint"
+              minLength={30}
+              maxLength={7000}
+              value={form.description}
+              onChange={(event) =>
+                updateField("description", event.target.value)
+              }
+              className={inputClass + " resize-y py-3 leading-6"}
+              placeholder="Tell us what happened, when and where, who was involved, and how we can help."
+            />
+          </label>
+
+          <div className="flex items-start gap-2.5 text-sm leading-[1.55] text-white/70 sm:col-span-2">
+            <LockKeyhole className="mt-0.5 shrink-0 text-[#96ed08]" size={16} aria-hidden="true" />
+            <p>Leave out passwords, verification codes and full payment card numbers.</p>
+          </div>
+
+          <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
+            <input
+              required
+              type="checkbox"
+              checked={form.privacyConsent}
+              onChange={(event) =>
+                updateField("privacyConsent", event.target.checked)
+              }
+              className="mt-0.5 size-[1.125rem] shrink-0 accent-[#96ed08]"
+            />
+
+            <span className="text-sm leading-[1.55] text-white/75">
+              I agree that AkiGO may use this information to review and respond
+              to the safety concern in accordance with the{" "}
+              <Link
+                href="/privacy"
+                className="font-semibold text-[#96ed08] underline-offset-4 hover:underline"
+              >
+                Privacy Policy
+              </Link>
+              . <span className="text-[#96ed08]">*</span>
+            </span>
+          </label>
+
+          <div className="sm:col-span-2">
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#96ed08] px-7 font-extrabold text-black transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {status === "submitting" ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Submitting report…
+                </>
+              ) : (
+                <>
+                  Submit Safety Report
+                  <Send size={18} />
+                </>
+              )}
+            </button>
+
+            <div aria-live="polite" aria-atomic="true">
+              {status === "success" ? (
+                <div
+                  className="mt-5 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.05] p-4"
+                  role="status"
+                >
+                  <p className="flex items-start gap-2 text-sm leading-6 text-white/70">
+                    <Check
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#96ed08]"
+                    />
+                    <span>
+                      {message}
+                      {referenceId ? (
+                        <>
+                          {" "}
+                          Reference:{" "}
+                          <strong className="text-white">{referenceId}</strong>
+                        </>
+                      ) : null}
+                    </span>
+                  </p>
+                </div>
+              ) : null}
+
+              {status === "error" ? (
+                <p
+                  className="mt-5 flex items-start gap-2 rounded-2xl border border-red-400/20 bg-red-400/[0.05] p-4 text-sm leading-6 text-red-100/80"
+                  role="alert"
+                >
+                  <AlertTriangle
                     size={17}
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
+                    className="mt-0.5 shrink-0"
                   />
-                  <span>
-                    {message}
-                    {referenceId ? (
-                      <>
-                        {" "}
-                        Reference:{" "}
-                        <strong className="text-white">{referenceId}</strong>
-                      </>
-                    ) : null}
-                  </span>
+                  {message}
                 </p>
-              </div>
-            ) : null}
-
-            {status === "error" ? (
-              <p
-                className="mt-5 flex items-start gap-2 rounded-2xl border border-red-400/20 bg-red-400/[0.05] p-4 text-sm leading-6 text-red-100/80"
-                role="alert"
-              >
-                <AlertTriangle
-                  size={17}
-                  className="mt-0.5 shrink-0"
-                />
-                {message}
-              </p>
-            ) : null}
+              ) : null}
+            </div>
           </div>
         </div>
-      </div>
+      </fieldset>
     </form>
   );
 }
