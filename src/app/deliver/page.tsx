@@ -99,24 +99,32 @@ const deliverySteps = [
 
 const useCases = [
   {
-    icon: Store,
+    icon: UtensilsCrossed,
     title: "Restaurants",
-    text: "Support eligible meal orders and local customer delivery.",
+    text: "Send freshly prepared meals from your kitchen to nearby customers.",
+    image: "/images/delivery-community/restaurants.webp",
+    alt: "A chef hands a packed takeout order to a courier at a restaurant counter.",
   },
   {
-    icon: ShoppingBag,
+    icon: Store,
     title: "Retailers",
-    text: "Extend local fulfillment for participating stores and merchants.",
+    text: "Deliver flowers, gifts, and other store purchases to local customers.",
+    image: "/images/delivery-community/retailers.webp",
+    alt: "A florist ties a green ribbon around a bouquet for a customer.",
   },
   {
     icon: FileText,
     title: "Professional services",
-    text: "Coordinate local movement of approved documents and materials.",
+    text: "Send approved documents and project plans between offices and clients.",
+    image: "/images/delivery-community/professional-services.webp",
+    alt: "An architect slides a building plan into a large envelope.",
   },
   {
     icon: Building2,
     title: "Organizations",
-    text: "Manage practical local logistics for recurring operational needs.",
+    text: "Arrange regular deliveries of supplies to schools and community centers.",
+    image: "/images/delivery-community/organizations.webp",
+    alt: "Two volunteers pack notebooks and a backpack for a school supply drive.",
   },
 ];
 
@@ -343,39 +351,55 @@ export default async function DeliverPage() {
               </div>
               <img src={published.deliverHandoffImage || "/images/deliver-visuals/doorstep-handoff.png"} alt="Courier carefully handing a sealed parcel to a customer at their doorstep" className="h-[300px] w-full object-cover sm:h-[400px] lg:h-full lg:min-h-[430px]"/>
             </div>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Built for local communities
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Personal delivery and business logistics.
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                AkiGO delivery is being built to support practical local needs
-                without claiming availability before a market is active.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {useCases.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/30"
+            <section aria-labelledby="delivery-community-heading">
+              <div className="mx-auto max-w-5xl text-center">
+                <p className="flex items-center justify-center gap-2 text-[0.6875rem] font-extrabold uppercase tracking-[0.15em] text-[#96ed08] sm:gap-3 sm:text-xs sm:tracking-[0.18em]">
+                  <span aria-hidden="true" className="h-0.5 w-5 shrink-0 bg-[#96ed08] sm:w-7" />
+                  Built for local communities
+                  <span aria-hidden="true" className="h-0.5 w-5 shrink-0 bg-[#96ed08] sm:w-7" />
+                </p>
+                <h2
+                  id="delivery-community-heading"
+                  className="font-display mt-3 text-balance text-[clamp(1.875rem,8.5vw,2.25rem)] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-[clamp(2.5rem,4vw,3.25rem)]"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={25} />
-                  </div>
+                  Local delivery for <span className="text-[#96ed08]">you and your business.</span>
+                </h2>
+                <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-7 text-white/75 sm:text-lg">
+                  Send a gift across town or arrange regular pickups for your team.{" "}
+                  <span className="sm:block">Service availability and eligible items vary by location.</span>
+                </p>
+              </div>
 
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
-              ))}
-            </div>
+              <ul role="list" className="mx-auto mt-8 grid max-w-lg gap-5 sm:mt-10 sm:max-w-4xl sm:grid-cols-2 min-[72rem]:max-w-none min-[72rem]:grid-cols-4">
+                {useCases.map(({ icon: Icon, title, text, image, alt }) => (
+                  <li
+                    key={title}
+                    className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
+                  >
+                    <div className="relative">
+                      <Image
+                        src={image}
+                        alt={alt}
+                        width={762}
+                        height={508}
+                        unoptimized
+                        loading="lazy"
+                        className="block h-auto w-full"
+                      />
+                      <span aria-hidden="true" className="absolute -bottom-5 left-5 grid size-11 place-items-center rounded-xl border border-[#96ed08]/30 bg-[#17210e] text-[#96ed08] ring-4 ring-[#101110]">
+                        <Icon size={22} strokeWidth={1.9} />
+                      </span>
+                    </div>
+                    <div className="px-5 pb-6 pt-9">
+                      <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.03em] xl:text-[1.3125rem]">
+                        {title}
+                      </h3>
+                      <p className="mt-2 text-pretty text-base leading-6 text-white/75">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </section>
 
