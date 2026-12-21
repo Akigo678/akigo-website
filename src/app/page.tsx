@@ -128,17 +128,49 @@ export default async function Home() {
         <HomeOrlandoExplorer />
         <AkiGoHomeServiceDirectory />
 
-        <section className="border-t border-white/[0.06] bg-[#080d06] py-12 sm:py-16">
+        <section
+          aria-labelledby="akigo-long-distance-title"
+          className="border-t border-white/[0.06] bg-[#080d06] py-10 text-white sm:py-14 lg:py-16"
+        >
           <div className="site-container">
-            <div className="flex flex-col gap-6 rounded-[1.8rem] border border-[#96ed08]/30 bg-[radial-gradient(circle_at_92%_22%,rgba(150,237,8,.15),transparent_46%),#10180d] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">Planning a longer trip?</p>
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-.05em] text-white sm:text-4xl">Long-distance rides, <span className="text-[#96ed08]">fair fares.</span></h2>
-                <p className="mt-3 text-base leading-7 text-white/65">Going beyond the city? Tell AkiGO your pickup, destination, and travel date to request a personalized quote for review.</p>
+            <div className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[1.5rem] border border-white/[0.14] bg-[#090c09] sm:rounded-[2rem] lg:max-w-none">
+              <div className="relative aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[60%]">
+                <Image
+                  src="/images/home/akigo-long-distance.webp"
+                  alt="An AkiGO SUV on a coastal highway at sunset."
+                  width={1672}
+                  height={941}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 size-full object-cover object-[46%_center]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-px bg-[linear-gradient(0deg,#090c09_0%,rgba(9,12,9,0.30)_11%,transparent_27%)] lg:bg-[linear-gradient(90deg,#090c09_0%,rgba(9,12,9,0.88)_6%,rgba(9,12,9,0.25)_22%,transparent_37%)]"
+                />
               </div>
-              <Link href="/long-distance-quote" className={`${primaryButton} shrink-0`}>
-                Get a Long-Distance Quote <ArrowRight size={18} />
-              </Link>
+              <div className="relative px-5 pt-5 pb-7 sm:px-9 sm:pt-7 sm:pb-10 lg:w-[48%] lg:px-10 lg:py-11 xl:px-12 xl:py-12">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
+                  Planning a longer trip?
+                </p>
+                <h2
+                  id="akigo-long-distance-title"
+                  className="font-display mt-4 text-[clamp(1.66rem,7.92vw,3rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-white lg:text-[clamp(2.5rem,4.15vw,3.25rem)]"
+                >
+                  Long-distance rides, <span className="block text-[#96ed08]">fair fares.</span>
+                </h2>
+                <p className="mt-5 max-w-[27rem] text-base leading-6 text-pretty text-white/80 sm:text-lg sm:leading-7">
+                  Share your pickup location, destination, and travel date. AkiGO will review your request for a personalized quote.
+                </p>
+                <Link
+                  href="/long-distance-quote"
+                  className={`${primaryButton} group mt-7 w-full text-center max-sm:px-3 max-sm:text-sm sm:w-fit motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+                >
+                  Get a Long-Distance Quote
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
