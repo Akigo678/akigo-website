@@ -684,31 +684,37 @@ export default async function BusinessPage() {
         {/* BUSINESS INTEREST */}
         <section
           id="business-interest"
-          className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
+          aria-labelledby="business-interest-heading"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-8 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Partner with AkiGO
-                  </p>
-
-                  <h2 className="font-display mt-2 text-2xl font-bold">
-                    Tell us about your business needs.
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-white/48">
-                    Join the business-interest list for partnership,
-                    launch-market, and account-availability updates.
-                  </p>
-                </div>
-
-                <BusinessInterestForm />
+          <div className="site-container grid items-start gap-7 sm:gap-9 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 xl:gap-16">
+            <div className="grid min-w-0 gap-6 sm:grid-cols-2 sm:items-center sm:gap-7 lg:grid-cols-1 lg:gap-8 lg:pt-2">
+              <div>
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
+                  Partner with AkiGO
+                </p>
+                <h2
+                  id="business-interest-heading"
+                  className="font-display mt-4 text-[clamp(2.125rem,9vw,3rem)] font-extrabold leading-[1.04] tracking-[-0.05em] sm:text-[clamp(2.25rem,5vw,3.5rem)]"
+                >
+                  Tell us about <span className="block text-[#96ed08]">your business.</span>
+                </h2>
+                <p className="mt-4 max-w-[29rem] text-pretty text-base leading-relaxed text-white/80 lg:mt-5 lg:text-lg lg:leading-7">
+                  Need regular deliveries or rides for your team? Tell us where you operate so we can review your request and check local availability.
+                </p>
               </div>
+              <Image
+                src="/images/business-interest/bakery.webp"
+                alt="A baker hands off a boxed order to an AkiGO courier outside her shop."
+                width={1440}
+                height={960}
+                loading="lazy"
+                unoptimized
+                className="block h-auto w-full rounded-[1.375rem] object-cover sm:aspect-[5/4] sm:rounded-[1.75rem] lg:aspect-[7/5]"
+              />
             </div>
+            <BusinessInterestForm />
           </div>
         </section>
       </main>
