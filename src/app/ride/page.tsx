@@ -770,22 +770,51 @@ export default async function RidePage() {
         </section>
 
         {/* LONG-DISTANCE QUOTES */}
-        <section className="border-t border-white/[0.06] bg-[#090c07] py-14 sm:py-20">
-          <div className="site-container flex flex-col gap-7 rounded-[1.75rem] border border-[#96ed08]/20 bg-[linear-gradient(115deg,#111a09,#070907)] p-8 lg:flex-row lg:items-center lg:justify-between sm:p-11">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#96ed08]">Long-distance travel</p>
-              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.05em] sm:text-4xl">
-                Going far? Let’s find a fair fare.
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-white/65">
-                Planning a longer trip? Tell AkiGO about your route and request
-                a personalized quote for review. No booking or payment is made
-                when you submit a request.
-              </p>
+        <section
+          aria-labelledby="akigo-ride-long-distance-title"
+          className="border-t border-white/[0.06] bg-[#090c07] py-12 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container">
+            <div className="mx-auto grid max-w-[36rem] overflow-hidden rounded-[1.5rem] border border-white/[0.13] bg-[#0d100d] min-[52rem]:max-w-none min-[52rem]:grid-cols-2 lg:rounded-[2rem]">
+              <div className="relative aspect-[3/2] min-[52rem]:aspect-auto">
+                <Image
+                  src="/images/ride-long-distance/coastal-ride.webp"
+                  alt="An AkiGO car on a coastal road with a bridge and city skyline in the distance."
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 block h-full w-full object-cover object-[50%_40%]"
+                />
+              </div>
+              <div className="min-w-0 self-center px-5 py-7 min-[30rem]:p-8 min-[60rem]:p-10 min-[70rem]:p-12">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.17em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
+                  Long-distance travel
+                </p>
+                <h2
+                  id="akigo-ride-long-distance-title"
+                  className="font-display mt-4 text-[clamp(1.625rem,8.1vw,2.75rem)] leading-[1.06] font-extrabold tracking-[-0.05em] min-[52rem]:text-[clamp(2.125rem,4.2vw,3.25rem)]"
+                >
+                  Going far? <span className="block text-[#96ed08]">Let’s find a fair fare.</span>
+                </h2>
+                <p className="mt-4 max-w-[28rem] text-base leading-6 text-pretty text-white/80 lg:text-lg lg:leading-7">
+                  Share your pickup location, destination, and travel date. AkiGO will review your request for a personalized quote.
+                </p>
+                <Link
+                  href="/long-distance-quote"
+                  aria-describedby="akigo-ride-quote-note"
+                  className={`${primaryButton} group mt-7 w-full text-center max-[30rem]:px-3 max-[30rem]:text-sm min-[30rem]:w-fit motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+                >
+                  Request a long-distance quote
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 max-[22rem]:hidden motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
+                <p id="akigo-ride-quote-note" className="mt-4 flex items-start gap-2 text-sm leading-5 text-pretty text-white/75">
+                  <ShieldCheck aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-[#96ed08]" />
+                  Requesting a quote won’t book a ride or charge you.
+                </p>
+              </div>
             </div>
-            <Link href="/long-distance-quote" className={`${primaryButton} shrink-0`}>
-              Request a long-distance quote <ArrowRight size={18} />
-            </Link>
           </div>
         </section>
 
