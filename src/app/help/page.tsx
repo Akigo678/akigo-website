@@ -617,35 +617,54 @@ export default function HelpPage() {
         </section>
 
         {/* CONTACT CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
+        <section
+          id="help-contact"
+          aria-labelledby="help-contact-title"
+          className="scroll-mt-28 border-t border-white/[0.06] py-12 sm:py-16"
+        >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
+            <div className="relative isolate overflow-hidden rounded-[1.65rem] border border-[#96ed08]/25 bg-[#0b100d] shadow-[0_0_70px_rgba(150,237,8,0.04)]">
+              <div className="pointer-events-none relative aspect-[3/2] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[54%]">
+                <Image
+                  src="/images/help-contact/support-agent.webp"
+                  alt=""
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  unoptimized
+                  className="h-full w-full object-cover object-[62%_20%]"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b100d_0%,transparent_29%)] md:bg-[linear-gradient(90deg,#0b100d_0%,rgba(11,16,13,0.91)_10%,transparent_43%)]" />
+              </div>
 
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Still need help?
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Contact AkiGO support.
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Send us your question with the relevant account, trip,
-                    delivery, driver, or business details. Do not include
-                    passwords or complete payment-card numbers.
-                  </p>
-                </div>
-
-                <Link
-                  href="/contact#contact-form"
-                  className={`${primaryButton} shrink-0`}
+              <div className="relative px-5 pb-8 sm:px-9 sm:pb-10 md:w-[55%] md:py-10 md:pr-4 lg:py-12 lg:pl-12">
+                <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                  <Headphones size={17} aria-hidden="true" />
+                  Still need help?
+                </p>
+                <h2
+                  id="help-contact-title"
+                  className="font-display mt-3 text-balance text-[2rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-white sm:text-4xl lg:text-[2.625rem]"
                 >
-                  Contact support
-                  <ArrowRight size={18} />
-                </Link>
+                  Contact AkiGO support.
+                </h2>
+                <p className="mt-4 max-w-[31rem] text-base leading-7 text-white/80">
+                  Send us your question with the relevant account, trip, delivery,
+                  driver, or business details.
+                </p>
+                <p className="mt-3 flex max-w-[31rem] items-start gap-2 text-sm font-medium leading-6 text-white/75">
+                  <LockKeyhole className="mt-1 shrink-0 text-[#96ed08]" size={16} aria-hidden="true" />
+                  Do not include passwords or complete payment-card numbers.
+                </p>
+                <div className="mt-6">
+                  <Link
+                    href="/contact#contact-form"
+                    className={`${primaryButton} w-full motion-reduce:transition-none sm:w-auto`}
+                  >
+                    Contact support
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
