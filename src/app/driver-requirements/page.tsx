@@ -96,21 +96,29 @@ const vehicleRequirements = [
     icon: CarFront,
     title: "Eligible vehicle",
     text: "The vehicle must match the service category selected during onboarding and any market-specific operating requirements.",
+    image: "/images/vehicle-requirements/eligible-vehicle.webp",
+    alt: "A four-door sedan parked beside a lake in Orlando.",
   },
   {
     icon: FileCheck2,
     title: "Current registration",
     text: "Vehicle registration must be valid, readable, and associated with an eligible vehicle.",
+    image: "/images/vehicle-requirements/current-registration.webp",
+    alt: "A driver compares a registration document with the car’s license plate.",
   },
   {
     icon: ShieldCheck,
     title: "Required insurance",
     text: "Drivers must provide active insurance that satisfies applicable personal, platform, and local requirements.",
+    image: "/images/vehicle-requirements/required-insurance.webp",
+    alt: "An insurance representative holds a green shield behind a model car.",
   },
   {
     icon: Wrench,
     title: "Safe operating condition",
     text: "The vehicle must be clean, maintained, free from major safety defects, and suitable for passenger or delivery service.",
+    image: "/images/vehicle-requirements/safe-operating-condition.webp",
+    alt: "A mechanic uses a flashlight to inspect the tread on a tire.",
   },
 ];
 
@@ -332,31 +340,51 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
-          <div className="site-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
+        <section
+          aria-labelledby="akigo-vehicle-requirements-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 Vehicle requirements
               </p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                A safe, eligible, and properly documented vehicle
+              <h2
+                id="akigo-vehicle-requirements-title"
+                className="font-display mt-4 text-[clamp(1.875rem,5vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                A safe, eligible, and <span className="block text-[#96ed08]">properly documented vehicle</span>
               </h2>
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/56">
+              <p className="mx-auto mt-5 max-w-[48rem] text-base leading-7 text-balance text-white/75 sm:text-lg">
                 Vehicle eligibility depends on the market and the service level
                 requested. Passenger, delivery, premium, accessible, and
                 high-capacity categories may have different standards.
               </p>
             </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              {vehicleRequirements.map(({ icon: Icon, title, text }) => (
+            <div className="mx-auto mt-8 grid max-w-md gap-5 sm:mt-10 sm:max-w-[52rem] sm:grid-cols-2 min-[70rem]:max-w-none min-[70rem]:grid-cols-4 min-[70rem]:gap-4 xl:gap-5">
+              {vehicleRequirements.map(({ icon: Icon, title, text, image, alt }) => (
                 <article
                   key={title}
-                  className="rounded-[1.5rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100f]"
                 >
-                  <Icon className="text-[#96ed08]" size={27} />
-                  <h3 className="font-display mt-6 text-2xl font-bold">{title}</h3>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block aspect-[3/2] h-auto w-full object-cover"
+                  />
+                  <div className="px-5 pt-5 pb-6 min-[70rem]:max-xl:px-4">
+                    <div className="flex items-center gap-2">
+                      <Icon size={20} strokeWidth={2} className="shrink-0 text-[#96ed08]" aria-hidden="true" />
+                      <h3 className="font-display text-[1.1875rem] leading-tight font-bold tracking-[-0.035em] min-[70rem]:max-xl:text-[1.125rem]">
+                        {title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
