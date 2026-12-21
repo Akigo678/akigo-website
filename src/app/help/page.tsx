@@ -118,21 +118,25 @@ const businessTopics = [
 const paymentTopics = [
   {
     icon: CreditCard,
+    image: "/images/help-payments/rider-payments.webp",
     title: "Rider payments",
     text: "Supported payment methods can include eligible cards, wallet balance, and device-based payment options.",
   },
   {
     icon: WalletCards,
+    image: "/images/help-payments/wallet-activity.webp",
     title: "Wallet activity",
     text: "Review eligible top-ups, ride payments, refunds, and account activity inside the rider experience.",
   },
   {
     icon: CircleHelp,
+    image: "/images/help-payments/refund-questions.webp",
     title: "Refund questions",
     text: "Refund eligibility depends on trip status, cancellation timing, payment method, and the applicable policy.",
   },
   {
     icon: Users,
+    image: "/images/help-payments/driver-pay.webp",
     title: "Driver pay",
     text: "Drivers see driver-pay and earnings activity without rider fare or internal platform-margin information.",
   },
@@ -425,34 +429,46 @@ export default function HelpPage() {
         {/* PAYMENTS */}
         <section
           id="payments-help"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="payments-help-title"
+          className="scroll-mt-28 border-t border-white/[0.06] py-12 sm:py-14"
         >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="text-center">
+              <p className="flex items-center justify-center gap-3 text-balance text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-[#96ed08]" />
                 Payments and account activity
+                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="payments-help-title" className="font-display mx-auto mt-4 max-w-[28ch] text-balance text-[clamp(1.625rem,8vw,2rem)] sm:text-[clamp(2rem,4.3vw,3rem)] font-extrabold leading-[1.06] tracking-[-.05em] text-white">
                 Understand payment, refund, and earnings support.
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {paymentTopics.map(({ icon: Icon, title, text }) => (
+            <div className="mt-8 grid gap-5 sm:mt-9 sm:grid-cols-2 min-[70rem]:grid-cols-4">
+              {paymentTopics.map(({ icon: Icon, title, text, image }) => (
                 <article
                   key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="min-w-0 overflow-hidden rounded-[1.5rem] border border-white/[.14] bg-[#0d100e]"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
+                  <div className="relative">
+                    <Image
+                      src={image}
+                      alt=""
+                      width={720}
+                      height={480}
+                      unoptimized
+                      loading="lazy"
+                      className="h-auto w-full"
+                    />
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[23%] bg-[linear-gradient(transparent,#0d100e)]" />
                   </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <div className="px-5 pb-6 pt-3">
+                    <h3 className="font-display flex items-center gap-2.5 text-[1.375rem] font-bold leading-tight tracking-[-.035em] text-white">
+                      <Icon aria-hidden="true" size={21} className="shrink-0 text-[#96ed08]" />
+                      {title}
+                    </h3>
+                    <p className="mt-3 text-pretty text-[.9375rem] leading-6 text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
