@@ -561,34 +561,48 @@ export default async function BusinessPage() {
         </section>
 
         {/* PARTNER PAGE CTA */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="business-partnerships-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/20 bg-[#0b0b0b] px-7 py-10 text-center shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-              <div className="pointer-events-none absolute right-[-8rem] top-1/2 size-72 -translate-y-1/2 rounded-full bg-[#96ed08]/10 blur-[120px]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="grid overflow-hidden rounded-[1.5rem] border border-white/[0.13] bg-[#0c110d] sm:rounded-[2rem] md:grid-cols-2">
+              <div className="min-w-0 self-center px-5 pb-7 pt-5 sm:px-9 sm:pb-10 sm:pt-7 md:py-10 md:pl-8 md:pr-4 lg:py-12 lg:pl-12 xl:pl-14">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
                   Business partnerships
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Explore AkiGO partnership opportunities.
+                <h2
+                  id="business-partnerships-heading"
+                  className="font-display mt-4 text-balance text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.05em] md:text-[clamp(2.125rem,4.3vw,3.25rem)]"
+                >
+                  Let’s work <span className="text-[#96ed08]">together.</span>
                 </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Learn how restaurants, retailers, healthcare providers,
-                  hospitality businesses, and local organizations can share their
-                  transportation, delivery, and local logistics needs with AkiGO.
+                <p className="mt-4 max-w-[28rem] text-pretty text-base leading-relaxed text-white/80 lg:mt-5 lg:text-lg lg:leading-7">
+                  Need a courier for customer orders or rides for your guests? Tell us where you operate and how often you need service.
                 </p>
-
                 <Link
                   href="/partners"
-                  className={`${primaryButton} mt-8 inline-flex`}
+                  className={`${primaryButton} mt-6 w-full sm:w-auto lg:mt-7`}
                 >
-                  Visit Partner Page
-                  <ArrowRight size={18} />
+                  Partner with AkiGO
+                  <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
                 </Link>
+              </div>
+              <div className="relative order-first aspect-[3/2] md:order-last md:aspect-auto md:min-h-[min(33vw,25rem)]">
+                <Image
+                  src="/images/business-partnerships/florist.webp"
+                  alt="A florist hands a box of flowers to a courier for delivery."
+                  width={1440}
+                  height={960}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 size-full object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#0c110d,transparent_14%)] md:bg-[linear-gradient(90deg,#0c110d,transparent_18%)]"
+                />
               </div>
             </div>
           </div>
