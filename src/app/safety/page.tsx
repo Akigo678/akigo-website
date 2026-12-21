@@ -170,12 +170,24 @@ const platformControls = [
 ];
 
 const emergencyGuidance = [
-  "Move to a safer location when possible",
-  "Contact local emergency services for immediate danger",
-  "Use the in-app safety or support option",
-  "Share accurate trip or delivery details",
-  "Preserve relevant messages or evidence",
-  "Follow up through the appropriate AkiGO workflow",
+  {
+    title: "During an emergency",
+    icon: ShieldAlert,
+    items: [
+      "Call emergency services right away.",
+      "Move to a safer place if you can.",
+      "Tell the dispatcher where you are and what happened.",
+    ],
+  },
+  {
+    title: "After you are safe",
+    icon: ShieldCheck,
+    items: [
+      "Report the incident in the app or use the form below.",
+      "Save relevant messages and trip or delivery details.",
+      "Follow up with AkiGO support about your report.",
+    ],
+  },
 ];
 
 export default function SafetyPage() {
@@ -617,48 +629,89 @@ export default function SafetyPage() {
         </section>
 
         {/* EMERGENCY GUIDANCE */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="immediate-safety-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 lg:py-14"
+        >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.8rem] border border-[#96ed08]/20 bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8 sm:p-10">
-              <div className="pointer-events-none absolute right-[-6rem] top-[-6rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[105px]" />
-
-              <div className="relative grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-                <div>
-                  <div className="grid size-14 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                    <AlertTriangle size={26} />
-                  </div>
-
-                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Immediate safety
-                  </p>
-
-                  <h2 className="font-display mt-3 text-4xl font-extrabold tracking-[-0.05em]">
-                    In an emergency, act first.
-                  </h2>
-
-                  <p className="mt-4 max-w-lg leading-7 text-white/52">
-                    AkiGO support is not a substitute for police, fire,
-                    ambulance, or other local emergency services.
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {emergencyGuidance.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={15} strokeWidth={3} />
-                      </div>
-
-                      <p className="font-semibold leading-6 text-white/72">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
+            <div className="grid overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0d0e0d] lg:grid-cols-[0.96fr_1.04fr]">
+              <div className="self-center px-5 py-7 sm:p-9 lg:px-7 lg:py-8 xl:p-10">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <AlertTriangle size={19} aria-hidden="true" />
+                  Immediate safety
+                </p>
+                <h2
+                  id="immediate-safety-heading"
+                  className="font-display mt-5 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-[1.03] tracking-[-0.055em] text-white"
+                >
+                  Your safety <span className="block text-[#96ed08]">comes first.</span>
+                </h2>
+                <p className="mt-5 max-w-lg text-base leading-[1.55] text-white/85 sm:text-lg">
+                  In immediate danger? <strong className="text-white">Call 911 in the U.S.</strong>{" "}
+                  Outside the U.S., call your local emergency number.
+                </p>
+                <p className="mt-2 max-w-lg text-pretty text-base leading-6 text-white/70">
+                  AkiGO support is for non-emergency reports.
+                </p>
+                <div className="mt-6 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+                  <a
+                    href="tel:911"
+                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-[#c82837] px-5 py-3 text-center lg:max-xl:px-4 text-[0.95rem] font-bold text-white transition-colors hover:bg-[#ad1e30] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    <PhoneCall size={18} aria-hidden="true" />
+                    Call 911 (U.S.)
+                  </a>
+                  <a
+                    href="#safety-concern"
+                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-[#96ed08] px-5 py-3 text-center lg:max-xl:px-4 text-[0.95rem] font-bold text-black transition-colors hover:bg-[#adff28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    Report a safety concern
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
+              <div className="relative aspect-[3/2] lg:aspect-auto">
+                <Image
+                  src="/images/safety/akigo-immediate-safety.webp"
+                  alt="A rider calls for help on the sidewalk beside an AkiGO car as paramedics stand nearby."
+                  width={1401}
+                  height={934}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 size-full object-cover"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#0d0e0d,transparent_12%)] lg:bg-[linear-gradient(to_right,#0d0e0d,transparent_13%)]" />
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {emergencyGuidance.map(({ title, icon: Icon, items }, index) => (
+                <article key={title} className="rounded-[1.5rem] border border-white/10 bg-[#0d0e0d] p-5 sm:px-8 sm:py-7">
+                  <h3 className="font-display flex items-center gap-3 text-[1.25rem] font-bold leading-tight tracking-[-0.035em] text-white sm:text-[1.55rem]">
+                    <Icon
+                      aria-hidden="true"
+                      size={27}
+                      className={index === 0 ? "shrink-0 text-[#ff717a]" : "shrink-0 text-[#96ed08]"}
+                    />
+                    {title}
+                  </h3>
+                  <ol className="mt-5 space-y-3.5">
+                    {items.map((item, step) => (
+                      <li key={item} className="flex items-start gap-3 text-base leading-6 text-white/80">
+                        <span
+                          aria-hidden="true"
+                          className={index === 0
+                            ? "grid size-6 shrink-0 place-items-center rounded-full bg-[#ff717a]/10 text-sm font-bold text-[#ff858d]"
+                            : "grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08]/10 text-sm font-bold text-[#96ed08]"}
+                        >
+                          {step + 1}
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              ))}
             </div>
           </div>
         </section>
