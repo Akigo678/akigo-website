@@ -808,24 +808,65 @@ export default async function DrivePage() {
         {/* WAITLIST */}
         <section
           id="driver-waitlist"
-          className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
+          aria-labelledby="driver-app-title"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-8 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Drive with AkiGO
-                  </p>
-
-                  <h2 className="font-display mt-2 text-2xl font-bold">Get the AkiGO Driver app.</h2>
-
-                  <p className="mt-2 text-sm leading-6 text-white/48">Download the iPhone app to start driver onboarding.</p>
+            <div className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[1.5rem] border border-white/[0.14] bg-[#0a0e09] sm:rounded-[2rem] lg:max-w-none">
+              <div className="relative z-10 px-5 pt-7 pb-6 sm:px-10 sm:pt-10 sm:pb-8 lg:w-[51%] lg:p-11 lg:pr-4 xl:p-14 xl:pr-5">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  Drive with AkiGO
+                </p>
+                <h2
+                  id="driver-app-title"
+                  className="font-display mt-4 text-[clamp(2rem,9.3vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.055em] lg:text-[clamp(3.25rem,5.2vw,4rem)]"
+                >
+                  Get the AkiGO <span className="block text-[#96ed08]">Driver app.</span>
+                </h2>
+                <p className="mt-5 max-w-[27rem] text-base leading-6 text-pretty text-white/80 sm:text-lg sm:leading-7">
+                  Download the app on your iPhone to create your profile and submit your documents for review.
+                </p>
+                <div className="mt-6 flex items-center gap-6 sm:mt-8">
+                  <svg
+                    aria-hidden="true"
+                    width="123"
+                    height="123"
+                    viewBox="0 0 41 41"
+                    shapeRendering="crispEdges"
+                    className="hidden shrink-0 rounded-xl bg-white lg:block"
+                  >
+                    <path fill="#fff" d="M0 0h41v41H0z" />
+                    <path fill="#000" d="M4 4h7v1h-7zM16 4h1v1h-1zM21 4h5v1h-5zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h3v1h-3zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM18 6h2v1h-2zM22 6h4v1h-4zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h4v1h-4zM19 7h1v1h-1zM21 7h4v1h-4zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h7v1h-7zM23 8h1v1h-1zM25 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM17 9h2v1h-2zM24 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM25 11h2v1h-2zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM16 12h3v1h-3zM20 12h3v1h-3zM26 12h3v1h-3zM30 12h5v1h-5zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h2v1h-2zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h7v1h-7zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h4v1h-4zM10 14h1v1h-1zM16 14h4v1h-4zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h2v1h-2zM7 15h2v1h-2zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM19 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h3v1h-3zM32 15h4v1h-4zM7 16h1v1h-1zM10 16h2v1h-2zM13 16h4v1h-4zM18 16h5v1h-5zM24 16h1v1h-1zM28 16h2v1h-2zM31 16h3v1h-3zM36 16h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM11 17h3v1h-3zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM29 17h2v1h-2zM33 17h4v1h-4zM4 18h2v1h-2zM7 18h2v1h-2zM10 18h2v1h-2zM13 18h9v1h-9zM24 18h2v1h-2zM29 18h5v1h-5zM35 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM13 19h3v1h-3zM18 19h2v1h-2zM23 19h3v1h-3zM27 19h1v1h-1zM29 19h3v1h-3zM33 19h2v1h-2zM4 20h1v1h-1zM7 20h1v1h-1zM10 20h2v1h-2zM15 20h7v1h-7zM26 20h2v1h-2zM29 20h1v1h-1zM31 20h2v1h-2zM36 20h1v1h-1zM6 21h2v1h-2zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h2v1h-2zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h2v1h-2zM26 21h2v1h-2zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM17 22h4v1h-4zM25 22h1v1h-1zM28 22h2v1h-2zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM22 23h4v1h-4zM28 23h1v1h-1zM30 23h7v1h-7zM5 24h2v1h-2zM9 24h5v1h-5zM16 24h1v1h-1zM18 24h2v1h-2zM22 24h3v1h-3zM28 24h2v1h-2zM32 24h2v1h-2zM36 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM11 25h2v1h-2zM19 25h2v1h-2zM22 25h2v1h-2zM25 25h4v1h-4zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h6v1h-6zM13 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM24 26h2v1h-2zM28 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h2v1h-2zM11 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h3v1h-3zM34 27h3v1h-3zM4 28h1v1h-1zM7 28h1v1h-1zM9 28h2v1h-2zM13 28h3v1h-3zM17 28h2v1h-2zM21 28h1v1h-1zM26 28h1v1h-1zM28 28h5v1h-5zM35 28h1v1h-1zM12 29h2v1h-2zM15 29h3v1h-3zM20 29h2v1h-2zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h2v1h-2zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM13 30h2v1h-2zM16 30h2v1h-2zM19 30h3v1h-3zM24 30h2v1h-2zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h3v1h-3zM16 31h2v1h-2zM20 31h3v1h-3zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h4v1h-4zM19 33h1v1h-1zM22 33h2v1h-2zM26 33h1v1h-1zM28 33h2v1h-2zM32 33h2v1h-2zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM16 34h2v1h-2zM19 34h4v1h-4zM25 34h2v1h-2zM28 34h4v1h-4zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h2v1h-2zM16 35h1v1h-1zM19 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h1v1h-1zM18 36h2v1h-2zM21 36h2v1h-2zM26 36h4v1h-4zM31 36h1v1h-1zM35 36h1v1h-1z" />
+                  </svg>
+                  <div className="min-w-0 max-lg:w-full">
+                    <p aria-hidden="true" className="mb-3 hidden text-base font-semibold text-white/85 lg:block">
+                      Scan to open the App Store
+                    </p>
+                    <a
+                      href="https://apps.apple.com/us/app/akigo-driver/id6802773874"
+                      data-akigo-driver-download="section"
+                      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#96ed08] px-4 py-3 text-center text-[0.9375rem] font-extrabold text-[#070b03] transition-colors hover:bg-[#b0fb36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:w-fit sm:gap-3 sm:px-6 sm:text-base"
+                    >
+                      Download AkiGO Driver
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
-
-                <a href="https://apps.apple.com/us/app/akigo-driver/id6802773874" data-akigo-driver-download="section" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#96ed08] px-6 py-3 text-center font-bold text-[#10170a] hover:bg-[#b0fb36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:w-fit">Download AkiGO Driver <span aria-hidden="true">→</span></a>
+              </div>
+              <div className="relative aspect-[3/2] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[60%]">
+                <Image
+                  src="/images/driver-app/driver-signup.webp"
+                  alt="An AkiGO driver using his iPhone beside his parked SUV."
+                  width={1536}
+                  height={1024}
+                  unoptimized
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover object-[58%_top]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#0a0e09,transparent_16%)] lg:bg-[linear-gradient(90deg,#0a0e09_0%,rgba(10,14,9,0.94)_8%,rgba(10,14,9,0.5)_23%,transparent_43%)]" />
               </div>
             </div>
           </div>
