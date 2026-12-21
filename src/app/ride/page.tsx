@@ -346,17 +346,54 @@ export default async function RidePage() {
         </section>
 
         {/* LONG-DISTANCE QUOTE FEATURE */}
-        <section className="border-t border-[#96ed08]/15 bg-[#0a1007] py-10 sm:py-12">
+        <section
+          aria-labelledby="akigo-city-quote-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-10 text-white sm:py-12 lg:py-16"
+        >
           <div className="site-container">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-[1.7rem] border border-[#96ed08]/35 bg-[radial-gradient(circle_at_95%_5%,rgba(150,237,8,.16),transparent_45%),#101b0a] p-7 sm:p-10 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">Long-distance rides · Personalized quotes</p>
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-.05em] sm:text-4xl">Going far? <span className="text-[#96ed08]">Let’s find a fair fare.</span></h2>
-                <p className="mt-3 text-base leading-7 text-white/70">Traveling to another city or planning a longer journey? Share your route and schedule for an AkiGO fare review, subject to driver availability.</p>
+            <div className="relative isolate mx-auto grid max-w-xl overflow-hidden rounded-[1.5rem] border border-white/[0.14] bg-[#0c110c] min-[52rem]:max-w-none min-[52rem]:grid-cols-[48%_52%] lg:rounded-[2rem]">
+              <div className="relative aspect-[3/2] min-[52rem]:absolute min-[52rem]:inset-y-0 min-[52rem]:right-0 min-[52rem]:aspect-auto min-[52rem]:w-[55%]">
+                <Image
+                  src="/images/ride-city-quote/city-pickup.webp"
+                  alt="A traveler with a suitcase walks toward an AkiGO car on a palm-lined street."
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 block h-full w-full object-cover object-[45%_26%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#0c110c,transparent_18%)] min-[52rem]:bg-[linear-gradient(90deg,#0c110c,rgba(12,17,12,.6)_8%,transparent_20%)]"
+                />
               </div>
-              <Link href="/long-distance-quote" className={`${primaryButton} shrink-0`}>
-                Request a Long-Distance Quote <ArrowRight size={18} />
-              </Link>
+              <div className="relative min-w-0 px-5 pt-3 pb-7 min-[30rem]:px-8 min-[30rem]:pb-9 min-[52rem]:py-8 min-[52rem]:pr-3 min-[60rem]:py-10 min-[60rem]:pl-10 min-[70rem]:py-12 min-[70rem]:pl-14">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.17em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
+                  Long-distance rides
+                </p>
+                <h2
+                  id="akigo-city-quote-title"
+                  className="font-display mt-4 text-[clamp(1.875rem,9vw,3rem)] leading-[1.04] font-extrabold tracking-[-0.055em] min-[52rem]:text-[clamp(2.5rem,4.75vw,3.625rem)]"
+                >
+                  Planning a trip <span className="block text-[#96ed08]">to another city?</span>
+                </h2>
+                <p className="mt-4 max-w-[26rem] text-base leading-6 text-pretty text-white/80 lg:text-lg lg:leading-7">
+                  Share your pickup location, destination, and travel date to request a personalized quote from AkiGO.
+                </p>
+                <Link
+                  href="/long-distance-quote"
+                  aria-describedby="akigo-city-quote-availability"
+                  className={`${primaryButton} group mt-6 w-full text-center max-[30rem]:px-2 max-[30rem]:text-sm min-[30rem]:w-fit motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+                >
+                  Request a Long-Distance Quote
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 max-[22rem]:hidden motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
+                <p id="akigo-city-quote-availability" className="mt-4 flex items-start gap-2 text-sm leading-5 text-pretty text-white/75">
+                  <Clock3 aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-[#96ed08]" />
+                  Rides are subject to driver availability.
+                </p>
+              </div>
             </div>
           </div>
         </section>
