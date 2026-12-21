@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
+  Flag,
   ArrowRight,
   Baby,
   Box,
@@ -209,12 +211,33 @@ const trackingItems = [
 ];
 
 const safetyItems = [
-  "Trip sharing with trusted contacts",
-  "In-app emergency workflows",
-  "Driver identity and vehicle details",
-  "Rider-driver communication",
-  "Incident reporting",
-  "Support access",
+  {
+    title: "Before pickup",
+    image: "/images/rider-safety/pickup.webp",
+    alt: "A rider greets her AkiGO driver at the curb.",
+    tools: [
+      { icon: CarFront, label: "Check driver and vehicle details" },
+      { icon: MessageCircle, label: "Message your driver" },
+    ],
+  },
+  {
+    title: "During your ride",
+    image: "/images/rider-safety/on-trip.webp",
+    alt: "The rider checks her phone while buckled into the back seat.",
+    tools: [
+      { icon: Route, label: "Share your trip with trusted contacts" },
+      { icon: ShieldCheck, label: "Find in-app emergency options" },
+    ],
+  },
+  {
+    title: "When you need help",
+    image: "/images/rider-safety/support.webp",
+    alt: "An AkiGO support specialist listens through her headset.",
+    tools: [
+      { icon: Flag, label: "Report an incident" },
+      { icon: Headphones, label: "Contact AkiGO support" },
+    ],
+  },
 ];
 
 const specialOptions = [
@@ -559,53 +582,65 @@ export default async function RidePage() {
         </section>
 
         {/* SAFETY */}
-        <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="pointer-events-none absolute left-0 top-1/4 h-96 w-1/3 rounded-full bg-[#96ed08]/[.035] blur-[110px]" aria-hidden="true" />
-          <div className="site-container relative grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
-            <div className="max-w-xl">
-              <div className="mb-7 flex size-16 items-center justify-center rounded-[1.4rem] border border-[#96ed08]/25 bg-[#96ed08]/10 text-[#96ed08] shadow-[0_0_40px_rgba(150,237,8,.08)]"><ShieldCheck size={32} strokeWidth={1.7}/></div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Rider safety
-              </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Tools designed to support your journey.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                Rider safety features are designed to help you stay connected,
-                share trip details, report concerns, and reach support.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2"><span className="rounded-full border border-[#96ed08]/20 bg-[#96ed08]/[.06] px-4 py-2 text-xs font-bold text-[#c2f877]">Before pickup</span><span className="rounded-full border border-[#96ed08]/20 bg-[#96ed08]/[.06] px-4 py-2 text-xs font-bold text-[#c2f877]">During your ride</span><span className="rounded-full border border-[#96ed08]/20 bg-[#96ed08]/[.06] px-4 py-2 text-xs font-bold text-[#c2f877]">When you need help</span></div>
-
+        <section
+          aria-labelledby="akigo-rider-safety-title"
+          className="border-t border-white/[0.06] bg-[#060706] py-14 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container">
+            <div className="mx-auto grid max-w-lg gap-y-7 sm:max-w-2xl min-[56rem]:max-w-none min-[56rem]:grid-cols-[minmax(0,1fr)_auto] min-[56rem]:items-end min-[56rem]:gap-x-7 min-[56rem]:gap-y-10">
+              <div>
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <ShieldCheck size={20} aria-hidden="true" />
+                  Rider safety
+                </p>
+                <h2
+                  id="akigo-rider-safety-title"
+                  className="font-display mt-4 text-[clamp(2rem,8.75vw,2.75rem)] leading-[1.07] font-extrabold tracking-[-0.05em] text-balance min-[56rem]:text-[clamp(2rem,3.67vw,3rem)]"
+                >
+                  Tools designed to support <span className="text-[#96ed08]">your journey.</span>
+                </h2>
+                <p className="mt-4 max-w-[47rem] text-base leading-7 text-pretty text-white/75 sm:text-lg">
+                  Use the AkiGO app to check your ride details, stay connected, and get help when you need it.
+                </p>
+              </div>
+              <div className="grid gap-5 min-[56rem]:col-span-full min-[56rem]:grid-cols-3 min-[56rem]:gap-4 xl:gap-5">
+                {safetyItems.map(({ title, image, alt, tools }) => (
+                  <article
+                    key={title}
+                    className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100e] sm:max-[56rem]:grid sm:max-[56rem]:grid-cols-[42%_1fr]"
+                  >
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={1024}
+                      height={512}
+                      loading="lazy"
+                      unoptimized
+                      className="block aspect-[2/1] h-auto w-full object-cover sm:max-[56rem]:h-full"
+                    />
+                    <div className="p-5 pb-6 sm:p-6 min-[56rem]:max-[70rem]:px-4">
+                      <h3 className="font-display text-2xl leading-tight font-bold tracking-[-0.035em]">
+                        {title}
+                      </h3>
+                      <ul className="mt-4 space-y-3" role="list">
+                        {tools.map(({ icon: Icon, label }) => (
+                          <li key={label} className="flex items-start gap-3 text-[0.96875rem] leading-6 text-white/85 min-[56rem]:max-[70rem]:text-sm">
+                            <Icon size={19} strokeWidth={1.85} className="mt-0.5 shrink-0 text-[#96ed08]" aria-hidden="true" />
+                            <span>{label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
               <Link
                 href="/safety"
-                className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#96ed08]/35 px-5 py-3 font-bold text-[#96ed08] transition hover:bg-[#96ed08] hover:text-black"
+                className={`${primaryButton} group w-full text-center sm:w-fit min-[56rem]:col-start-2 min-[56rem]:row-start-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
               >
                 Explore rider safety
-                <ArrowRight size={17} />
+                <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
               </Link>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {safetyItems.map((item, index) => (
-                <div
-                  key={item}
-                  className="group flex min-h-[125px] flex-col justify-between gap-4 rounded-[1.4rem] border border-[#96ed08]/[.12] bg-[linear-gradient(145deg,#10160e,#090b09_80%)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#96ed08]/45 hover:shadow-[0_16px_35px_rgba(0,0,0,.35)]"
-                >
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    {index === 0 && <Route size={20} />}
-                    {index === 1 && <ShieldCheck size={20} />}
-                    {index === 2 && <CarFront size={20} />}
-                    {index === 3 && <MessageCircle size={20} />}
-                    {index === 4 && <Headphones size={20} />}
-                    {index === 5 && <HeartHandshake size={20} />}
-                  </div>
-
-                  <p className="font-semibold leading-6 text-white/85">{item}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
