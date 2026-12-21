@@ -23,7 +23,6 @@ import {
 import {
   MarketingLayout,
   primaryButton,
-  secondaryButton,
 } from "@/components/marketing";
 import { BusinessInterestForm } from "./BusinessInterestForm";
 import { getPublishedHomepage } from "@/lib/website/homepage";
@@ -173,90 +172,87 @@ export default async function BusinessPage() {
     <MarketingLayout>
       <main className="bg-[#050505]">
         {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_73%_23%,rgba(150,237,8,0.09),transparent_34%)]" />
-          <div className="pointer-events-none absolute left-[-15rem] top-16 h-[34rem] w-[34rem] rounded-full bg-[#96ed08]/[0.04] blur-[145px]" />
+        <section aria-labelledby="business-hero-heading" className="bg-[#050505] pt-[88px] text-white">
+          <div className="relative mx-auto max-w-[1680px] overflow-hidden">
+            <div className="relative aspect-[1.6] w-full md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[60%]">
+              <Image
+                src={published.businessHeroImage && published.businessHeroImage !== "/images/business-visuals/business-partnership.png"
+                  ? published.businessHeroImage
+                  : "/images/business-visuals/business-pickup.webp"}
+                alt="An AkiGO courier and a restaurant owner coordinating a local delivery."
+                width={1536}
+                height={1024}
+                priority
+                unoptimized
+                className="absolute inset-0 size-full object-cover object-[55%_42%] md:object-[53%_45%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#050505,transparent_19%)] md:bg-[linear-gradient(90deg,#050505_0%,rgba(5,5,5,.93)_7%,rgba(5,5,5,.65)_16%,rgba(5,5,5,.16)_29%,transparent_38%)]"
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[12%] bg-[linear-gradient(270deg,#050505,transparent)] min-[105rem]:block" />
+            </div>
 
-          <div className="site-container relative z-10 grid min-h-[680px] items-center gap-14 py-14 lg:grid-cols-[1.02fr_0.98fr]">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO for business
-              </div>
+            <div className="site-container relative md:flex md:min-h-[clamp(26rem,42vw,42.5rem)] md:items-center">
+              <div className="px-1 pb-9 pt-3 sm:pb-12 md:w-[49%] md:px-0 md:py-12">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-[0.8125rem]">
+                  <span aria-hidden="true" className="h-0.5 w-8 bg-[#96ed08]" />
+                  AkiGO for business
+                </p>
+                <h1
+                  id="business-hero-heading"
+                  className="font-display mt-4 text-[clamp(1.75rem,9.5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.055em] md:mt-5 md:text-[clamp(2.375rem,4.85vw,4rem)]"
+                >
+                  Rides and deliveries <span className="block text-[#96ed08]">for your business.</span>
+                </h1>
+                <p className="mt-5 max-w-[30rem] text-pretty text-base leading-relaxed text-white/80 lg:mt-6 lg:text-lg xl:text-xl xl:leading-8">
+                  Schedule rides for guests, send packages across town, and deliver meals to your customers.
+                </p>
 
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.96] tracking-[-0.06em] sm:text-6xl lg:text-[5.1rem]">
-                Mobility and delivery,
-                <br />
-                <span className="text-[#96ed08]">built for business.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[610px] text-lg leading-8 text-white/60">
-                Partner with AkiGO for restaurant delivery, courier services,
-                scheduled transportation, and flexible local logistics.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <Link href="/partners" className={primaryButton}>
-                  Partner with AkiGO
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/deliver" className={secondaryButton}>
-                  Explore delivery
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/faq/business" className={secondaryButton}>
-                  Business FAQ
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-
-              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {[
-                  { icon: PackageCheck, label: "Delivery workflows" },
-                  { icon: CalendarClock, label: "Scheduled service" },
-                  { icon: MapPinned, label: "Live visibility" },
-                  { icon: Users, label: "Team access" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mt-8 xl:gap-x-7">
+                  <Link
+                    href="/partners"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#96ed08] px-5 py-3.5 text-base font-extrabold text-black transition-colors hover:bg-[#afff2c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto lg:min-h-14 xl:px-6"
                   >
-                    <Icon className="text-[#96ed08]" size={21} />
-                    <p className="mt-3 text-sm font-semibold text-white/72">
-                      {label}
-                    </p>
+                    Partner with AkiGO
+                    <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+                  </Link>
+                  <div className="flex w-full flex-wrap items-center justify-center gap-4 sm:w-auto lg:gap-5">
+                    <Link
+                      href="/deliver"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:text-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] xl:text-base"
+                    >
+                      Explore delivery
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                    <span aria-hidden="true" className="h-4 w-px bg-white/25" />
+                    <Link
+                      href="/faq/business"
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-white/75 hover:text-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] xl:text-base"
+                    >
+                      Business FAQ
+                    </Link>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
+          </div>
 
-            <div className="relative mx-auto w-full max-w-[560px]">
-              <div className="overflow-hidden rounded-[2rem] border border-white/15 bg-[#111] shadow-[0_30px_100px_rgba(0,0,0,.4)]">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src={published.businessHeroImage || "/images/business-visuals/business-partnership.png"}
-                    alt="AkiGO courier and local restaurant owner partnering for deliveries"
-                    fill
-                    unoptimized
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                  />
-                </div>
-                <div className="border-t border-white/10 bg-[#0e0e0e] p-6 sm:p-7">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">Built for local business</p>
-                  <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl">One platform. More possibilities.</h2>
-                  <p className="mt-3 text-sm leading-6 text-white/60">Support your team, serve your customers, and keep eligible deliveries and transportation organized.</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {["Restaurants", "Retail", "Healthcare", "Hospitality", "Local business"].map((industry) => (
-                      <span key={industry} className="rounded-full border border-[#96ed08]/25 bg-[#96ed08]/10 px-3 py-1.5 text-xs font-semibold text-[#b8fb61]">{industry}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="border-y border-white/10 bg-[#0a0c0a]">
+            <ul role="list" aria-label="Business services" className="site-container grid grid-cols-2 gap-x-7 gap-y-7 py-8 sm:gap-x-12 md:py-10 lg:grid-cols-4 lg:gap-x-14 lg:py-12 xl:gap-x-16">
+              {[
+                { icon: ShoppingBag, title: "Local delivery", text: "Send meals, packages, and documents." },
+                { icon: CalendarClock, title: "Scheduled rides", text: "Plan pickups around appointments and events." },
+                { icon: MapPinned, title: "Live tracking", text: "Follow each request from pickup to drop-off." },
+                { icon: Users, title: "Team access", text: "Choose who can book rides and deliveries." },
+              ].map(({ icon: Icon, title, text }) => (
+                <li key={title} className="relative before:absolute before:inset-y-0 before:-left-3.5 before:w-px before:bg-white/15 first:before:hidden max-lg:odd:before:hidden sm:before:-left-6 lg:before:-left-7 xl:before:-left-8">
+                  <Icon size={32} strokeWidth={1.8} className="text-[#96ed08]" aria-hidden="true" />
+                  <h2 className="font-display mt-3 text-base font-bold leading-tight tracking-[-0.025em] sm:text-xl xl:text-[1.375rem]">{title}</h2>
+                  <p className="mt-2 max-w-[16rem] text-pretty text-sm leading-[1.5] text-white/70 sm:text-base">{text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
