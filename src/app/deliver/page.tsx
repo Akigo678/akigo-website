@@ -404,55 +404,67 @@ export default async function DeliverPage() {
         </section>
 
         {/* SUPPORT + SCHEDULING */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.07] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <ShieldCheck size={27} />
-                </div>
-
-                <h2 className="font-display mt-7 text-3xl font-extrabold tracking-[-0.04em]">
-                  Support when delivery issues happen.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  Access communication, reporting, delivery-problem workflows,
-                  and support when a pickup or drop-off needs attention.
+        <section aria-label="Delivery support and scheduling" className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20">
+          <div className="site-container grid max-w-xl gap-5 md:max-w-none md:grid-cols-2 lg:gap-6">
+            <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/[0.12] bg-[#101110]">
+              <Image
+                src="/images/delivery-support/support.webp"
+                alt="A delivery support agent wearing a headset at her desk."
+                width={1246}
+                height={623}
+                unoptimized
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col px-5 pb-4 pt-6 sm:px-6 lg:px-8 lg:pb-5 lg:pt-8">
+                <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                  <ShieldCheck aria-hidden="true" size={20} />
+                  Delivery support
                 </p>
-
-                <Link
-                  href="/safety"
-                  className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]"
-                >
-                  Explore AkiGO safety
-                  <ArrowRight size={17} />
-                </Link>
+                <h2 className="font-display mt-3 text-balance text-2xl font-extrabold leading-tight tracking-[-0.04em] lg:text-[2rem]">
+                  Get help with a delivery.
+                </h2>
+                <p className="mt-3 flex-1 text-pretty pb-5 text-base leading-6 text-white/75 lg:leading-7">
+                  If something goes wrong at pickup or drop-off, message your courier or report the issue to AkiGO support.
+                </p>
+                <div className="border-t border-white/10 pt-3">
+                  <Link
+                    href="/safety"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-[#96ed08] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
+                  >
+                    Explore AkiGO safety
+                    <ArrowRight aria-hidden="true" size={18} />
+                  </Link>
+                </div>
               </div>
             </article>
 
-            <article className="relative overflow-hidden rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.07] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <CalendarClock size={27} />
-                </div>
-
-                <h2 className="font-display mt-7 text-3xl font-extrabold tracking-[-0.04em]">
-                  Plan eligible deliveries ahead.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  Scheduled delivery is intended for eligible requests where a
-                  future pickup window is more practical than immediate service.
+            <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/[0.12] bg-[#101110]">
+              <Image
+                src="/images/delivery-support/scheduling.webp"
+                alt="A customer checking his phone beside a parcel and a clock."
+                width={1246}
+                height={623}
+                unoptimized
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col px-5 pb-4 pt-6 sm:px-6 lg:px-8 lg:pb-5 lg:pt-8">
+                <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                  <CalendarClock aria-hidden="true" size={20} />
+                  Scheduled delivery
                 </p>
-
-                <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-white/62">
-                  <Route className="text-[#96ed08]" size={18} />
-                  Availability depends on delivery type and launch market
+                <h2 className="font-display mt-3 text-balance text-2xl font-extrabold leading-tight tracking-[-0.04em] lg:text-[2rem]">
+                  Plan a pickup in advance.
+                </h2>
+                <p className="mt-3 flex-1 text-pretty pb-5 text-base leading-6 text-white/75 lg:leading-7">
+                  For eligible deliveries, choose a pickup window that gives you time to get your order ready.
+                </p>
+                <div className="border-t border-white/10 pt-3">
+                  <p className="flex min-h-11 items-center gap-2.5 text-sm font-medium leading-5 text-white/80">
+                    <Route aria-hidden="true" className="shrink-0 text-[#96ed08]" size={18} />
+                    Availability varies by location and delivery type.
+                  </p>
                 </div>
               </div>
             </article>
