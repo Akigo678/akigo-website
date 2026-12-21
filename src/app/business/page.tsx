@@ -107,23 +107,31 @@ const capabilities = [
 const onboardingSteps = [
   {
     number: "01",
-    title: "Tell us about your business",
-    text: "Share your organization type, service area, and operational needs.",
+    title: "Share your needs",
+    text: "Tell us what your business does, where you operate, and which services you need.",
+    image: "/images/business-onboarding/business.webp",
+    alt: "A florist fills out a business interest form on her laptop at the shop.",
   },
   {
     number: "02",
-    title: "Review the use case",
-    text: "AkiGO reviews the proposed mobility, delivery, or logistics workflow.",
+    title: "We review your plan",
+    text: "We check whether AkiGO can cover your routes and meet your pickup and delivery times.",
+    image: "/images/business-onboarding/review.webp",
+    alt: "An AkiGO team member traces a delivery route on a local map.",
   },
   {
     number: "03",
-    title: "Configure the account",
-    text: "Set up approved users, locations, request types, and support contacts.",
+    title: "Set up your account",
+    text: "Add approved team members, locations, request types, and support contacts.",
+    image: "/images/business-onboarding/setup.webp",
+    alt: "The florist chooses which team members can access the account.",
   },
   {
     number: "04",
-    title: "Launch when available",
-    text: "Begin using the service once your market and business account are active.",
+    title: "Start using AkiGO",
+    text: "Once your account is active and your market is open, request your first ride or delivery.",
+    image: "/images/business-onboarding/launch.webp",
+    alt: "The florist hands a bouquet to a courier outside her shop.",
   },
 ];
 
@@ -360,42 +368,67 @@ export default async function BusinessPage() {
         </section>
 
         {/* ONBOARDING */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="business-onboarding-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-10 text-white sm:py-12"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Business onboarding
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                A clear path from interest to launch.
+              <h2
+                id="business-onboarding-heading"
+                className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-[clamp(2.5rem,4vw,3.25rem)]"
+              >
+                A clear path from <span className="text-[#96ed08]">interest to launch.</span>
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                Business participation depends on the use case, service area,
-                operational requirements, and market availability.
+              <p className="mx-auto mt-3 max-w-3xl text-balance text-base leading-7 text-white/75 sm:text-lg">
+                Getting started depends on the services you need, how your business
+                operates, and what’s available in your area.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {onboardingSteps.map(({ number, title, text }) => (
-                <article
+            <ol role="list" className="mt-8 grid gap-5 sm:grid-cols-2 min-[72rem]:grid-cols-4">
+              {onboardingSteps.map(({ number, title, text, image, alt }) => (
+                <li
                   key={number}
-                  className="relative rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
                 >
-                  <span className="font-display text-5xl font-extrabold text-white/[0.06]">
-                    {number}
-                  </span>
-
-                  <div className="mt-[-0.5rem] h-1 w-14 rounded-full bg-[#96ed08]" />
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
+                  <div className="relative">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={762}
+                      height={508}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                    <span className="absolute -bottom-5 left-5 grid size-10 place-items-center rounded-full bg-[#96ed08] text-base font-extrabold tabular-nums text-black ring-4 ring-[#101110]">
+                      <span className="sr-only">Step </span>{number}
+                    </span>
+                  </div>
+                  <div className="px-5 pb-5 pt-8">
+                    <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.03em] xl:text-[1.3125rem]">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-pretty text-base leading-6 text-white/75">{text}</p>
+                  </div>
+                </li>
               ))}
+            </ol>
+
+            <div className="mt-8 flex justify-center">
+              <a
+                href="#business-interest"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#96ed08] px-6 py-3 text-center text-base font-bold text-black transition-colors hover:bg-[#afff2c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
+              >
+                Share your business needs
+                <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+              </a>
             </div>
           </div>
         </section>
