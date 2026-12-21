@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -77,27 +78,39 @@ const onboardingSteps = [
 const requirements = [
   {
     label: "Driver’s license",
-    detail: "Valid and current",
+    detail: "Make sure your driver’s license is valid.",
+    image: "/images/driver-requirements/license.webp",
+    alt: "A driver holding up his license.",
   },
   {
     label: "Vehicle registration",
-    detail: "Eligible vehicle information",
+    detail: "Provide the registration for the car you’ll drive.",
+    image: "/images/driver-requirements/registration.webp",
+    alt: "A white SUV beside its registration document.",
   },
   {
     label: "Insurance",
-    detail: "Current required coverage",
+    detail: "Show proof of current auto insurance.",
+    image: "/images/driver-requirements/insurance.webp",
+    alt: "A sedan in front of a green shield.",
   },
   {
-    label: "Identity review",
-    detail: "Completed verification",
+    label: "Identity verification",
+    detail: "Confirm your identity during onboarding.",
+    image: "/images/driver-requirements/identity.webp",
+    alt: "A driver looking at her phone to verify her identity.",
   },
   {
     label: "Background review",
-    detail: "Required eligibility screening",
+    detail: "Complete the required background screening.",
+    image: "/images/driver-requirements/background.webp",
+    alt: "A reviewer examining a file with a magnifying glass.",
   },
   {
-    label: "Market documents",
-    detail: "Local requirements where applicable",
+    label: "Local requirements",
+    detail: "Submit any required local documents.",
+    image: "/images/driver-requirements/local.webp",
+    alt: "A location pin on a map beside local paperwork.",
   },
 ];
 
@@ -158,10 +171,22 @@ const tripWorkflow = [
 ];
 
 const approvalStages = [
-  "Identity and license review",
-  "Vehicle and insurance review",
-  "Background and eligibility review",
-  "Market activation and final approval",
+  {
+    title: "Identity and license verification",
+    detail: "We check that your license is valid and matches your profile.",
+  },
+  {
+    title: "Vehicle and insurance review",
+    detail: "We review your registration, vehicle eligibility, and insurance coverage.",
+  },
+  {
+    title: "Background and eligibility screening",
+    detail: "We review your screening results against local requirements.",
+  },
+  {
+    title: "Market activation and final approval",
+    detail: "You can go online once you’re approved and AkiGO is active in your area.",
+  },
 ];
 
 export default async function DrivePage() {
@@ -381,97 +406,93 @@ export default async function DrivePage() {
         </section>
 
         {/* REQUIREMENTS */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid items-center gap-14 lg:grid-cols-[0.96fr_1.04fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Driver requirements
-              </p>
+        <section
+          aria-labelledby="driver-requirements-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
+          <div className="site-container">
+            <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+              <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+              Driver requirements
+            </p>
+            <h2
+              id="driver-requirements-heading"
+              className="font-display mt-3 text-balance text-4xl font-extrabold leading-[1.06] tracking-[-0.05em] sm:text-5xl lg:text-[3.25rem]"
+            >
+              What you need to drive with <span className="text-[#96ed08]">AkiGO.</span>
+            </h2>
+            <p className="mt-4 max-w-[46rem] text-pretty text-base leading-7 text-white/75 sm:text-lg">
+              Requirements vary by state and market. During onboarding, we’ll confirm which
+              documents you need and what it takes to qualify in your area.
+            </p>
 
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Professional standards for every driver.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                Requirements can vary by state and launch market. AkiGO will
-                confirm the documents and eligibility standards that apply to
-                your location during onboarding.
-              </p>
-
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {requirements.map((requirement) => (
-                  <div
-                    key={requirement.label}
-                    className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition hover:border-[#96ed08]/22"
+            <div className="mt-8 grid gap-5 lg:grid-cols-[1.68fr_1fr] lg:gap-6">
+              <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3 xl:gap-4">
+                {requirements.map(({ label, detail, image, alt }) => (
+                  <article
+                    key={label}
+                    className="group flex min-w-0 items-center gap-3 rounded-[1.35rem] border border-white/10 bg-[#101110] p-3 transition-colors hover:border-[#96ed08]/40 min-[480px]:flex-col min-[480px]:justify-center min-[480px]:gap-0 min-[480px]:px-3 min-[480px]:pb-5 min-[480px]:pt-4 min-[480px]:text-center"
                   >
-                    <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                      <Check size={15} strokeWidth={3} />
-                    </div>
-
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={512}
+                      height={512}
+                      loading="lazy"
+                      unoptimized
+                      className="size-20 shrink-0 object-contain mix-blend-lighten motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 min-[375px]:size-24 min-[480px]:mb-3 min-[480px]:size-36 xl:size-40"
+                    />
                     <div>
-                      <p className="font-semibold leading-6 text-white/76">
-                        {requirement.label}
-                      </p>
-                      <p className="mt-1 text-xs leading-5 text-white/38">
-                        {requirement.detail}
+                      <h3 className="font-display text-[17px] font-bold leading-[1.2] tracking-[-0.025em] xl:text-[19px]">
+                        {label}
+                      </h3>
+                      <p className="mt-1.5 max-w-[23ch] text-sm min-[480px]:text-balance leading-5 text-white/70">
+                        {detail}
                       </p>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
-            </div>
 
-            {/* DOCUMENT REVIEW DASHBOARD */}
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#0b0b0b] p-7 shadow-[0_25px_80px_rgba(0,0,0,.4)]">
-              <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[110px]" />
-
-              <div className="relative">
-                <div className="flex items-center gap-4">
-                  <div className="grid size-14 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                    <BadgeCheck size={28} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                      Review process
-                    </p>
-                    <h3 className="font-display mt-2 text-3xl font-bold">
-                      Ready means fully reviewed.
-                    </h3>
-                  </div>
+              <div className="flex min-w-0 flex-col rounded-[1.65rem] border border-[#96ed08]/20 bg-[radial-gradient(ellipse_at_top_right,#19220e,transparent_55%)] bg-[#0d0f0c] p-5 sm:p-7 xl:p-8">
+                <div className="flex items-center gap-2.5 text-[#96ed08]">
+                  <BadgeCheck size={22} aria-hidden="true" />
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em]">
+                    Review process
+                  </p>
                 </div>
-
-                <div className="mt-8 space-y-3">
-                  {approvalStages.map((item, index) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-black/45 p-4"
-                    >
-                      <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.06] text-[#96ed08]">
-                        {index < 3 ? (
-                          <FileCheck2 size={20} />
-                        ) : (
-                          <BadgeCheck size={20} />
-                        )}
-                      </div>
-
-                      <div className="flex-1">
-                        <p className="font-semibold text-white/74">{item}</p>
-                        <p className="mt-1 text-xs text-white/35">
-                          Required before final driver activation
+                <h3 className="font-display mt-3 text-[1.75rem] font-bold leading-tight tracking-[-0.04em] xl:text-[2rem]">
+                  Your path to approval
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.5] text-white/75">
+                  All four steps are required before you can start driving.
+                </p>
+                <ol className="my-6 flex flex-1 flex-col">
+                  {approvalStages.map(({ title, detail }, index) => (
+                    <li key={title} className="relative flex flex-1 items-start gap-3.5 pb-5 last:flex-none last:pb-0">
+                      {index < approvalStages.length - 1 && (
+                        <span aria-hidden="true" className="absolute bottom-0 left-[19px] top-10 w-px bg-[#96ed08]/35" />
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className="grid size-10 shrink-0 place-items-center rounded-full border border-[#96ed08]/50 bg-[#96ed08]/[0.07] text-sm font-bold tabular-nums text-[#96ed08]"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h4 className="font-display text-base font-bold leading-5 tracking-[-0.015em] xl:text-[17px]">
+                          {title}
+                        </h4>
+                        <p className="mt-1.5 text-pretty text-sm leading-5 text-white/70">
+                          {detail}
                         </p>
                       </div>
-
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/38">
-                        Required
-                      </span>
-                    </div>
+                    </li>
                   ))}
-                </div>
-
-                <p className="mt-5 text-xs leading-5 text-white/30">
-                  This is an overview of the review process, not a live approval
-                  status.
+                </ol>
+                <p className="flex items-start gap-2.5 border-t border-white/10 pt-4 text-[13px] leading-5 text-white/65">
+                  <FileCheck2 size={17} className="mt-0.5 shrink-0 text-[#96ed08]" aria-hidden="true" />
+                  This overview explains the process. It doesn’t show your application status.
                 </p>
               </div>
             </div>
