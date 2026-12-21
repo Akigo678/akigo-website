@@ -609,35 +609,74 @@ export default async function BusinessPage() {
         </section>
 
         {/* BUSINESS FAQ CTA */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0b0b0b] px-8 py-10 text-center shadow-[0_0_70px_rgba(150,237,8,0.035)] sm:px-10 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#0a1005_50%,#050505_100%)]" />
-              <div className="pointer-events-none absolute left-1/2 top-[-9rem] size-72 -translate-x-1/2 rounded-full bg-[#96ed08]/[0.08] blur-[120px]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  Business questions
-                </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Find answers before setting up your account.
-                </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Review partnership, account setup, delivery requests, scheduled
-                  transportation, billing, team access, and business-support
-                  guidance.
-                </p>
-
-                <Link
-                  href="/faq/business"
-                  className={`${primaryButton} mt-8 inline-flex`}
-                >
-                  View Business FAQ
-                  <ArrowRight size={18} />
-                </Link>
+        <section
+          aria-labelledby="business-faq-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
+          <div className="site-container grid items-center gap-7 sm:gap-9 md:grid-cols-2 md:gap-8 lg:gap-14 xl:gap-16">
+            <Image
+              src="/images/business-faq/shop-owner.webp"
+              alt="A shop owner looks up answers on a tablet at the counter."
+              width={1440}
+              height={960}
+              loading="lazy"
+              unoptimized
+              className="block h-auto w-full rounded-[1.5rem] object-cover sm:rounded-[2rem] md:h-[clamp(22rem,35vw,25rem)]"
+            />
+            <div className="min-w-0">
+              <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-[#96ed08] sm:text-xs">
+                <span aria-hidden="true" className="h-0.5 w-7 shrink-0 bg-[#96ed08]" />
+                Business questions
+              </p>
+              <h2
+                id="business-faq-heading"
+                className="font-display mt-3 text-balance text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-[1.07] tracking-[-0.05em] md:text-[clamp(2.125rem,4.2vw,3.25rem)]"
+              >
+                Before you <span className="text-[#96ed08]">get started.</span>
+              </h2>
+              <div className="mt-5 border-t border-white/15 lg:mt-7">
+                {[
+                  {
+                    question: "What do I need to set up an account?",
+                    answer: "Have your business name, locations, main contact, and billing details ready. AkiGO may also ask which services you need and who will use the account.",
+                  },
+                  {
+                    question: "Can I schedule rides or deliveries?",
+                    answer: "Scheduling depends on your location, service, and account. You may be able to request recurring pickups. Scheduling a ride does not guarantee a driver.",
+                  },
+                  {
+                    question: "Can my team use one business account?",
+                    answer: "Yes, if your account includes team access. Each approved employee uses their own login and has an assigned role.",
+                  },
+                ].map(({ question, answer }) => (
+                  <details
+                    key={question}
+                    name="akigo-business-quick-answers"
+                    className="group border-b border-white/15"
+                  >
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3.5 text-base font-bold leading-snug tracking-[-0.015em] hover:text-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] lg:min-h-16 lg:text-lg [&::-webkit-details-marker]:hidden">
+                      {question}
+                      <span
+                        aria-hidden="true"
+                        className="relative grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08]/10 text-[#96ed08]"
+                      >
+                        <span className="absolute h-0.5 w-3 rounded-full bg-current" />
+                        <span className="absolute h-3 w-0.5 rounded-full bg-current group-open:hidden" />
+                      </span>
+                    </summary>
+                    <p className="max-w-[32rem] pt-2 pb-5 pr-2 text-pretty text-base leading-relaxed text-white/80">
+                      {answer}
+                    </p>
+                  </details>
+                ))}
               </div>
+              <Link
+                href="/faq/business"
+                className={`${primaryButton} mt-6 w-full sm:w-auto lg:mt-7`}
+              >
+                View Business FAQ
+                <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
