@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import {
@@ -34,36 +35,48 @@ import {
 const contactDepartments = [
   {
     icon: Headphones,
+    image: "/images/contact-departments/general.webp",
+    inquiryType: "General support",
     title: "General support",
     text: "Questions about AkiGO accounts, rides, deliveries, or the website.",
     subject: "AkiGO General Support",
   },
   {
     icon: UserCheck,
+    image: "/images/contact-departments/driver.webp",
+    inquiryType: "Driver support",
     title: "Driver support",
     text: "Driver onboarding, documents, eligibility, trips, earnings, or payouts.",
     subject: "AkiGO Driver Support",
   },
   {
     icon: PackageCheck,
+    image: "/images/contact-departments/delivery.webp",
+    inquiryType: "Delivery support",
     title: "Delivery support",
     text: "Pickup, tracking, courier, drop-off, or delivery-related questions.",
     subject: "AkiGO Delivery Support",
   },
   {
     icon: Building2,
+    image: "/images/contact-departments/business.webp",
+    inquiryType: "Business partnership",
     title: "Business partnerships",
     text: "Restaurant, retail, healthcare, hospitality, and logistics inquiries.",
     subject: "AkiGO Business Partnership",
   },
   {
     icon: ShieldCheck,
+    image: "/images/contact-departments/safety.webp",
+    inquiryType: "Safety support",
     title: "Safety support",
     text: "Non-emergency safety questions, reports, and platform follow-up.",
     subject: "AkiGO Safety Support",
   },
   {
     icon: Newspaper,
+    image: "/images/contact-departments/media.webp",
+    inquiryType: "Media or press",
     title: "Media and press",
     text: "Company information, press inquiries, and media requests.",
     subject: "AkiGO Media Inquiry",
@@ -335,61 +348,79 @@ export default function ContactPage() {
         </section>
 
         {/* DEPARTMENTS */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="contact-departments-title"
+          className="border-t border-white/[0.06] py-12 sm:py-16"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-6 bg-[#96ed08]" />
                 Contact departments
+                <span aria-hidden="true" className="h-0.5 w-6 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2
+                id="contact-departments-title"
+                className="font-display mx-auto mt-4 max-w-[23ch] text-balance text-[clamp(2rem,4.4vw,3rem)] font-extrabold leading-[1.12] tracking-[-.045em] text-white"
+              >
                 Choose the team that matches your request.
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                Selecting the right contact path helps provide clearer context
-                for your inquiry.
+              <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-6 text-white/70">
+                Selecting the right contact path helps provide clearer context for your inquiry.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {contactDepartments.map(
-                ({ icon: Icon, title, text }) => (
-                  <button
-                    key={title}
-                    type="button"
-                    onClick={() => {
-                      updateField("inquiryType", title);
-                      document
-                        .getElementById("contact-form")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 text-left transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                  >
-                    <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                    <div className="relative">
-                      <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                        <Icon size={23} />
-                      </div>
-
-                      <h3 className="font-display mt-8 text-2xl font-bold">
-                        {title}
-                      </h3>
-
-                      <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                      <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
-                        Contact this team
-                        <ArrowRight
-                          size={15}
-                          className="transition group-hover:translate-x-1"
-                        />
-                      </span>
-                    </div>
-                  </button>
-                ),
-              )}
+            <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+              {contactDepartments.map(({ image, title, text, inquiryType }) => (
+                <article
+                  key={title}
+                  className="group relative flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/[.14] bg-[#0e100f] transition-colors hover:border-[#96ed08]/65 focus-within:ring-2 focus-within:ring-[#96ed08] focus-within:ring-offset-4 focus-within:ring-offset-[#050505]"
+                >
+                  <Image
+                    src={image}
+                    alt=""
+                    width={762}
+                    height={335}
+                    unoptimized
+                    loading="lazy"
+                    className="block h-auto w-full"
+                  />
+                  <div className="flex flex-1 flex-col p-5 xl:p-6">
+                    <h3 className="font-display text-[1.375rem] font-bold leading-tight tracking-[-.035em] text-white xl:text-2xl">
+                      {title}
+                    </h3>
+                    <p className="mt-2 mb-5 text-pretty text-[.9375rem] leading-6 text-white/75 xl:text-base">
+                      {text}
+                    </p>
+                    <button
+                      type="button"
+                      aria-controls="contact-form"
+                      aria-label={`Contact this team — ${title}`}
+                      onClick={() => {
+                        updateField("inquiryType", inquiryType);
+                        const target = document.getElementById("contact-form");
+                        const select = target?.querySelector("select");
+                        const compact = window.matchMedia("(max-width: 1023px)").matches;
+                        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                        select?.focus({ preventScroll: true });
+                        const destination = compact && select ? select : target;
+                        destination?.scrollIntoView({
+                          behavior: reduceMotion ? "instant" : "smooth",
+                          block: destination === select ? "center" : "start",
+                        });
+                      }}
+                      className="mt-auto inline-flex w-fit cursor-pointer items-center gap-2 text-[.9375rem] font-bold text-[#96ed08] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                    >
+                      Contact this team
+                      <ArrowRight
+                        aria-hidden="true"
+                        size={17}
+                        className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                      />
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
