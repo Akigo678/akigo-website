@@ -77,22 +77,30 @@ const capabilities = [
   {
     icon: PackageCheck,
     title: "On-demand delivery",
-    text: "Create eligible local delivery requests when your business needs them.",
+    text: "Request a local pickup as soon as an eligible order is ready.",
+    image: "/images/business-capabilities/on-demand-delivery.webp",
+    alt: "A courier carries a parcel on a lime-green scooter.",
   },
   {
     icon: CalendarClock,
     title: "Scheduled service",
-    text: "Plan transportation or delivery activity around appointments and operations.",
+    text: "Plan rides and deliveries around appointments and business hours.",
+    image: "/images/business-capabilities/scheduled-service.webp",
+    alt: "A desk calendar with a date checked off beside a clock.",
   },
   {
     icon: MapPinned,
     title: "Live visibility",
-    text: "Follow request status, route progress, pickup, and completion updates.",
+    text: "Check pickup status, follow the route, and see when the trip is complete.",
+    image: "/images/business-capabilities/live-visibility.webp",
+    alt: "A car follows a highlighted route to a pin on a city map.",
   },
   {
     icon: Users,
     title: "Team access",
-    text: "Organize business activity across approved users, roles, and locations.",
+    text: "Manage access for approved team members by role and location.",
+    image: "/images/business-capabilities/team-access.webp",
+    alt: "Three coworkers stand behind a padlock that represents team permissions.",
   },
 ];
 
@@ -299,38 +307,52 @@ export default async function BusinessPage() {
         </section>
 
         {/* CAPABILITIES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="business-capabilities-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
           <div className="site-container">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+            <div className="grid gap-4 lg:grid-cols-[1fr_0.94fr] lg:items-end lg:gap-12">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                   Platform capabilities
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Flexible tools for local operations.
+                <h2
+                  id="business-capabilities-heading"
+                  className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-5xl xl:text-[3.25rem]"
+                >
+                  Flexible tools for <span className="text-[#96ed08]">local operations.</span>
                 </h2>
               </div>
-
-              <p className="max-w-2xl text-base leading-7 text-white/55 lg:justify-self-end">
-                Availability, service types, and account capabilities depend on
-                the launch market and the approved business use case.
+              <p className="max-w-2xl text-pretty text-base leading-7 text-white/75 sm:text-lg lg:pb-1">
+                Available services and account features depend on your market
+                and what AkiGO has approved for your business.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {capabilities.map(({ icon: Icon, title, text }) => (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 min-[72rem]:grid-cols-4">
+              {capabilities.map(({ icon: Icon, image, alt, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
                 >
-                  <Icon className="text-[#96ed08]" size={31} />
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full"
+                  />
+                  <div className="p-5">
+                    <h3 className="font-display flex items-center gap-2 text-xl font-bold leading-tight tracking-[-0.03em] xl:text-[1.3125rem]">
+                      <Icon size={21} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-pretty text-base leading-6 text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
