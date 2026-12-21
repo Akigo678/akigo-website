@@ -187,20 +187,39 @@ export default function LaunchMarketsPage() {
 
         <section
           id="market-interest"
-          className="scroll-mt-28 border-t border-[#96ed08]/10 bg-[#0b100a] py-24 sm:py-28"
+          aria-labelledby="akigo-market-interest-title"
+          className="scroll-mt-24 border-t border-white/[0.07] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
-          <div className="site-container grid gap-12 lg:grid-cols-[0.88fr_1.12fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+          <div className="site-container grid items-start gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 xl:gap-16">
+            <div className="mx-auto w-full max-w-2xl lg:pt-2">
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Market interest
               </p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Tell us where AkiGO is needed
+              <h2
+                id="akigo-market-interest-title"
+                className="font-display mt-4 text-[clamp(2.25rem,5.2vw,3.5rem)] leading-[1.04] font-extrabold tracking-[-0.055em]"
+              >
+                Tell us where <span className="block text-[#96ed08]">you need AkiGO.</span>
               </h2>
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/56">
-                Submit one market-interest request for yourself or your
-                organization. This information helps with planning and does not
-                guarantee launch selection, availability, or timing.
+              <p className="mt-5 max-w-[33rem] text-base leading-7 text-pretty text-white/80 sm:text-lg">
+                Submit one request for yourself or your organization. Tell us which services would help your community.
+              </p>
+              <Image
+                src="/images/market-interest/city-interest.webp"
+                alt="A resident uses her phone by a lake overlooking the city."
+                width={1128}
+                height={752}
+                unoptimized
+                loading="lazy"
+                className="mt-6 block aspect-[3/2] h-auto w-full rounded-[1.4rem] object-cover sm:max-lg:aspect-[2/1] sm:max-lg:object-[center_35%] lg:mt-7"
+              />
+              <p className="mt-4 flex items-start gap-2.5 text-sm leading-[1.55] text-pretty text-white/70">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-[18px] shrink-0 text-[#96ed08]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v5M12 7.7v.1" />
+                </svg>
+                <span>Your request helps us plan. It doesn’t guarantee a launch in your area, service availability, or a start date.</span>
               </p>
             </div>
 

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { useEffect, useRef, FormEvent, useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   AlertTriangle,
   Check,
   ChevronDown,
@@ -90,6 +92,30 @@ export function MarketInterestForm() {
   const [message, setMessage] = useState("");
   const [referenceId, setReferenceId] = useState("");
 
+  // AkiGO market interest form, two steps.
+  const [step, setStep] = useState<1 | 2>(1);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const focusOnChange = useRef(false);
+
+  useEffect(() => {
+    if (!focusOnChange.current && status !== "success") return;
+    focusOnChange.current = false;
+    const heading = stepHeading.current;
+    if (heading) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "start" });
+    }
+  }, [step, status]);
+
+  function goToStep(next: 1 | 2) {
+    if (status === "submitting") return;
+    setMessage("");
+    setStatus("idle");
+    setReferenceId("");
+    focusOnChange.current = true;
+    setStep(next);
+  }
+
   function updateField<K extends keyof MarketInterestFormState>(
     field: K,
     value: MarketInterestFormState[K],
@@ -109,7 +135,23 @@ export function MarketInterestForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (status === "submitting") {
+    if (status === "submitting" || status === "success") return;
+
+    // Native validation handles required controls, email format and length limits.
+    // Reject values that only meet the length requirement because of spaces.
+    const requiredText = event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'fieldset:not(:disabled) input[type="text"][required], fieldset:not(:disabled) textarea[required]',
+    );
+    for (const control of Array.from(requiredText)) {
+      const min = Math.max(1, control.minLength);
+      if (control.value.trim().length < min) {
+        control.setCustomValidity(min === 1 ? "Please complete this field." : `Please enter at least ${min} characters.`);
+        control.reportValidity();
+        return;
+      }
+    }
+    if (step === 1) {
+      goToStep(2);
       return;
     }
 
@@ -166,15 +208,46 @@ export function MarketInterestForm() {
   }
 
   const inputClass =
-    "mt-2 min-h-14 w-full rounded-2xl border border-white/[0.10] bg-black/50 px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10";
+    "mt-2 block min-h-12 w-full min-w-0 scroll-mt-32 rounded-xl border border-white/20 bg-[#080a08] px-3.5 text-base font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20";
+  const sending = status === "submitting";
+  const actionClass =
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#96ed08] text-[0.9375rem] font-extrabold text-black transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] disabled:cursor-wait disabled:opacity-70";
 
   return (
     <form
       onSubmit={handleSubmit}
-      noValidate
-      className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0b0b0b] p-6 sm:p-8"
+      onInputCapture={(event) => {
+        const input = event.target;
+        if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) {
+          input.setCustomValidity("");
+        }
+      }}
+      aria-labelledby="market-interest-step"
+      aria-busy={sending}
+      className="relative mx-auto w-full min-w-0 max-w-2xl rounded-[1.65rem] border border-white/[0.14] bg-[#0d100d] p-5 text-white sm:p-8 lg:max-xl:p-6"
     >
-      <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.07] blur-[110px]" />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3
+          ref={stepHeading}
+          id="market-interest-step"
+          tabIndex={-1}
+          className="font-display scroll-mt-32 text-[1.375rem] leading-tight font-extrabold tracking-[-0.04em] outline-none sm:text-2xl"
+        >
+          {status === "success" ? "Request received" : step === 1 ? "Your details" : "Service needs"}
+          {status !== "success" && <span className="sr-only">, step {step} of 2</span>}
+        </h3>
+        {status !== "success" && (
+          <span aria-hidden="true" className="text-xs font-bold tracking-[0.1em] uppercase text-[#96ed08]">
+            Step {step} of 2
+          </span>
+        )}
+      </div>
+      {status !== "success" && (
+        <div aria-hidden="true" className="mt-4 mb-6 grid grid-cols-2 gap-2">
+          <span className="h-1 rounded-full bg-[#96ed08]" />
+          <span className={step === 2 ? "h-1 rounded-full bg-[#96ed08]" : "h-1 rounded-full bg-white/15"} />
+        </div>
+      )}
 
       <div
         aria-hidden="true"
@@ -199,338 +272,340 @@ export function MarketInterestForm() {
         />
       </div>
 
-      <div className="relative grid gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Full name <span className="text-[#96ed08]">*</span>
-          </span>
-          <input
-            required
-            type="text"
-            autoComplete="name"
-            minLength={2}
-            maxLength={120}
-            value={form.name}
-            onChange={(event) =>
-              updateField("name", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Enter your full name"
-          />
-        </label>
+      {status !== "success" && (
+        <>
+          <fieldset hidden={step !== 1} disabled={step !== 1 || sending} className="min-w-0">
+            <legend className="sr-only">Contact and location</legend>
+            <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Full name <span className="text-[#96ed08]">*</span>
+                </span>
+                <input
+                  required
+                  type="text"
+                  autoComplete="name"
+                  minLength={2}
+                  maxLength={120}
+                  value={form.name}
+                  onChange={(event) =>
+                    updateField("name", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="Full name"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Email address <span className="text-[#96ed08]">*</span>
-          </span>
-          <input
-            required
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            value={form.email}
-            onChange={(event) =>
-              updateField("email", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Enter your email address"
-          />
-        </label>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Email address <span className="text-[#96ed08]">*</span>
+                </span>
+                <input
+                  required
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  value={form.email}
+                  onChange={(event) =>
+                    updateField("email", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="you@example.com"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Phone number
-          </span>
-          <input
-            type="tel"
-            autoComplete="tel"
-            maxLength={32}
-            value={form.phone}
-            onChange={(event) =>
-              updateField("phone", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Optional"
-          />
-        </label>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Phone number
+                </span>
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={32}
+                  value={form.phone}
+                  onChange={(event) =>
+                    updateField("phone", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="Optional"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            I am registering as{" "}
-            <span className="text-[#96ed08]">*</span>
-          </span>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  I am registering as{" "}
+                  <span className="text-[#96ed08]">*</span>
+                </span>
 
-          <span className="relative block">
-            <select
-              required
-              value={form.audience}
-              onChange={(event) =>
-                updateField("audience", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {audienceOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+                <span className="relative block">
+                  <select
+                    required
+                    value={form.audience}
+                    onChange={(event) =>
+                      updateField("audience", event.target.value)
+                    }
+                    className={`${inputClass} appearance-none truncate pr-9`}
+                  >
+                    {audienceOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
 
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
-            />
-          </span>
-        </label>
+                  <ChevronDown
+                    aria-hidden="true" size={17}
+                    className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/65"
+                  />
+                </span>
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            City <span className="text-[#96ed08]">*</span>
-          </span>
-          <input
-            required
-            type="text"
-            autoComplete="address-level2"
-            minLength={2}
-            maxLength={100}
-            value={form.city}
-            onChange={(event) =>
-              updateField("city", event.target.value)
-            }
-            className={inputClass}
-            placeholder="City"
-          />
-        </label>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  City <span className="text-[#96ed08]">*</span>
+                </span>
+                <input
+                  required
+                  type="text"
+                  autoComplete="address-level2"
+                  minLength={2}
+                  maxLength={100}
+                  value={form.city}
+                  onChange={(event) =>
+                    updateField("city", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="City"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            State <span className="text-[#96ed08]">*</span>
-          </span>
-          <input
-            required
-            type="text"
-            autoComplete="address-level1"
-            minLength={2}
-            maxLength={100}
-            value={form.state}
-            onChange={(event) =>
-              updateField("state", event.target.value)
-            }
-            className={inputClass}
-            placeholder="State"
-          />
-        </label>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  State <span className="text-[#96ed08]">*</span>
+                </span>
+                <input
+                  required
+                  type="text"
+                  autoComplete="address-level1"
+                  minLength={2}
+                  maxLength={100}
+                  value={form.state}
+                  onChange={(event) =>
+                    updateField("state", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="State"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            ZIP code
-          </span>
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="postal-code"
-            maxLength={10}
-            value={form.zipCode}
-            onChange={(event) =>
-              updateField("zipCode", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Optional"
-          />
-        </label>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  ZIP code
+                </span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={10}
+                  value={form.zipCode}
+                  onChange={(event) =>
+                    updateField("zipCode", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="Optional"
+                />
+              </label>
 
-        <label className="block">
-          <span className="text-sm font-bold text-white/72">
-            Service interest{" "}
-            <span className="text-[#96ed08]">*</span>
-          </span>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Organization
+                </span>
+                <input
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={180}
+                  value={form.organization}
+                  onChange={(event) =>
+                    updateField("organization", event.target.value)
+                  }
+                  className={inputClass}
+                  placeholder="Optional"
+                />
+              </label>
+            </div>
+          </fieldset>
 
-          <span className="relative block">
-            <select
-              required
-              value={form.serviceInterest}
-              onChange={(event) =>
-                updateField("serviceInterest", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              {serviceOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+          <fieldset hidden={step !== 2} disabled={step !== 2 || sending} className="min-w-0">
+            <legend className="sr-only">Local services and consent</legend>
+            <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Service interest{" "}
+                  <span className="text-[#96ed08]">*</span>
+                </span>
 
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
-            />
-          </span>
-        </label>
+                <span className="relative block">
+                  <select
+                    required
+                    value={form.serviceInterest}
+                    onChange={(event) =>
+                      updateField("serviceInterest", event.target.value)
+                    }
+                    className={`${inputClass} appearance-none truncate pr-9`}
+                  >
+                    {serviceOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
 
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-bold text-white/72">
-            Organization
-          </span>
-          <input
-            type="text"
-            autoComplete="organization"
-            maxLength={180}
-            value={form.organization}
-            onChange={(event) =>
-              updateField("organization", event.target.value)
-            }
-            className={inputClass}
-            placeholder="Optional business or organization name"
-          />
-        </label>
+                  <ChevronDown
+                    aria-hidden="true" size={17}
+                    className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/65"
+                  />
+                </span>
+              </label>
 
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-bold text-white/72">
-            Expected use
-          </span>
+              <label className="block min-w-0">
+                <span className="text-sm font-bold text-white/90">
+                  Expected use
+                </span>
 
-          <span className="relative block">
-            <select
-              value={form.expectedUse}
-              onChange={(event) =>
-                updateField("expectedUse", event.target.value)
-              }
-              className={`${inputClass} appearance-none pr-11`}
-            >
-              <option value="">Select an option</option>
-              {expectedUseOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+                <span className="relative block">
+                  <select
+                    value={form.expectedUse}
+                    onChange={(event) =>
+                      updateField("expectedUse", event.target.value)
+                    }
+                    className={`${inputClass} appearance-none truncate pr-9`}
+                  >
+                    <option value="">Select frequency</option>
+                    {expectedUseOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
 
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/35"
-            />
-          </span>
-        </label>
+                  <ChevronDown
+                    aria-hidden="true" size={17}
+                    className="pointer-events-none absolute right-4 top-[calc(50%+4px)] -translate-y-1/2 text-white/65"
+                  />
+                </span>
+              </label>
 
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-bold text-white/72">
-            Tell us exactly how AkiGO can help you <span className="text-[#96ed08]">*</span>
-          </span>
-          <textarea
-            required
-            rows={6}
-            minLength={15}
-            maxLength={4000}
-            value={form.needs}
-            onChange={(event) =>
-              updateField("needs", event.target.value)
-            }
-            className="mt-2 w-full resize-y rounded-2xl border border-white/[0.10] bg-black/50 px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-            placeholder="Example: I own a business in Fort Worth and need daily deliveries to my customers. Tell us what you need, where, and how often."
-          />
-        </label>
+              <label className="block sm:col-span-2">
+                <span className="text-sm font-bold text-white/90">
+                  Tell us exactly how AkiGO can help you <span className="text-[#96ed08]">*</span>
+                </span>
+                <textarea
+                  required
+                  minLength={15}
+                  rows={4}
+                  maxLength={4000}
+                  value={form.needs}
+                  onChange={(event) =>
+                    updateField("needs", event.target.value)
+                  }
+                  className={`${inputClass} resize-y py-3 leading-6`}
+                  placeholder="I need a ride to work in downtown Orlando three mornings a week."
+                />
+              </label>
 
-        <label className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/30 p-4 sm:col-span-2">
-          <input
-            required
-            type="checkbox"
-            checked={form.privacyConsent}
-            onChange={(event) =>
-              updateField("privacyConsent", event.target.checked)
-            }
-            className="mt-1 size-4 shrink-0 accent-[#96ed08]"
-          />
+              <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
+                <input
+                  required
+                  type="checkbox"
+                  checked={form.privacyConsent}
+                  onChange={(event) =>
+                    updateField("privacyConsent", event.target.checked)
+                  }
+                  className="mt-0.5 size-[18px] shrink-0 scroll-mt-32 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08] accent-[#96ed08]"
+                />
 
-          <span className="text-sm leading-6 text-white/52">
-            I agree that AkiGO may use this information to evaluate
-            market interest and contact me in accordance with the{" "}
-            <Link
-              href="/privacy"
-              className="font-semibold text-[#96ed08] underline-offset-4 hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            . <span className="text-[#96ed08]">*</span>
-          </span>
-        </label>
+                <span className="text-sm leading-[1.55] text-white/80">
+                  I agree that AkiGO may use this information to evaluate
+                  market interest and contact me in accordance with the{" "}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#96ed08] underline-offset-4 hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . <span className="text-[#96ed08]">*</span>
+                </span>
+              </label>
 
-        <label className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/20 p-4 sm:col-span-2">
-          <input
-            type="checkbox"
-            checked={form.marketingConsent}
-            onChange={(event) =>
-              updateField("marketingConsent", event.target.checked)
-            }
-            className="mt-1 size-4 shrink-0 accent-[#96ed08]"
-          />
+              <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={form.marketingConsent}
+                  onChange={(event) =>
+                    updateField("marketingConsent", event.target.checked)
+                  }
+                  className="mt-0.5 size-[18px] shrink-0 scroll-mt-32 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08] accent-[#96ed08]"
+                />
 
-          <span className="text-sm leading-6 text-white/48">
-            I would also like to receive relevant AkiGO launch-market
-            and availability updates. This is optional.
-          </span>
-        </label>
+                <span className="text-sm leading-[1.55] text-white/75">
+                  I would also like to receive relevant AkiGO launch-market
+                  and availability updates. This is optional.
+                </span>
+              </label>
+            </div>
+          </fieldset>
 
-        <div className="sm:col-span-2">
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#96ed08] px-7 font-extrabold text-black transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
-          >
-            {status === "submitting" ? (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.12] pt-5">
+            {step === 1 ? (
               <>
-                <Loader2 size={18} className="animate-spin" />
-                Submitting interest...
+                <span className="text-sm text-white/75">
+                  <span className="font-bold text-[#96ed08]">*</span> Required fields
+                </span>
+                <button type="submit" className={`${actionClass} w-full px-5 min-[370px]:w-auto sm:px-6`}>
+                  Continue <ArrowRight aria-hidden="true" size={18} />
+                </button>
               </>
             ) : (
               <>
-                Register Market Interest
-                <Send size={18} />
+                <button
+                  type="button"
+                  onClick={() => goToStep(1)}
+                  disabled={sending}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full pr-3 text-sm font-bold text-white/85 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] disabled:opacity-60"
+                >
+                  <ArrowLeft aria-hidden="true" size={17} /> Back
+                </button>
+                <button type="submit" disabled={sending} className={`${actionClass} w-full px-2 sm:w-auto sm:px-6`}>
+                  {sending ? (
+                    <><Loader2 aria-hidden="true" size={18} className="motion-safe:animate-spin" /> Submitting…</>
+                  ) : (
+                    <>Register Market Interest <Send aria-hidden="true" size={17} /></>
+                  )}
+                </button>
               </>
             )}
-          </button>
-
-          <div aria-live="polite" aria-atomic="true">
-            {status === "success" ? (
-              <div
-                className="mt-5 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.05] p-4"
-                role="status"
-              >
-                <p className="flex items-start gap-2 text-sm leading-6 text-white/70">
-                  <Check
-                    size={17}
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                  />
-                  <span>
-                    {message}
-                    {referenceId ? (
-                      <>
-                        {" "}
-                        Reference:{" "}
-                        <strong className="text-white">
-                          {referenceId}
-                        </strong>
-                      </>
-                    ) : null}
-                  </span>
-                </p>
-              </div>
-            ) : null}
-
-            {status === "error" ? (
-              <p
-                className="mt-5 flex items-start gap-2 rounded-2xl border border-red-400/20 bg-red-400/[0.05] p-4 text-sm leading-6 text-red-100/80"
-                role="alert"
-              >
-                <AlertTriangle
-                  size={17}
-                  className="mt-0.5 shrink-0"
-                />
-                {message}
-              </p>
-            ) : null}
           </div>
-        </div>
+        </>
+      )}
+
+      <div aria-live="polite" aria-atomic="true">
+        {status === "success" && (
+          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.05] p-4" role="status">
+            <Check aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-[#96ed08]" />
+            <div className="min-w-0 text-base leading-6 wrap-anywhere text-white/85">
+              <p>{message}</p>
+              {referenceId && <p className="mt-2">Reference <strong className="text-white">{referenceId}</strong></p>}
+            </div>
+          </div>
+        )}
+        {status === "error" && (
+          <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-400/[0.05] p-4 text-sm leading-6 wrap-anywhere text-red-100">
+            <AlertTriangle aria-hidden="true" size={17} className="mt-0.5 shrink-0" />
+            {message}
+          </p>
+        )}
       </div>
     </form>
   );
