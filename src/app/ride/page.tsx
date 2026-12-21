@@ -243,21 +243,29 @@ const safetyItems = [
 const specialOptions = [
   {
     icon: CalendarClock,
+    image: "/images/ride-options/scheduled.webp",
+    alt: "A rider checks her phone beside a calendar and clock.",
     title: "Scheduled rides",
     text: "Plan eligible trips ahead when timing is important.",
   },
   {
     icon: Users,
+    image: "/images/ride-options/group.webp",
+    alt: "Three friends with suitcases meet an AkiGO SUV at the airport.",
     title: "Group travel",
     text: "Choose a larger ride option for passengers and luggage.",
   },
   {
     icon: PawPrint,
+    image: "/images/ride-options/pet.webp",
+    alt: "A rider with his corgi on a leash beside a parked car.",
     title: "Pet rides",
     text: "Request an eligible ride that can accommodate your pet.",
   },
   {
     icon: Baby,
+    image: "/images/ride-options/car-seat.webp",
+    alt: "A parent smiles at his daughter buckled into a car seat.",
     title: "Car-seat rides",
     text: "Choose an eligible family ride option where available.",
   },
@@ -646,39 +654,52 @@ export default async function RidePage() {
         </section>
 
         {/* SPECIAL OPTIONS */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="akigo-ride-options-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 More ways to ride
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Options for everyday plans and special needs.
+              <h2
+                id="akigo-ride-options-title"
+                className="font-display mt-4 text-[clamp(2rem,7.8vw,3rem)] leading-[1.07] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                Options for everyday plans <span className="text-[#96ed08] sm:block">and special needs.</span>
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white/50">Whether you&apos;re planning ahead, traveling together, or bringing family along, explore the options that fit your trip.</p>
+              <p className="mx-auto mt-4 max-w-[39rem] text-base leading-7 text-balance text-white/75 sm:text-lg">
+                Whether you&apos;re planning ahead, traveling together, or bringing family along, explore the options that fit your trip.
+              </p>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {specialOptions.map(({ icon: Icon, title, text }, index) => (
+            <div className="mx-auto mt-8 grid max-w-md gap-5 sm:mt-10 sm:max-w-[52rem] sm:grid-cols-2 min-[68rem]:max-w-none min-[68rem]:grid-cols-4 min-[68rem]:gap-4 xl:gap-5">
+              {specialOptions.map(({ icon: Icon, image, alt, title, text }, index) => (
                 <article
                   key={title}
-                  className="group relative flex min-h-[290px] flex-col overflow-hidden rounded-[1.65rem] border border-[#96ed08]/[.12] bg-[linear-gradient(155deg,#11190d,#090a09_70%)] p-7 transition duration-300 hover:-translate-y-1.5 hover:border-[#96ed08]/45 hover:shadow-[0_22px_48px_rgba(0,0,0,.5)]"
+                  className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100e]"
                 >
-                  <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-[#96ed08]/[.055] blur-[50px]" aria-hidden="true" />
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="grid size-14 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08] transition group-hover:bg-[#96ed08] group-hover:text-black">
-                      <Icon size={28} />
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block aspect-[3/2] h-auto w-full object-cover"
+                  />
+                  <div className="p-5 pb-6 min-[68rem]:max-[74rem]:px-4">
+                    <div className="flex items-center gap-2.5">
+                      <Icon size={21} strokeWidth={1.9} className="shrink-0 text-[#96ed08]" aria-hidden="true" />
+                      <h3 className="font-display text-[1.375rem] leading-tight font-bold tracking-[-0.035em] min-[68rem]:max-[74rem]:text-xl">
+                        {title}
+                      </h3>
+                      <span aria-hidden="true" className="ml-auto text-sm font-bold tracking-wider text-white/55 tabular-nums">
+                        0{index + 1}
+                      </span>
                     </div>
-                    <span className="font-display text-4xl font-black text-white/[.07]">0{index+1}</span>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{text}</p>
                   </div>
-
-                  <h3 className="font-display mt-9 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                  <div className="mt-auto pt-7"><div className="h-px w-full bg-gradient-to-r from-[#96ed08]/45 to-transparent" /></div>
                 </article>
               ))}
             </div>
