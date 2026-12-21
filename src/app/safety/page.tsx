@@ -141,21 +141,29 @@ const responseFlow = [
 const platformControls = [
   {
     icon: BadgeCheck,
+    image: "/images/safety-protection/driver.webp",
+    alt: "A driver stands beside a car and an ID card with a check mark.",
     title: "Driver review",
     text: "Driver activation depends on identity, document, vehicle, and eligibility review.",
   },
   {
     icon: LockKeyhole,
+    image: "/images/safety-protection/access.webp",
+    alt: "A woman stands beside a large padlock, key, and servers.",
     title: "Access control",
     text: "Platform permissions are designed to limit access to authorized users and systems.",
   },
   {
     icon: Smartphone,
+    image: "/images/safety-protection/app.webp",
+    alt: "A green shield with a check mark sits above a smartphone.",
     title: "Protected app flows",
     text: "Sensitive actions are routed through authenticated app and backend workflows.",
   },
   {
     icon: Route,
+    image: "/images/safety-protection/activity.webp",
+    alt: "A delivery van follows a route between two map pins.",
     title: "Activity visibility",
     text: "Trip and delivery status information supports clearer platform accountability.",
   },
@@ -519,59 +527,69 @@ export default function SafetyPage() {
         </section>
 
         {/* PLATFORM PROTECTION */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Platform protection
-              </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Safety also depends on secure systems.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
+        <section
+          aria-labelledby="safety-protection-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 lg:py-14"
+        >
+          <div className="site-container">
+            <div className="grid gap-4 lg:grid-cols-[1.14fr_1fr] lg:items-end lg:gap-10">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#96ed08]">
+                  Platform protection
+                </p>
+                <h2
+                  id="safety-protection-heading"
+                  className="font-display mt-3 text-balance text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.07] tracking-[-0.05em] text-white"
+                >
+                  Safety also depends on <span className="text-[#96ed08]">secure systems.</span>
+                </h2>
+              </div>
+              <p className="max-w-xl text-pretty text-base leading-7 text-white/75 lg:pb-1 lg:text-lg">
                 Account safety, access controls, protected backend workflows,
                 document review, and activity visibility all contribute to a
                 safer platform.
               </p>
-
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {platformControls.map(({ icon: Icon, title, text }) => (
-                  <div
-                    key={title}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
-                  >
-                    <Icon className="text-[#96ed08]" size={20} />
-                    <h3 className="mt-3 font-bold text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/42">
-                      {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-              <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[110px]" />
+            <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[1.55fr_1fr] lg:gap-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {platformControls.map(({ icon: Icon, title, text, image, alt }) => (
+                  <article
+                    key={title}
+                    className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#0c0f14]"
+                  >
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={800}
+                      height={400}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                    <div className="p-5">
+                      <h3 className="font-display flex items-center gap-2.5 text-xl font-bold leading-6 tracking-[-0.025em] text-white">
+                        <Icon size={20} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                        {title}
+                      </h3>
+                      <p className="mt-2 text-pretty text-[0.9375rem] leading-[1.5] text-white/75">{text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
 
-              <div className="relative">
-                <div className="flex items-center gap-4">
-                  <div className="grid size-14 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                    <LockKeyhole size={27} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                      Protected workflows
-                    </p>
-                    <h3 className="font-display mt-2 text-3xl font-bold">
-                      Controlled access at every level.
-                    </h3>
-                  </div>
+              <div className="flex flex-col rounded-[1.5rem] border border-white/[0.12] bg-[linear-gradient(150deg,#161d0e,#0d0f0d_45%)] p-5 sm:p-7 xl:p-8">
+                <div className="flex items-center gap-3">
+                  <LockKeyhole size={21} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                    Protected workflows
+                  </p>
                 </div>
+                <h3 className="font-display mt-3 max-w-sm text-balance text-[1.75rem] font-bold leading-[1.12] tracking-[-0.04em] text-white xl:text-[2rem]">
+                  Controlled access at every level.
+                </h3>
 
-                <div className="mt-8 space-y-3">
+                <ol className="my-5 grid flex-1 divide-y divide-white/10 border-y border-white/10">
                   {[
                     "Authenticated account access",
                     "Role and permission controls",
@@ -580,20 +598,16 @@ export default function SafetyPage() {
                     "Restricted trip and delivery data",
                     "Audit and support workflows",
                   ].map((item, index) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-black/45 p-4"
-                    >
-                      <div className="grid size-9 shrink-0 place-items-center rounded-full border border-[#96ed08]/30 text-sm font-extrabold text-[#96ed08]">
+                    <li key={item} className="flex items-center gap-3.5 py-3 text-[0.9375rem] font-semibold leading-6 text-white/90 sm:text-base">
+                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-[#96ed08]/35 bg-[#96ed08]/[0.04] text-sm font-bold text-[#96ed08]">
                         {index + 1}
-                      </div>
-
-                      <p className="font-semibold text-white/72">{item}</p>
-                    </div>
+                      </span>
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ol>
 
-                <p className="mt-5 text-xs leading-5 text-white/30">
+                <p className="text-pretty text-sm leading-[1.55] text-white/70">
                   This section describes AkiGO’s intended safety architecture
                   and does not claim that risk can be eliminated completely.
                 </p>
