@@ -170,31 +170,43 @@ const documents = [
     icon: IdCard,
     title: "Driver license",
     text: "A clear image of the front and back when required.",
+    image: "/images/driver-documents/driver-license.webp",
+    alt: "An illustrated driver license with a portrait and a car symbol.",
   },
   {
     icon: FileText,
     title: "Vehicle registration",
     text: "Current registration showing the eligible vehicle information.",
+    image: "/images/driver-documents/vehicle-registration.webp",
+    alt: "A registration document and car key on a desk.",
   },
   {
     icon: ShieldCheck,
     title: "Proof of insurance",
     text: "An active policy showing the required driver or vehicle coverage.",
+    image: "/images/driver-documents/proof-of-insurance.webp",
+    alt: "A shield and model car in front of an insurance policy.",
   },
   {
     icon: CarFront,
     title: "Vehicle information",
     text: "Make, model, year, color, plate, VIN, and service-category details.",
+    image: "/images/driver-documents/vehicle-information.webp",
+    alt: "A driver photographs a parked sedan.",
   },
   {
     icon: BadgeCheck,
     title: "Profile verification",
     text: "Identity, profile photo, contact information, and account verification.",
+    image: "/images/driver-documents/profile-verification.webp",
+    alt: "A driver takes a profile photo with her phone.",
   },
   {
     icon: ClipboardCheck,
     title: "Market-specific records",
     text: "Inspection, permit, tax, medical, accessibility, or other records only where applicable.",
+    image: "/images/driver-documents/market-specific-records.webp",
+    alt: "A folder of local records beside a map pin.",
   },
 ];
 
@@ -477,30 +489,50 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section
+          aria-labelledby="akigo-driver-documents-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 Required documents
               </p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Documents used during review
+              <h2
+                id="akigo-driver-documents-title"
+                className="font-display mt-4 text-[clamp(1.875rem,5vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                Documents used <span className="text-[#96ed08]">during review</span>
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-balance text-white/75 sm:text-lg">
                 Documents must be current, complete, readable, and consistent with
                 the applicant and vehicle information.
               </p>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {documents.map(({ icon: Icon, title, text }) => (
+            <div className="mx-auto mt-8 grid max-w-md gap-5 sm:mt-10 sm:max-w-[52rem] sm:grid-cols-2 lg:max-w-none lg:grid-cols-3">
+              {documents.map(({ icon: Icon, title, text, image, alt }) => (
                 <article
                   key={title}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100f]"
                 >
-                  <Icon className="text-[#96ed08]" size={28} />
-                  <h3 className="font-display mt-7 text-2xl font-bold">{title}</h3>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={616}
+                    height={352}
+                    loading="lazy"
+                    unoptimized
+                    className="block aspect-[7/4] h-auto w-full object-cover"
+                  />
+                  <div className="px-5 pt-5 pb-6 xl:px-6">
+                    <div className="flex items-center gap-2.5">
+                      <Icon className="size-5 shrink-0 text-[#96ed08] xl:size-[1.375rem]" aria-hidden="true" />
+                      <h3 className="font-display text-[1.1875rem] leading-tight font-bold tracking-[-0.035em] min-[44rem]:text-xl xl:text-[1.375rem]">
+                        {title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
