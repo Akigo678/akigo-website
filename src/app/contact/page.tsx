@@ -28,7 +28,6 @@ import {
 import {
   MarketingLayout,
   primaryButton,
-  secondaryButton,
 } from "@/components/marketing";
 
 
@@ -201,65 +200,107 @@ export default function ContactPage() {
     <MarketingLayout>
       <main className="bg-[#050505]">
         {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="relative h-[980px] w-full overflow-hidden sm:h-[860px] lg:h-[800px]">
-            <img
-              src="/images/contact/akigo-contact-office.png"
-              alt="AkiGO customer support representatives helping riders, drivers, and businesses from a bright modern support office"
-              className="h-full w-full object-cover object-[65%_center] lg:object-center"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_73%_23%,rgba(150,237,8,0.11),transparent_34%)]" />
-          <div className="pointer-events-none absolute left-[-15rem] top-16 h-[34rem] w-[34rem] rounded-full bg-[#96ed08]/[0.04] blur-[145px]" />
+        <section
+          aria-labelledby="contact-hero-title"
+          className="bg-[#060806] pt-[88px]"
+        >
+          <div className="relative isolate mx-auto max-w-[2200px]">
+            <div className="relative aspect-[1.48] w-full max-h-[23rem] overflow-hidden sm:aspect-[2.35] min-[60rem]:absolute min-[60rem]:inset-y-0 min-[60rem]:right-0 min-[60rem]:max-h-none min-[60rem]:w-3/4 min-[60rem]:aspect-auto">
+              <Image
+                src="/images/contact/akigo-contact-office.png"
+                alt="AkiGO support team wearing headsets in a sunlit office."
+                width={1672}
+                height={941}
+                sizes="(min-width: 2200px) 1650px, (min-width: 960px) 75vw, (min-width: 640px) 100vw, 121vw"
+                preload
+                className="block h-full w-full object-cover object-[right_40%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#060806_0%,rgba(6,8,6,.78)_8%,transparent_33%)] min-[60rem]:bg-[linear-gradient(90deg,#060806_0%,rgba(6,8,6,.97)_15%,rgba(6,8,6,.86)_28%,rgba(6,8,6,.44)_36%,transparent_45%)]"
+              />
+            </div>
 
-          <div className="site-container relative z-10 -mt-[980px] grid min-h-[980px] items-center gap-14 py-12 sm:-mt-[860px] sm:min-h-[860px] lg:-mt-[800px] lg:min-h-[800px] lg:grid-cols-[1.02fr_0.98fr]">
-            <div className="max-w-[700px] text-[#080808] [text-shadow:0_2px_16px_rgba(255,255,255,.55)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-black/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                Contact AkiGO
-              </div>
+            <div className="site-container relative min-[60rem]:flex min-[60rem]:min-h-[clamp(25rem,37vw,44rem)] min-[60rem]:items-center">
+              <div className="min-w-0 pt-2 pb-8 sm:pb-10 min-[60rem]:w-1/2 min-[60rem]:py-10 xl:py-14">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  Contact AkiGO
+                </p>
+                <h1
+                  id="contact-hero-title"
+                  className="font-display mt-4 text-balance text-[clamp(2rem,10vw,4rem)] font-extrabold leading-[1.03] tracking-[-.055em] text-white min-[60rem]:mt-5 min-[60rem]:text-[clamp(3.25rem,5.5vw,4.25rem)]"
+                >
+                  We’re here to help.{" "}
+                  <span className="block text-[#96ed08]">Let’s talk.</span>
+                </h1>
+                <p className="mt-5 max-w-[32rem] text-pretty text-base leading-[1.6] text-[#d4d8d3] min-[60rem]:max-w-[93%] lg:text-[1.0625rem] xl:mt-6 xl:max-w-[32rem] xl:text-lg">
+                  Contact AkiGO for support, driver questions, delivery concerns,
+                  business partnerships, safety follow-up, media inquiries, and
+                  general company information.
+                </p>
 
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.1rem]">
-                We’re here to help.
-                <br />
-                <span className="text-[#518500]">Let’s talk.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[620px] text-lg font-semibold leading-8 text-white [text-shadow:0_2px_5px_rgba(0,0,0,.95),0_0_18px_rgba(0,0,0,.7)]">
-                Contact AkiGO for support, driver questions, delivery concerns,
-                business partnerships, safety follow-up, media inquiries, and
-                general company information.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#contact-form" className={primaryButton}>
-                  Send a message
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/help" className={secondaryButton}>
-                  Visit Help Center
-                </Link>
-              </div>
-
-              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {[
-                  { icon: Headphones, label: "Customer support" },
-                  { icon: UserCheck, label: "Driver support" },
-                  { icon: Building2, label: "Partnerships" },
-                  { icon: ShieldCheck, label: "Safety support" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-white/15 bg-black/85 p-4 text-white shadow-lg transition hover:border-[#96ed08]/60 hover:bg-black/95"
+                <div className="mt-7 flex flex-col gap-3 min-[30rem]:flex-row min-[30rem]:flex-wrap xl:mt-8">
+                  <a
+                    href="#contact-form"
+                    className={`${primaryButton} motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
-                    <Icon className="text-[#96ed08]" size={21} />
-                    <p className="mt-3 text-sm font-semibold text-white/72">
-                      {label}
-                    </p>
-                  </div>
-                ))}
+                    Send a message
+                    <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </a>
+                  <Link
+                    href="/help"
+                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/45 bg-[#111511] px-6 py-3 font-bold text-white hover:border-[#96ed08] hover:bg-[#192115] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] motion-safe:transition-colors"
+                  >
+                    <CircleHelp size={18} aria-hidden="true" className="shrink-0" />
+                    Visit Help Center
+                  </Link>
+                </div>
               </div>
+            </div>
+          </div>
+
+          <div className="border-t border-white/[.12] bg-[#0b0e0b]">
+            <div
+              role="group"
+              aria-label="Choose a team for your message"
+              className="site-container grid grid-cols-2 gap-px bg-white/[.12] min-[60rem]:grid-cols-4"
+            >
+              {[
+                { icon: Headphones, label: "Customer support", inquiry: "General support" },
+                { icon: UserCheck, label: "Driver support", inquiry: "Driver support" },
+                { icon: Building2, label: "Partnerships", inquiry: "Business partnership" },
+                { icon: ShieldCheck, label: "Safety support", inquiry: "Safety support" },
+              ].map(({ icon: Icon, label, inquiry }) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled={status === "submitting"}
+                  aria-controls="contact-form"
+                  onClick={() => {
+                    updateField("inquiryType", inquiry);
+                    const section = document.getElementById("contact-form");
+                    const select = section?.querySelector("select");
+                    const smallScreen = window.matchMedia("(max-width: 1023px)").matches;
+                    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    select?.focus({ preventScroll: true });
+                    const destination = smallScreen && select ? select : section;
+                    destination?.scrollIntoView({
+                      block: destination === select ? "center" : "start",
+                      behavior: reducedMotion ? "instant" : "smooth",
+                    });
+                  }}
+                  className="group relative flex min-w-0 cursor-pointer flex-col items-start gap-2 bg-[#0b0e0b] px-3 py-4 text-left text-sm font-bold leading-snug text-white hover:bg-[#141b10] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#96ed08] disabled:cursor-wait disabled:opacity-60 min-[33.75rem]:flex-row min-[33.75rem]:items-center min-[33.75rem]:gap-3 min-[33.75rem]:px-5 min-[33.75rem]:py-6 min-[33.75rem]:text-base min-[60rem]:py-7 xl:px-7"
+                >
+                  <Icon className="size-[1.375rem] shrink-0 text-[#96ed08] sm:size-6" aria-hidden="true" />
+                  <span className="[overflow-wrap:anywhere]">{label}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={17}
+                    className="absolute top-4 right-3 shrink-0 rotate-90 text-white/60 group-hover:text-[#96ed08] motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5 min-[33.75rem]:static min-[33.75rem]:ml-auto"
+                  />
+                </button>
+              ))}
             </div>
 
             {/* CONTACT PREVIEW */}
