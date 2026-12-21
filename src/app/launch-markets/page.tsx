@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -50,23 +51,31 @@ export const metadata: Metadata = {
 const readinessAreas = [
   {
     icon: Users,
-    title: "Rider and driver readiness",
-    text: "We look for rider interest and enough qualified drivers to provide dependable service.",
+    title: "Riders and drivers",
+    text: "We compare rider interest with the number of qualified drivers available locally.",
+    image: "/images/market-readiness/riders-drivers.webp",
+    alt: "A driver greets a rider waiting at the curb.",
   },
   {
     icon: ShieldCheck,
     title: "Safety and compliance",
-    text: "We prepare the safety, support, and local requirements needed to operate responsibly.",
+    text: "We review local rules and plan how to handle safety concerns and support requests.",
+    image: "/images/market-readiness/safety.webp",
+    alt: "An inspector checks a car against a safety checklist.",
   },
   {
     icon: Route,
-    title: "Dispatch and service coverage",
-    text: "We evaluate pickup coverage, local travel patterns, and delivery demand.",
+    title: "Service coverage",
+    text: "We study travel patterns and delivery demand to see where and when pickups are needed.",
+    image: "/images/market-readiness/coverage.webp",
+    alt: "A highlighted route connects two locations across a city.",
   },
   {
     icon: Building2,
     title: "Local partnerships",
-    text: "Restaurants, businesses, and community organizations help us understand local needs.",
+    text: "We ask restaurants, shops, and community groups about their ride and delivery needs.",
+    image: "/images/market-readiness/partnerships.webp",
+    alt: "A florist talks with an AkiGO representative at her shop.",
   },
 ];
 
@@ -127,31 +136,49 @@ export default function LaunchMarketsPage() {
           </div>
         </section>
 
-        <section className="border-t border-[#96ed08]/15 bg-[#081108] py-24 sm:py-28">
+        <section
+          aria-labelledby="akigo-market-readiness-title"
+          className="border-t border-white/[0.06] bg-[#050705] py-14 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 Market readiness
               </p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                What AkiGO evaluates
+              <h2
+                id="akigo-market-readiness-title"
+                className="font-display mt-4 text-[clamp(2rem,6vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                How we choose <span className="text-[#96ed08]">where to launch</span>
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                We consider local demand and service readiness when choosing where AkiGO expands.
+              <p className="mx-auto mt-4 max-w-[42rem] text-base leading-7 text-balance text-white/75 sm:text-lg">
+                Before bringing AkiGO to a city, we look at local demand and what it takes to provide reliable rides and deliveries.
               </p>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {readinessAreas.map(({ icon: Icon, title, text }) => (
+            <div className="mx-auto mt-8 grid max-w-md gap-5 sm:mt-10 sm:max-w-[52rem] sm:grid-cols-2 min-[70rem]:max-w-none min-[70rem]:grid-cols-4 min-[70rem]:gap-4 xl:gap-5">
+              {readinessAreas.map(({ icon: Icon, title, text, image, alt }) => (
                 <article
                   key={title}
-                  className="rounded-[1.65rem] border border-[#96ed08]/15 bg-[linear-gradient(145deg,#182314,#0c130b)] p-7"
+                  className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e120f]"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block aspect-[3/2] h-auto w-full object-cover"
+                  />
+                  <div className="px-5 pt-5 pb-6 min-[70rem]:max-xl:px-4">
+                    <div className="flex items-center gap-2">
+                      <Icon size={20} strokeWidth={2} className="shrink-0 text-[#96ed08]" aria-hidden="true" />
+                      <h3 className="font-display text-xl leading-tight font-bold tracking-[-0.035em] min-[70rem]:max-xl:text-[1.1875rem]">
+                        {title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{text}</p>
                   </div>
-                  <h3 className="font-display mt-7 text-2xl font-bold">{title}</h3>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
                 </article>
               ))}
             </div>
