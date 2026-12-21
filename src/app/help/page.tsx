@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -33,37 +34,37 @@ import HelpHero from "./HelpHero";
 
 const supportCategories = [
   {
-    icon: CarFront,
+    image: "/images/help-categories/rider.webp",
     title: "Rider help",
     text: "Get help with booking, trip status, payments, cancellations, refunds, and rider safety.",
     href: "#rider-help",
   },
   {
-    icon: UserCheck,
+    image: "/images/help-categories/driver.webp",
     title: "Driver help",
     text: "Find guidance for onboarding, trip offers, navigation, earnings, payouts, and driver safety.",
     href: "#driver-help",
   },
   {
-    icon: PackageCheck,
+    image: "/images/help-categories/delivery.webp",
     title: "Delivery help",
     text: "Review pickup, courier, tracking, drop-off, and delivery issue guidance.",
     href: "#delivery-help",
   },
   {
-    icon: Building2,
+    image: "/images/help-categories/business.webp",
     title: "Business help",
     text: "Get support for business accounts, orders, delivery activity, teams, and partnerships.",
     href: "#business-help",
   },
   {
-    icon: CreditCard,
+    image: "/images/help-categories/payments.webp",
     title: "Payments",
     text: "Understand payment methods, wallet activity, refunds, driver pay, and payout support.",
     href: "#payments-help",
   },
   {
-    icon: ShieldCheck,
+    image: "/images/help-categories/safety.webp",
     title: "Safety",
     text: "Access safety guidance, reporting, emergency information, and support workflows.",
     href: "#safety-help",
@@ -186,46 +187,45 @@ export default function HelpPage() {
         <HelpHero />
 
         {/* CATEGORIES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section aria-labelledby="support-categories-title" className="border-t border-white/[0.06] py-12 sm:py-14">
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-6 bg-[#96ed08]" />
                 Support categories
+                <span aria-hidden="true" className="h-0.5 w-6 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="support-categories-title" className="font-display mx-auto mt-4 max-w-[25ch] text-balance text-[clamp(2rem,4.3vw,3rem)] font-extrabold leading-[1.06] tracking-[-.05em] text-white">
                 Start with the area that matches your question.
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {supportCategories.map(({ icon: Icon, title, text, href }) => (
+            <div className="mt-8 grid gap-4 sm:mt-9 sm:gap-5 md:grid-cols-2">
+              {supportCategories.map(({ image, title, text, href }) => (
                 <a
-                  key={title}
+                  key={href}
                   href={href}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
+                  className="group isolate grid min-w-0 grid-cols-[minmax(0,1fr)_28%] grid-rows-[auto_1fr_auto] items-center gap-x-3 rounded-[1.5rem] border border-white/[.14] bg-[#0d100e] bg-[radial-gradient(ellipse_at_90%_48%,rgba(150,237,8,.065),transparent_60%)] p-5 transition-colors hover:border-[#96ed08]/65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] min-[480px]:grid-cols-[minmax(0,1fr)_34%] min-[480px]:gap-x-5 min-[480px]:p-6 md:grid-cols-[minmax(0,1fr)_28%] md:gap-x-3 lg:grid-cols-[minmax(0,1fr)_36%] lg:gap-x-5 xl:p-7"
                 >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
-                    </div>
-
-                    <h3 className="font-display mt-8 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
-                      View help
-                      <ArrowRight
-                        size={15}
-                        className="transition group-hover:translate-x-1"
-                      />
-                    </span>
-                  </div>
+                  <h3 className="font-display text-[1.375rem] font-bold leading-tight tracking-[-.035em] text-white lg:text-2xl">
+                    {title}
+                  </h3>
+                  <Image
+                    src={image}
+                    alt=""
+                    width={512}
+                    height={512}
+                    unoptimized
+                    loading="lazy"
+                    className="col-start-2 row-start-1 h-auto w-full max-w-48 justify-self-end mix-blend-screen motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04] min-[480px]:row-span-3 min-[480px]:-my-4 md:row-span-1 md:my-0 lg:row-span-3 lg:-my-4 xl:-my-5"
+                  />
+                  <p className="col-span-2 mt-2 self-start text-pretty text-[.9375rem] leading-6 text-white/75 min-[480px]:col-span-1 md:col-span-2 lg:col-span-1 xl:text-base">
+                    {text}
+                  </p>
+                  <span className="col-start-1 mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
+                    View help
+                    <ArrowRight aria-hidden="true" size={17} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                  </span>
                 </a>
               ))}
             </div>
