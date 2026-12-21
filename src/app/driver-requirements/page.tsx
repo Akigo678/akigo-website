@@ -123,14 +123,46 @@ const vehicleRequirements = [
 ];
 
 const vehicleStandards = [
-  "Four working doors when required for passenger service",
-  "Working seat belts for every available passenger seat",
-  "Functional lights, signals, brakes, tires, and safety equipment",
-  "No major body damage that affects safe operation",
-  "Clean interior and cargo areas",
-  "No unresolved safety recalls where prohibited",
-  "Valid inspection when required by the market",
-  "Vehicle age and class that match the selected service level",
+  {
+    title: "Passenger doors",
+    text: "Four working doors when required for passenger service",
+    image: "/images/vehicle-standards/doors.webp",
+  },
+  {
+    title: "Seat belts",
+    text: "Working seat belts for every available passenger seat",
+    image: "/images/vehicle-standards/seat-belts.webp",
+  },
+  {
+    title: "Safety equipment",
+    text: "Functional lights, signals, brakes, tires, and safety equipment",
+    image: "/images/vehicle-standards/safety-equipment.webp",
+  },
+  {
+    title: "Body condition",
+    text: "No major body damage that affects safe operation",
+    image: "/images/vehicle-standards/bodywork.webp",
+  },
+  {
+    title: "Interior and cargo",
+    text: "Clean interior and cargo areas",
+    image: "/images/vehicle-standards/interior.webp",
+  },
+  {
+    title: "Safety recalls",
+    text: "No unresolved safety recalls where prohibited",
+    image: "/images/vehicle-standards/recalls.webp",
+  },
+  {
+    title: "Vehicle inspection",
+    text: "Valid inspection when required by the market",
+    image: "/images/vehicle-standards/inspection.webp",
+  },
+  {
+    title: "Age and class",
+    text: "Vehicle age and class that match the selected service level",
+    image: "/images/vehicle-standards/age-and-class.webp",
+  },
 ];
 
 const documents = [
@@ -391,25 +423,56 @@ export default function DriverRequirementsPage() {
           </div>
 
           <div className="site-container mt-12">
-            <div className="rounded-[1.75rem] border border-white/[0.09] bg-[#0b0b0b] p-7 sm:p-9">
-              <div className="flex items-center gap-3">
-                <Gauge className="text-[#96ed08]" size={25} />
-                <h3 className="font-display text-2xl font-bold">
+            <div
+              className="mx-auto max-w-2xl rounded-3xl border border-white/[0.11] bg-[#0d100f] px-4 pt-6 pb-2 min-[24rem]:px-5 sm:px-7 sm:pt-8 min-[52rem]:max-w-none lg:px-9 lg:pb-3"
+            >
+              <div className="flex items-center gap-3 pb-5 sm:gap-4 sm:pb-7">
+                <Gauge className="size-7 shrink-0 text-[#96ed08] sm:size-9" aria-hidden="true" />
+                <h3
+                  id="akigo-vehicle-standards-title"
+                  className="font-display text-[1.375rem] leading-[1.15] font-bold tracking-[-0.04em] text-balance text-white sm:text-[2rem]"
+                >
                   General vehicle condition standards
                 </h3>
               </div>
-
-              <div className="mt-7 grid gap-3 md:grid-cols-2">
-                {vehicleStandards.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/30 p-4"
+              <ul
+                role="list"
+                aria-labelledby="akigo-vehicle-standards-title"
+                className="grid min-[52rem]:grid-cols-2 min-[52rem]:gap-x-8 lg:gap-x-12"
+              >
+                {vehicleStandards.map(({ title, text, image }) => (
+                  <li
+                    key={title}
+                    className="flex items-center gap-4 border-t border-white/[0.11] py-4 min-[24rem]:gap-5 sm:py-5 lg:gap-6"
                   >
-                    <Check className="mt-1 shrink-0 text-[#96ed08]" size={17} />
-                    <p className="leading-7 text-white/54">{item}</p>
-                  </div>
+                    <div className="relative size-16 shrink-0 min-[24rem]:size-20 lg:size-24">
+                      <Image
+                        src={image}
+                        alt=""
+                        width={288}
+                        height={288}
+                        loading="lazy"
+                        unoptimized
+                        className="block size-full rounded-2xl object-cover"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-1 -bottom-1 grid size-[1.375rem] place-items-center rounded-full border-[3px] border-[#0d100f] bg-[#96ed08] text-[#071003] sm:size-[1.625rem]"
+                      >
+                        <Check className="size-3 sm:size-3.5" strokeWidth={3.2} />
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-display text-lg leading-tight font-bold tracking-[-0.025em] text-white sm:text-xl">
+                        {title}
+                      </h4>
+                      <p className="mt-1.5 text-[0.9375rem] leading-[1.5] text-pretty text-white/75 sm:text-base sm:leading-6 min-[52rem]:min-h-12">
+                        {text}
+                      </p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
