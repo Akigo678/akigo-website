@@ -707,38 +707,63 @@ export default async function RidePage() {
         </section>
 
         {/* RIDER FAQ CTA */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="akigo-rider-faq-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/25 bg-[#0b0b0b] px-7 py-12 text-center shadow-[0_20px_80px_rgba(0,0,0,.35)] sm:px-10 sm:py-16">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-              <div className="pointer-events-none absolute right-[-8rem] top-1/2 size-72 -translate-y-1/2 rounded-full bg-[#96ed08]/10 blur-[120px]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto grid max-w-[36rem] overflow-hidden rounded-[1.5rem] border border-white/[0.13] bg-[#0d100d] min-[52rem]:max-w-none min-[52rem]:grid-cols-[1.2fr_1fr] lg:rounded-[2rem]">
+              <div className="min-w-0 px-5 py-7 min-[30rem]:p-8 min-[60rem]:p-10 min-[70rem]:p-14">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                   Rider questions
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Find answers before your first ride.
+                <h2
+                  id="akigo-rider-faq-title"
+                  className="font-display mt-4 text-[clamp(1.625rem,8.25vw,2.75rem)] leading-[1.06] font-extrabold tracking-[-0.05em] text-balance min-[52rem]:text-[clamp(2.125rem,4.1vw,3.25rem)]"
+                >
+                  Find answers before <span className="block text-[#96ed08]">your first ride.</span>
                 </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Learn about booking, pricing, payments, cancellations, safety,
-                  accessibility, and rider support before using the AkiGO rider
-                  experience.
+                <p className="mt-4 max-w-[32rem] text-base leading-6 text-pretty text-white/80 lg:text-lg lg:leading-7">
+                  Learn how to book or cancel a ride, check fares, and pay. Explore safety features, accessibility options, and rider support.
                 </p>
-
-                <div className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2.5">
-                  {["Booking a ride","Fares & payments","Safety & support","Accessibility"].map(topic=><Link key={topic} href="/faq/riders" className="rounded-full border border-white/15 bg-white/[.035] px-4 py-2.5 text-sm font-semibold text-white/75 transition hover:border-[#96ed08]/55 hover:text-[#96ed08]">{topic}</Link>)}
-                </div>
-
+                <ul role="list" className="mt-5 grid min-[29rem]:grid-cols-2 min-[29rem]:gap-x-5 lg:gap-x-7">
+                  {[
+                    { label: "Booking a ride", href: "/faq/riders#booking", icon: CarFront },
+                    { label: "Fares & payments", href: "/faq/riders#pricing", icon: CreditCard },
+                    { label: "Safety & support", href: "/faq/riders#safety", icon: ShieldCheck },
+                    { label: "Accessibility", href: "/faq/riders#accessibility", icon: HeartHandshake },
+                  ].map(({ label, href, icon: Icon }) => (
+                    <li key={href} className="border-b border-white/15">
+                      <Link
+                        href={href}
+                        className="group flex min-h-12 items-center gap-2 py-3 pr-1 text-sm font-semibold text-white/90 hover:text-[#96ed08] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08] lg:min-h-14 lg:gap-2.5 lg:text-base"
+                      >
+                        <Icon aria-hidden="true" size={19} strokeWidth={1.85} className="shrink-0 text-[#96ed08]" />
+                        {label}
+                        <ArrowRight aria-hidden="true" size={16} className="ml-auto shrink-0 -rotate-45 text-white/55 group-hover:text-[#96ed08]" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
                 <Link
                   href="/faq/riders"
-                  className={`${primaryButton} mt-9 inline-flex`}
+                  className={`${primaryButton} mt-7 w-full text-center min-[29rem]:w-fit motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                 >
                   View Rider FAQ
-                  <ArrowRight size={18} />
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
                 </Link>
+              </div>
+              <div className="relative row-start-1 aspect-[4/3] min-[52rem]:col-start-2 min-[52rem]:aspect-auto">
+                <Image
+                  src="/images/rider-faq/first-ride.webp"
+                  alt="A rider checks her phone beside an AkiGO car in Orlando."
+                  width={1080}
+                  height={1080}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 block h-full w-full object-cover object-[47%_4%]"
+                />
               </div>
             </div>
           </div>
