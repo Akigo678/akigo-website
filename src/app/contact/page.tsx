@@ -428,62 +428,55 @@ export default function ContactPage() {
         {/* CONTACT FORM */}
         <section
           id="contact-form"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="contact-form-title"
+          className="scroll-mt-28 border-t border-white/[.08] bg-[#070807] py-12 sm:py-16 lg:py-20"
         >
-          <div className="site-container grid gap-14 lg:grid-cols-[0.72fr_1.28fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Send a message
-              </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Tell us how we can help.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                Complete the secure form below. AkiGO will store the submission
-                for review, notify the appropriate team, and send a confirmation
-                to the email address you provide.
-              </p>
-
-              <div className="mt-8 space-y-3">
-                {contactGuidance.map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                      <Check size={15} strokeWidth={3} />
-                    </div>
-                    <p className="font-semibold leading-6 text-white/65">
-                      {item}
-                    </p>
-                  </div>
-                ))}
+          <div className="site-container grid min-w-0 items-start gap-y-6 lg:grid-cols-[minmax(0,0.87fr)_minmax(0,1.13fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 xl:gap-x-14">
+            <div className="grid min-w-0 items-center gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-1">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  Send a message
+                </p>
+                <h2
+                  id="contact-form-title"
+                  className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.1] tracking-[-.045em] text-white sm:text-[2.5rem] lg:text-[clamp(2.625rem,3.75vw,3rem)]"
+                >
+                  Tell us how we can help.
+                </h2>
+                <p className="mt-4 max-w-xl text-base leading-[1.6] text-white/75">
+                  AkiGO will save your message for review and notify our team.
+                  We’ll use the email address you provide for confirmations and replies.
+                </p>
               </div>
-
-              <div className="mt-8 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-                <div className="flex items-start gap-3">
-                  <Clock3
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                    size={20}
-                  />
-                  <div>
-                    <h3 className="font-bold text-white">
-                      Response expectations
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-white/45">
-                      Response timing depends on inquiry type, message volume,
-                      and the information required for review. No guaranteed
-                      response time is claimed.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <Image
+                src="/images/contact-message/send-message.webp"
+                alt=""
+                width={1200}
+                height={500}
+                loading="lazy"
+                unoptimized
+                className="block h-auto w-full rounded-[1.25rem] ring-1 ring-white/10"
+              />
             </div>
+
+            <ul className="grid min-w-0 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
+              {contactGuidance.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[.9375rem] font-medium leading-[1.5] text-white/85">
+                  <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#96ed08]/15 text-[#96ed08]">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <form
               onSubmit={handleSubmit}
-              className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#0b0b0b] p-6 sm:p-8"
+              aria-labelledby="contact-form-title"
+              aria-busy={status === "submitting"}
+              className="relative min-w-0 overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0e100f] p-4 shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:p-7 lg:col-start-2 lg:row-span-3 lg:row-start-1 xl:p-8"
             >
-              <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+              <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
                 <label htmlFor="contact-website">Website</label>
                 <input
                   id="contact-website"
@@ -497,97 +490,110 @@ export default function ContactPage() {
                   }
                 />
               </div>
-              <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.07] blur-[110px]" />
-
-              <div className="relative grid gap-5 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
-                    Full name <span className="text-[#96ed08]">*</span>
+              <fieldset className="min-w-0">
+                <legend className="mb-5 w-full">
+                  <span className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex items-center gap-2.5 text-xl font-bold tracking-[-.025em] text-white">
+                      <UserCheck aria-hidden="true" size={21} className="text-[#96ed08]" />
+                      Your details
+                    </span>
+                    <span className="text-xs font-medium text-white/75">
+                      <span className="text-[#96ed08]">*</span> Required
+                    </span>
                   </span>
-                  <input
-                    required
-                    type="text"
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={(event) =>
-                      updateField("name", event.target.value)
-                    }
-                    maxLength={120}
-                    placeholder="Enter your full name"
-                    className="min-h-14 w-full rounded-2xl border border-white/[0.1] bg-black/50 px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
-                    Email address <span className="text-[#96ed08]">*</span>
-                  </span>
-                  <input
-                    required
-                    type="email"
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={(event) =>
-                      updateField("email", event.target.value)
-                    }
-                    maxLength={254}
-                    placeholder="Enter your email address"
-                    className="min-h-14 w-full rounded-2xl border border-white/[0.1] bg-black/50 px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
-                    Phone number
-                  </span>
-                  <input
-                    type="tel"
-                    autoComplete="tel"
-                    value={form.phone}
-                    onChange={(event) =>
-                      updateField("phone", event.target.value)
-                    }
-                    maxLength={32}
-                    placeholder="Optional"
-                    className="min-h-14 w-full rounded-2xl border border-white/[0.1] bg-black/50 px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
-                    Inquiry type <span className="text-[#96ed08]">*</span>
-                  </span>
-
-                  <span className="relative block">
-                    <select
+                </legend>
+                <div className="grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">
+                  <label className="block min-w-0">
+                    <span className="mb-2 block text-sm font-bold text-white/90">
+                      Full name <span aria-hidden="true" className="text-[#96ed08]">*</span>
+                    </span>
+                    <input
                       required
-                      value={form.inquiryType}
+                      type="text"
+                      autoComplete="name"
+                      value={form.name}
                       onChange={(event) =>
-                        updateField("inquiryType", event.target.value)
+                        updateField("name", event.target.value)
                       }
-                      className="min-h-14 w-full appearance-none rounded-2xl border border-white/[0.1] bg-black/50 px-4 pr-11 text-white outline-none transition focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
-                    >
-                      {inquiryOptions.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-
-                    <ChevronDown
-                      size={18}
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/35"
+                      maxLength={120}
+                      placeholder="Your full name"
+                      className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                     />
-                  </span>
+                  </label>
+                  <label className="block min-w-0">
+                    <span className="mb-2 block text-sm font-bold text-white/90">
+                      Email address <span aria-hidden="true" className="text-[#96ed08]">*</span>
+                    </span>
+                    <input
+                      required
+                      type="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={(event) =>
+                        updateField("email", event.target.value)
+                      }
+                      maxLength={254}
+                      placeholder="you@example.com"
+                      className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
+                    />
+                  </label>
+                  <label className="block min-w-0">
+                    <span className="mb-2 block text-sm font-bold text-white/90">
+                      Phone number
+                    </span>
+                    <input
+                      type="tel"
+                      autoComplete="tel"
+                      value={form.phone}
+                      onChange={(event) =>
+                        updateField("phone", event.target.value)
+                      }
+                      maxLength={32}
+                      placeholder="Optional"
+                      className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
+                    />
+                  </label>
+                  <label className="block min-w-0">
+                    <span className="mb-2 block text-sm font-bold text-white/90">
+                      Inquiry type <span aria-hidden="true" className="text-[#96ed08]">*</span>
+                    </span>
+                    <span className="relative block min-w-0">
+                      <select
+                        required
+                        aria-describedby={form.inquiryType !== "Privacy Request" ? undefined : "contact-privacy-note"}
+                        value={form.inquiryType}
+                        onChange={(event) =>
+                          updateField("inquiryType", event.target.value)
+                        }
+                        className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20 appearance-none pr-10"
+                      >
+                        {inquiryOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown aria-hidden="true" size={18} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white/70" />
+                    </span>
+                  </label>
                   {form.inquiryType === "Privacy Request" && (
-                    <p className="mt-3 text-sm leading-6 text-white/60">
+                    <p id="contact-privacy-note" className="rounded-xl border border-[#96ed08]/20 bg-[#96ed08]/[.04] px-4 py-3 text-sm leading-6 text-white/80 sm:col-span-2">
                       Tell us whether you want to access, correct, delete, or ask a question about your personal information. We may need to verify your identity before acting on a request. Do not submit passwords, authentication codes, or complete payment-card details.
                     </p>
                   )}
-                </label>
+                </div>
+              </fieldset>
 
-                <label className="block sm:col-span-2">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
+              <div className="my-6 h-px bg-white/[.12]" />
+              <fieldset className="min-w-0">
+                <legend className="mb-5">
+                  <span className="flex items-center gap-2.5 text-xl font-bold tracking-[-.025em] text-white">
+                    <MessageCircle aria-hidden="true" size={21} className="text-[#96ed08]" />
+                    Your message
+                  </span>
+                </legend>
+                <label className="block min-w-0">
+                  <span className="mb-2 block text-sm font-bold text-white/90">
                     Trip, delivery, driver, or business reference
                   </span>
                   <input
@@ -597,96 +603,102 @@ export default function ContactPage() {
                       updateField("reference", event.target.value)
                     }
                     maxLength={160}
-                    placeholder="Optional reference or account information"
-                    className="min-h-14 w-full rounded-2xl border border-white/[0.1] bg-black/50 px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
+                    placeholder="Optional reference"
+                    className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
-
-                <label className="block sm:col-span-2">
-                  <span className="mb-2 block text-sm font-bold text-white/72">
-                    How can we help? <span className="text-[#96ed08]">*</span>
+                <label className="mt-4 block min-w-0">
+                  <span className="mb-2 block text-sm font-bold text-white/90">
+                    How can we help? <span aria-hidden="true" className="text-[#96ed08]">*</span>
                   </span>
                   <textarea
                     required
-                    rows={7}
+                    rows={4}
                     minLength={20}
                     maxLength={5000}
+                    aria-describedby="contact-message-length"
                     value={form.message}
                     onChange={(event) =>
                       updateField("message", event.target.value)
                     }
                     placeholder="Describe your question, concern, or partnership request"
-                    className="w-full resize-y rounded-2xl border border-white/[0.1] bg-black/50 px-4 py-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#96ed08]/55 focus:ring-2 focus:ring-[#96ed08]/10"
+                    className="block min-h-32 resize-y w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-3 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
-
-                <label className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/30 p-4 sm:col-span-2">
-                  <input
-                    required
-                    type="checkbox"
-                    checked={form.privacyConsent}
-                    onChange={(event) =>
-                      updateField("privacyConsent", event.target.checked)
-                    }
-                    className="mt-1 size-4 shrink-0 accent-[#96ed08]"
-                  />
-
-                  <span className="text-sm leading-6 text-white/52">
-                    I agree that AkiGO may use the information submitted to
-                    respond to this request in accordance with the{" "}
-                    <Link
-                      href="/privacy"
-                      className="font-semibold text-[#96ed08] underline-offset-4 hover:underline"
-                    >
-                      Privacy Policy
-                    </Link>
-                    . <span className="text-[#96ed08]">*</span>
-                  </span>
-                </label>
-
-                <div className="sm:col-span-2">
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#96ed08] px-7 font-extrabold text-black transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
-                  >
-                    {status === "submitting"
-                      ? "Sending message..."
-                      : "Send Message"}
-                    <Send size={18} />
-                  </button>
-
-                  <div aria-live="polite" aria-atomic="true">
-                    {status === "success" ? (
-                      <p
-                        className="mt-4 flex items-start gap-2 rounded-xl border border-[#96ed08]/20 bg-[#96ed08]/[0.05] p-4 text-sm leading-6 text-white/68"
-                        role="status"
-                      >
-                        <Check
-                          size={17}
-                          className="mt-0.5 shrink-0 text-[#96ed08]"
-                        />
-                        Your message was submitted successfully. A confirmation
-                        email has been sent to you.
-                      </p>
-                    ) : null}
-
-                    {status === "error" ? (
-                      <p
-                        className="mt-4 flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.05] p-4 text-sm leading-6 text-red-100/80"
-                        role="alert"
-                      >
-                        <AlertTriangle
-                          size={17}
-                          className="mt-0.5 shrink-0"
-                        />
-                        {errorMessage}
-                      </p>
-                    ) : null}
-                  </div>
+                <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs leading-5 text-white/70">
+                  <span id="contact-message-length">At least 20 characters</span>
+                  <span aria-hidden="true" className="tabular-nums">{form.message.length} / 5,000</span>
                 </div>
+              </fieldset>
+
+              <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-[1.55] text-white/80">
+                <input
+                  required
+                  type="checkbox"
+                  checked={form.privacyConsent}
+                  onChange={(event) =>
+                    updateField("privacyConsent", event.target.checked)
+                  }
+                  className="mt-0.5 size-[1.125rem] shrink-0 cursor-pointer accent-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96ed08]"
+                />
+                <span>
+                  I agree that AkiGO may use the information submitted to
+                  respond to this request in accordance with the{" "}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Privacy Policy (opens in a new tab)"
+                    className="font-bold text-[#96ed08] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . <span aria-hidden="true" className="text-[#96ed08]">*</span>
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="mt-6 inline-flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#96ed08] px-4 py-3 text-base font-extrabold text-black transition-colors hover:bg-[#acff24] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {status === "submitting" ? "Sending message..." : "Send Message"}
+                <Send aria-hidden="true" size={18} />
+              </button>
+
+              <div aria-live="polite" aria-atomic="true">
+                {status === "success" ? (
+                  <p
+                    className="mt-4 flex items-start gap-2 rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[.05] p-4 text-sm leading-6 text-white/90"
+                    role="status"
+                  >
+                    <Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#96ed08]" />
+                    Your message was submitted successfully.
+                  </p>
+                ) : null}
+                {status === "error" ? (
+                  <p
+                    className="mt-4 flex items-start gap-2 rounded-xl border border-red-400/25 bg-red-400/[.05] p-4 text-sm leading-6 text-red-100"
+                    role="alert"
+                  >
+                    <AlertTriangle aria-hidden="true" size={17} className="mt-0.5 shrink-0" />
+                    {errorMessage}
+                  </p>
+                ) : null}
               </div>
             </form>
+
+            <div className="rounded-2xl border border-white/[.12] bg-white/[.028] p-5 lg:col-start-1 lg:row-start-3">
+              <h3 className="flex items-center gap-2.5 text-base font-bold text-white">
+                <Clock3 aria-hidden="true" className="shrink-0 text-[#96ed08]" size={19} />
+                Response expectations
+              </h3>
+              <p className="mt-2 text-sm leading-[1.6] text-white/75">
+                Response timing depends on inquiry type, message volume,
+                and the information required for review. No guaranteed
+                response time is claimed.
+              </p>
+            </div>
           </div>
         </section>
 
