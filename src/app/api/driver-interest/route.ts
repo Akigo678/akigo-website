@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 
+import * as FirebaseFirestore from "firebase-admin/firestore";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 

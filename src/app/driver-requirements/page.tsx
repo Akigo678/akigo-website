@@ -772,46 +772,51 @@ export default function DriverRequirementsPage() {
         {/* DRIVER INTEREST */}
         <section
           id="driver-interest"
-          className="scroll-mt-28 border-t border-white/[0.06] py-24 sm:py-28"
+          aria-labelledby="akigo-driver-interest-title"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
-          <div className="site-container grid gap-12 lg:grid-cols-[0.82fr_1.18fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+          <div className="site-container grid items-start gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 xl:gap-16">
+            <div className="mx-auto w-full min-w-0 max-w-2xl lg:pt-1">
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Driver interest
               </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Tell AkiGO where you want to drive.
+              <h2
+                id="akigo-driver-interest-title"
+                className="font-display mt-4 text-[clamp(2rem,6vw,3.25rem)] leading-[1.04] font-extrabold tracking-[-0.055em] lg:max-xl:text-[2.75rem]"
+              >
+                Tell AkiGO where <span className="block text-[#96ed08]">you want to drive.</span>
               </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/56">
+              <p className="mt-4 text-base leading-[1.6] text-pretty text-white/80">
                 Register interest for future driver onboarding and market
                 availability updates. This does not create a driver account or
                 guarantee approval.
               </p>
-
-              <div className="mt-8 rounded-[1.5rem] border border-[#96ed08]/20 bg-[#96ed08]/[0.035] p-6">
-                <h3 className="font-display text-2xl font-bold">
-                  Before you submit
-                </h3>
-
-                <div className="mt-5 space-y-3">
-                  {[
-                    "Use accurate contact and location information",
-                    "Choose the service categories you are interested in",
-                    "Do not upload driver or vehicle documents through this form",
-                    "Final onboarding requirements are shown only when onboarding opens",
-                  ].map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <Check
-                        className="mt-1 shrink-0 text-[#96ed08]"
-                        size={17}
-                      />
-                      <p className="leading-7 text-white/54">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <Image
+                src="/images/driver-interest/driver-interest.webp"
+                alt="A driver checking his phone beside a parked car on the lakefront."
+                width={1152}
+                height={606}
+                unoptimized
+                loading="lazy"
+                className="mt-6 block h-auto w-full rounded-[1.4rem]"
+              />
+              <h3 className="font-display mt-6 text-xl font-bold tracking-[-0.025em]">
+                Before you submit
+              </h3>
+              <ul role="list" className="mt-3 space-y-2.5">
+                {[
+                  "Use accurate contact and location information",
+                  "Choose the service categories you are interested in",
+                  "Do not upload driver or vehicle documents through this form",
+                  "Final onboarding requirements are shown only when onboarding opens",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-[1.45] text-pretty text-white/80">
+                    <Check aria-hidden="true" className="mt-0.5 shrink-0 text-[#96ed08]" size={18} strokeWidth={2.5} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <DriverInterestForm />
