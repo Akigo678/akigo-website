@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,7 +16,6 @@ import {
   Route,
   ShieldCheck,
   ShoppingBag,
-  Smartphone,
   Store,
   UtensilsCrossed,
 } from "lucide-react";
@@ -67,27 +67,31 @@ const deliveryTypes = [
 const deliverySteps = [
   {
     number: "01",
-    icon: Smartphone,
-    title: "Create the delivery",
-    text: "Enter the pickup, drop-off, item details, and delivery instructions.",
+    title: "Create a delivery",
+    text: "Enter both addresses, describe the item, and add any delivery instructions.",
+    image: "/images/delivery-steps/create.webp",
+    alt: "A shop owner enters delivery details on her phone beside a parcel sealed with lime tape.",
   },
   {
     number: "02",
-    icon: PackageCheck,
-    title: "Confirm the request",
-    text: "Review the delivery information before submitting the request.",
+    title: "Confirm your request",
+    text: "Check the pickup and drop-off details before sending your request.",
+    image: "/images/delivery-steps/confirm.webp",
+    alt: "The shop owner checks the pickup and drop-off points on her phone.",
   },
   {
     number: "03",
-    icon: Navigation,
-    title: "Track progress",
-    text: "Follow the courier from pickup through final delivery.",
+    title: "Track your delivery",
+    text: "Follow your courier’s progress from pickup to the delivery address.",
+    image: "/images/delivery-steps/track.webp",
+    alt: "A bicycle courier follows a route marked with a destination pin.",
   },
   {
     number: "04",
-    icon: Check,
-    title: "Complete delivery",
-    text: "Receive completion updates when the delivery reaches the destination.",
+    title: "Get confirmation",
+    text: "You’ll get an update when the courier delivers your item.",
+    image: "/images/delivery-steps/delivered.webp",
+    alt: "The courier hands the lime-taped parcel to the recipient at her door.",
   },
 ];
 
@@ -249,47 +253,58 @@ export default async function DeliverPage() {
         </section>
 
         {/* HOW IT WORKS */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="delivery-steps-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
           <div className="site-container">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  How delivery works
-                </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  A clear path from request to completion.
-                </h2>
-              </div>
-
-              <p className="max-w-2xl text-base leading-7 text-white/55 lg:justify-self-end">
-                Delivery availability, item eligibility, and service rules can
-                vary by launch market and delivery type.
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                How delivery works
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+              </p>
+              <h2
+                id="delivery-steps-heading"
+                className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-[clamp(2.5rem,4vw,3.25rem)]"
+              >
+                From request <span className="whitespace-nowrap text-[#96ed08]">to drop-off.</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-balance text-base leading-7 text-white/75 sm:text-lg">
+                Delivery availability, eligible items, and service rules can vary
+                by location and delivery type.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {deliverySteps.map(({ number, icon: Icon, title, text }) => (
-                <article
+            <ol role="list" className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 min-[72rem]:grid-cols-4">
+              {deliverySteps.map(({ number, title, text, image, alt }) => (
+                <li
                   key={number}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition hover:border-[#96ed08]/30"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
                 >
-                  <span className="font-display text-5xl font-extrabold text-white/[0.05]">
-                    {number}
-                  </span>
-
-                  <div className="mt-[-0.75rem] grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black shadow-[0_0_24px_rgba(150,237,8,.12)]">
-                    <Icon size={22} />
+                  <div className="relative">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={762}
+                      height={508}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                    <span className="absolute -bottom-5 left-5 grid size-10 place-items-center rounded-full bg-[#96ed08] text-base font-extrabold tabular-nums text-black ring-4 ring-[#101110]">
+                      <span className="sr-only">Step </span>{number}
+                    </span>
                   </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
+                  <div className="px-5 pb-6 pt-8">
+                    <h3 className="font-display text-xl font-bold leading-tight tracking-[-0.03em] xl:text-[1.3125rem]">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-pretty text-base leading-6 text-white/75">{text}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
