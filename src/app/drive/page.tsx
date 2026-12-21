@@ -150,23 +150,31 @@ const driverJourney = [
 const tripWorkflow = [
   {
     icon: Zap,
-    title: "Offer received",
-    text: "A trip opportunity appears when you are online and eligible.",
+    title: "Get a trip offer",
+    text: "When you’re online, you can receive offers for trips you’re eligible to take.",
+    image: "/images/drive-on-the-road/offer.webp",
+    alt: "A driver sees a new trip alert on his dashboard phone.",
   },
   {
     icon: MapPinned,
-    title: "Details reviewed",
-    text: "Pickup, destination, route, and driver pay are presented before acceptance.",
+    title: "Review the details",
+    text: "Check the pickup, destination, route, and pay. You decide whether to accept.",
+    image: "/images/drive-on-the-road/details.webp",
+    alt: "The driver’s view of a route between two stops on a mounted phone.",
   },
   {
     icon: Navigation,
-    title: "Ride completed",
-    text: "Navigation and trip-status tools support the journey through completion.",
+    title: "Complete the ride",
+    text: "Use navigation and update the trip status from pickup to drop-off.",
+    image: "/images/drive-on-the-road/ride.webp",
+    alt: "A rider waves goodbye to the driver at her destination.",
   },
   {
     icon: WalletCards,
-    title: "Pay recorded",
-    text: "Driver pay is added to earnings activity after the trip is completed.",
+    title: "See your earnings",
+    text: "After you complete the ride, your trip pay appears in your earnings activity.",
+    image: "/images/drive-on-the-road/earnings.webp",
+    alt: "The driver checks his earnings on his phone after the ride.",
   },
 ];
 
@@ -500,64 +508,72 @@ export default async function DrivePage() {
         </section>
 
         {/* TRIP WORKFLOW */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="drive-on-the-road-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 On the road
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Clear information before you accept.
+              <h2
+                id="drive-on-the-road-heading"
+                className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.06] tracking-[-0.05em] sm:text-5xl xl:text-[3.25rem]"
+              >
+                See the route and pay <span className="text-[#96ed08]">before you accept.</span>
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                Drivers should understand the opportunity before committing to
-                a trip. AkiGO presents the important details in the driver app.
+              <p className="mx-auto mt-4 max-w-3xl text-balance text-base leading-7 text-white/75 sm:text-lg">
+                Here’s how a trip works in the AkiGO Driver app, from offer to earnings.
               </p>
             </div>
 
-            <div className="mt-12 overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#080808_72%)] shadow-[0_28px_90px_rgba(0,0,0,.38)]">
-              <div className="relative px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-                <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.06] blur-[110px]" />
-
-                <div className="relative grid gap-8 lg:grid-cols-4 lg:gap-8">
-                  {tripWorkflow.map(({ icon: Icon, title, text }, index) => (
-                    <article
-                      key={title}
-                      className="group relative rounded-[1.5rem] border border-white/[0.07] bg-black/20 p-5 transition duration-300 hover:border-[#96ed08]/25 hover:bg-white/[0.02] lg:border-0 lg:bg-transparent lg:p-0 lg:hover:bg-transparent"
-                    >
-                      {index < tripWorkflow.length - 1 ? (
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute left-12 right-[-2rem] top-6 z-0 hidden h-[2px] bg-[linear-gradient(90deg,rgba(150,237,8,.82)_0%,rgba(150,237,8,.48)_100%)] shadow-[0_0_16px_rgba(150,237,8,.16)] lg:block"
-                        />
-                      ) : null}
-
-                      <div className="relative z-10 flex items-center gap-4 lg:block">
-                        <div className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#96ed08]/55 bg-[#96ed08] text-black shadow-[0_0_0_6px_rgba(150,237,8,0.025),0_0_24px_rgba(150,237,8,0.13)] transition duration-300 group-hover:shadow-[0_0_0_7px_rgba(150,237,8,0.035),0_0_30px_rgba(150,237,8,0.18)]">
-                          <Icon size={22} strokeWidth={2.2} />
-                        </div>
-
-                        <div className="min-w-0 lg:mt-5">
-                          <span className="block text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                            Step {index + 1}
-                          </span>
-
-                          <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.025em] text-white">
-                            {title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <p className="mt-4 leading-7 text-white/50 lg:mt-3">
-                        {text}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <ol className="mx-auto mt-9 grid isolate max-w-md gap-5 sm:mt-12 sm:max-w-none sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-5">
+              {tripWorkflow.map(({ icon: Icon, title, text, image, alt }, index) => (
+                <li
+                  key={title}
+                  className="group relative min-w-0 rounded-[1.45rem] border border-white/10 bg-[#101110] transition-colors hover:border-[#96ed08]/40"
+                >
+                  <div className="relative overflow-hidden rounded-t-[1.4rem]">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={762}
+                      height={508}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-1/4 bg-[linear-gradient(transparent,#101110)]"
+                    />
+                  </div>
+                  <div className="relative -mt-5 px-5 pb-6 xl:px-6 xl:pb-7">
+                    {index < tripWorkflow.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-[2.5rem] left-6 top-5 z-10 hidden h-px bg-[#96ed08]/40 lg:block xl:-right-[2.875rem]"
+                      />
+                    )}
+                    <div className="relative z-20 grid size-10 place-items-center rounded-full bg-[#96ed08] text-black ring-4 ring-[#101110]">
+                      <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
+                    </div>
+                    <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.15em] text-[#96ed08]">
+                      Step {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-display mt-2 text-[1.375rem] font-bold leading-tight tracking-[-0.035em] xl:text-2xl">
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-pretty text-[15px] leading-6 text-white/75 xl:text-base">
+                      {text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
