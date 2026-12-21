@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Headset,
   ArrowRight,
   Box,
   Building2,
@@ -19,6 +20,7 @@ import {
   Store,
   UtensilsCrossed,
 } from "lucide-react";
+import DeliveryTrackingPreview from "./DeliveryTrackingPreview";
 
 import {
   LaunchListForm,
@@ -119,12 +121,12 @@ const useCases = [
 ];
 
 const trackingItems = [
-  "Pickup confirmation",
-  "Courier location and route progress",
-  "Delivery status updates",
-  "Drop-off confirmation",
-  "In-app communication",
-  "Support when an issue occurs",
+  { icon: PackageCheck, label: "Pickup confirmation" },
+  { icon: Navigation, label: "Courier location and route" },
+  { icon: Clock3, label: "Delivery status updates" },
+  { icon: MapPin, label: "Drop-off confirmation" },
+  { icon: MessageCircle, label: "In-app messaging" },
+  { icon: Headset, label: "Delivery support" },
 ];
 
 const deliveryFlow = [
@@ -309,157 +311,43 @@ export default async function DeliverPage() {
         </section>
 
         {/* TRACKING */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/18 bg-[#0b0b0b] p-5 shadow-[0_30px_100px_rgba(0,0,0,.55)]">
-              <div className="relative min-h-[520px] overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#070907]">
-                <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:42px_42px]" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_61%_45%,rgba(150,237,8,0.12),transparent_34%)]" />
-
-                <svg
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                  viewBox="0 0 700 520"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M120 102 C178 132, 210 118, 242 170 S258 252, 319 277 S410 294, 447 346 S522 405, 604 418"
-                    fill="none"
-                    stroke="rgba(150,237,8,0.16)"
-                    strokeWidth="17"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M120 102 C178 132, 210 118, 242 170 S258 252, 319 277 S410 294, 447 346 S522 405, 604 418"
-                    fill="none"
-                    stroke="#96ed08"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    strokeDasharray="13 10"
-                  />
-                </svg>
-
-                <div className="absolute left-[14%] top-[17%] size-5 rounded-full border-[5px] border-[#96ed08] bg-black shadow-[0_0_22px_rgba(150,237,8,.6)]" />
-
-                <MapPin
-                  size={35}
-                  fill="currentColor"
-                  className="absolute bottom-[14%] right-[12%] text-[#96ed08] drop-shadow-[0_0_18px_rgba(150,237,8,.5)]"
-                />
-
-                <div className="absolute left-[40%] top-[45%] grid size-16 place-items-center rounded-full border border-[#96ed08]/50 bg-black shadow-[0_0_30px_rgba(150,237,8,.24)]">
-                  <Navigation
-                    size={27}
-                    fill="currentColor"
-                    className="rotate-45 text-[#96ed08]"
-                  />
-                </div>
-
-                <div className="absolute left-5 top-5 w-[255px] rounded-2xl border border-[#96ed08]/25 bg-black/88 p-4 shadow-[0_18px_50px_rgba(0,0,0,.42)] backdrop-blur-xl">
-                  <div className="flex items-start gap-3">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                      <ShoppingBag size={20} />
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#96ed08]">
-                        Pickup confirmed
-                      </p>
-                      <p className="mt-1 font-semibold text-white">
-                        Order collected
-                      </p>
-                      <p className="mt-1 text-xs text-white/42">
-                        Delivery is moving to the destination
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute left-[47%] top-[48%] w-[225px] rounded-2xl border border-white/[0.1] bg-black/92 p-4 shadow-[0_18px_50px_rgba(0,0,0,.48)] backdrop-blur-xl">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2.5 rounded-full bg-[#96ed08] shadow-[0_0_12px_rgba(150,237,8,.9)]" />
-                    <p className="font-bold text-white">Delivery in progress</p>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                      <p className="text-[11px] uppercase tracking-[0.1em] text-white/35">
-                        Status
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-white">
-                        In transit
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                      <p className="text-[11px] uppercase tracking-[0.1em] text-white/35">
-                        Updates
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-white">
-                        Live
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-5 right-5 w-[255px] rounded-2xl border border-[#96ed08]/25 bg-black/90 p-4 backdrop-blur-xl">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/38">
-                        Delivery progress
-                      </p>
-                      <p className="mt-1 font-bold text-white">
-                        Moving to drop-off
-                      </p>
-                      <p className="mt-1 text-xs text-white/42">
-                        Completion confirmation follows delivery
-                      </p>
-                    </div>
-
-                    <div className="grid size-10 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                      <Route size={20} />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/[0.09] bg-black/78 px-4 py-2 text-xs font-semibold text-white/48 backdrop-blur-md">
-                  <MessageCircle size={14} className="text-[#96ed08]" />
-                  Live delivery updates
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+        <section
+          aria-labelledby="delivery-visibility-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container grid items-center gap-y-7 lg:grid-cols-[1.08fr_1fr] lg:gap-x-12 xl:gap-x-16">
+            <div className="mx-auto w-full max-w-2xl lg:col-start-2 lg:row-start-1 lg:self-end">
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Delivery visibility
               </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                See the delivery progress in one place.
+              <h2
+                id="delivery-visibility-heading"
+                className="font-display mt-4 text-balance text-[clamp(1.875rem,9vw,2.125rem)] sm:text-[clamp(2.125rem,4vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.05em]"
+              >
+                Follow your delivery <span className="block text-[#96ed08]">in one place.</span>
               </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                AkiGO is designed to keep customers and participating businesses
-                informed from pickup through delivery completion.
+              <p className="mt-5 max-w-lg text-pretty text-base leading-7 text-white/75 sm:text-lg">
+                Customers and participating businesses can track eligible orders
+                from pickup to drop-off, message the courier, and get help in the app.
               </p>
-
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {trackingItems.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition hover:border-[#96ed08]/22"
-                  >
-                    <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                      <Check size={15} strokeWidth={3} />
-                    </div>
-
-                    <p className="font-semibold leading-6 text-white/72">
-                      {item}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
+
+            <DeliveryTrackingPreview />
+
+            <ul role="list" className="mx-auto grid w-full max-w-2xl gap-x-5 min-[32rem]:grid-cols-2 lg:col-start-2 lg:row-start-2 lg:self-start">
+              {trackingItems.map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="flex items-center gap-3 border-t border-white/[0.12] py-4 text-[0.9375rem] font-semibold leading-5 text-white/90 xl:py-5 xl:text-base"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#96ed08]/[0.09] text-[#96ed08]">
+                    <Icon aria-hidden="true" size={21} strokeWidth={1.9} />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
