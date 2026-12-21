@@ -233,84 +233,96 @@ export default function HelpPage() {
         </section>
 
         {/* RIDER + DRIVER */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid gap-5 lg:grid-cols-2">
+        <section className="border-t border-white/[0.06] py-12 sm:py-14">
+          <div className="site-container grid gap-6 md:grid-cols-2">
             <article
               id="rider-help"
-              className="scroll-mt-28 rounded-[1.8rem] border border-white/[0.09] bg-[#0b0b0b] p-8"
+              aria-labelledby="rider-help-title"
+              className="flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0d100e]"
             >
-              <div className="grid size-13 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                <CarFront size={28} />
+              <div className="relative">
+                <Image
+                  src="/images/help-rider-driver/rider.webp"
+                  alt=""
+                  width={1024}
+                  height={510}
+                  unoptimized
+                  loading="lazy"
+                  className="aspect-[2/1] h-auto w-full object-cover object-top sm:aspect-[2.28/1]"
+                />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(transparent,#0d100e)]" />
               </div>
+              <div className="relative -mt-3 flex flex-1 flex-col px-5 pb-6 sm:-mt-5 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                  <CarFront aria-hidden="true" size={19} />
+                  Rider help
+                </p>
+                <h2 id="rider-help-title" className="font-display mt-3 max-w-[24ch] text-balance text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-white sm:text-[1.875rem] lg:text-[2rem]">
+                  Help before, during, and after your ride.
+                </h2>
 
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Rider help
-              </p>
+                <ul className="mb-5 mt-4 divide-y divide-white/[0.09]">
+                  {riderTopics.map((item) => (
+                    <li key={item} className="flex items-start gap-3 py-2.5 text-[.9375rem] leading-6 text-white/80 lg:text-base">
+                      <Check aria-hidden="true" size={17} strokeWidth={2.5} className="mt-1 shrink-0 text-[#96ed08]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                Help before, during, and after your ride.
-              </h2>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {riderTopics.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
-                  >
-                    <Check className="mt-0.5 shrink-0 text-[#96ed08]" size={16} />
-                    <span className="text-sm leading-6 text-white/62">
-                      {item}
-                    </span>
-                  </div>
-                ))}
+                <Link
+                  href="/ride"
+                  className="group mt-auto inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-full bg-[#96ed08] px-6 py-3 text-[.9375rem] font-extrabold text-black transition-colors hover:bg-[#b1ff3b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Visit the Ride page
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
               </div>
-
-              <Link
-                href="/ride"
-                className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]"
-              >
-                Visit the Ride page
-                <ArrowRight size={17} />
-              </Link>
             </article>
 
             <article
               id="driver-help"
-              className="scroll-mt-28 rounded-[1.8rem] border border-white/[0.09] bg-[#0b0b0b] p-8"
+              aria-labelledby="driver-help-title"
+              className="flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0d100e]"
             >
-              <div className="grid size-13 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                <UserCheck size={28} />
+              <div className="relative">
+                <Image
+                  src="/images/help-rider-driver/driver.webp"
+                  alt=""
+                  width={1024}
+                  height={510}
+                  unoptimized
+                  loading="lazy"
+                  className="aspect-[2/1] h-auto w-full object-cover object-top sm:aspect-[2.28/1]"
+                />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(transparent,#0d100e)]" />
               </div>
+              <div className="relative -mt-3 flex flex-1 flex-col px-5 pb-6 sm:-mt-5 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
+                  <UserCheck aria-hidden="true" size={19} />
+                  Driver help
+                </p>
+                <h2 id="driver-help-title" className="font-display mt-3 max-w-[24ch] text-balance text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-white sm:text-[1.875rem] lg:text-[2rem]">
+                  Support for onboarding and the road.
+                </h2>
 
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Driver help
-              </p>
+                <ul className="mb-5 mt-4 divide-y divide-white/[0.09]">
+                  {driverTopics.map((item) => (
+                    <li key={item} className="flex items-start gap-3 py-2.5 text-[.9375rem] leading-6 text-white/80 lg:text-base">
+                      <Check aria-hidden="true" size={17} strokeWidth={2.5} className="mt-1 shrink-0 text-[#96ed08]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                Support for onboarding and the road.
-              </h2>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {driverTopics.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
-                  >
-                    <Check className="mt-0.5 shrink-0 text-[#96ed08]" size={16} />
-                    <span className="text-sm leading-6 text-white/62">
-                      {item}
-                    </span>
-                  </div>
-                ))}
+                <Link
+                  href="/drive"
+                  className="group mt-auto inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-full bg-[#96ed08] px-6 py-3 text-[.9375rem] font-extrabold text-black transition-colors hover:bg-[#b1ff3b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Visit the Drive page
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
               </div>
-
-              <Link
-                href="/drive"
-                className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]"
-              >
-                Visit the Drive page
-                <ArrowRight size={17} />
-              </Link>
             </article>
           </div>
         </section>
