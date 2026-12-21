@@ -518,32 +518,76 @@ export default async function DeliverPage() {
         {/* LAUNCH LIST */}
         <section
           id="delivery-launch-list"
-          className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
+          aria-labelledby="delivery-updates-title"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-8 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
+            <div className="mx-auto grid max-w-2xl items-center gap-7 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.13fr)] lg:gap-12 xl:gap-16">
+              <div className="min-w-0">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  Deliver with AkiGO
+                </p>
+                <h2
+                  id="delivery-updates-title"
+                  className="font-display mt-4 text-[clamp(1.75rem,8vw,3.5rem)] font-extrabold leading-[1.04] tracking-[-0.055em] lg:text-[clamp(2.75rem,4.3vw,3.5rem)]"
+                >
+                  Get delivery updates <span className="block text-[#96ed08]">for your area.</span>
+                </h2>
+                <p className="mt-4 max-w-[31rem] text-pretty text-base leading-6 text-white/80 sm:text-lg sm:leading-7">
+                  Find out where AkiGO delivers next and get email updates about local partnerships.
+                </p>
+                <Image
+                  src="/images/delivery-launch-list/delivery-updates.webp"
+                  alt="An AkiGO courier riding a lime green scooter beside the lake in Orlando"
+                  width={1344}
+                  height={641}
+                  unoptimized
+                  loading="lazy"
+                  className="mt-6 block h-auto w-full rounded-[1.25rem] sm:mt-7 sm:rounded-3xl"
+                />
+              </div>
 
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Deliver with AkiGO
-                  </p>
-
-                  <h2 className="font-display mt-2 text-2xl font-bold">
-                    Join the delivery launch list.
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-white/48">
-                    Receive delivery availability, launch-market, and
-                    partnership updates.
+              <div className="min-w-0 rounded-[1.5rem] border border-white/[0.14] bg-[#0d100c] p-5 sm:rounded-[2rem] sm:p-8 xl:p-9">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.12] pb-5">
+                  <h3 className="font-display text-2xl font-extrabold tracking-[-0.04em] sm:text-[1.65rem]">
+                    Your details
+                  </h3>
+                  <p className="text-sm text-white/75">
+                    <span className="font-bold text-[#96ed08]">*</span> Required
                   </p>
                 </div>
 
-                <LaunchListForm
-                  source="deliver_page"
-                  buttonLabel="Join the Delivery List"
-                />
+                {/* Keep field labels and spacing specific to this instance of the shared form. */}
+                <div
+                  className="
+                    [&_form>div.absolute:has(>input[name=website])]:invisible
+                    [&_form>.grid]:gap-x-5 [&_form>.grid]:gap-y-5
+                    [&_label>.sr-only]:not-sr-only [&_label>.sr-only]:mb-2 [&_label>.sr-only]:block
+                    [&_label>.sr-only]:text-sm [&_label>.sr-only]:font-bold [&_label>.sr-only]:text-white/90
+                    [&_label:has(>input:required)>.sr-only]:after:text-[#96ed08]
+                    [&_label:has(>input:required)>.sr-only]:after:content-['_*']
+                    [&_label:has(>input:optional)>.sr-only]:after:font-normal
+                    [&_label:has(>input:optional)>.sr-only]:after:text-white/65
+                    [&_label:has(>input:optional)>.sr-only]:after:content-['_(optional)']
+                    [&_label>.sr-only+input]:min-h-[3.25rem] [&_label>.sr-only+input]:bg-[#060706]
+                    [&_label>.sr-only+input]:border-white/30 [&_label>.sr-only+input]:text-base
+                    [&_label>.sr-only+input]:focus:border-[#96ed08] [&_label>.sr-only+input]:focus:ring-[#96ed08]/25
+                    [&_label:has(>.sr-only)>input]:placeholder:opacity-0
+                    [&_label:has(>input[type=checkbox])]:cursor-pointer [&_label:has(>input[type=checkbox])]:border-0
+                    [&_label:has(>input[type=checkbox])]:bg-transparent [&_label:has(>input[type=checkbox])]:p-0
+                    [&_input[type=checkbox]]:mt-0.5 [&_input[type=checkbox]]:size-5
+                    [&_input[type=checkbox]+span]:text-sm [&_input[type=checkbox]+span]:leading-[1.55]
+                    [&_input[type=checkbox]+span]:text-white/75 [&_form_a]:underline
+                    [&_form_button]:min-h-14 [&_form_button]:rounded-full [&_form_button]:text-base
+                    [&_form_[aria-live]_p]:text-sm [&_form_[aria-live]_p]:leading-6
+                  "
+                >
+                  <LaunchListForm
+                    source="deliver_page"
+                    buttonLabel="Join the Delivery List"
+                  />
+                </div>
               </div>
             </div>
           </div>

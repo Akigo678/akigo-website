@@ -1,3 +1,4 @@
+import * as FirebaseFirestore from "firebase-admin/firestore";
 import {
   createHash,
   randomBytes,
