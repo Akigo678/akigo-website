@@ -215,21 +215,29 @@ const screeningSteps = [
     number: "01",
     title: "Identity review",
     text: "AkiGO verifies account ownership, identity information, and required profile details.",
+    image: "/images/driver-screening/identity-review.webp",
+    alt: "A driver takes a profile photo in a parked car.",
   },
   {
     number: "02",
     title: "Driving-record review",
     text: "Driving history may be reviewed for license status, serious violations, and eligibility under applicable standards.",
+    image: "/images/driver-screening/driving-record.webp",
+    alt: "A model sedan and key beside a driving record.",
   },
   {
     number: "03",
     title: "Background screening",
     text: "A criminal background check may be required where permitted and applicable to the service.",
+    image: "/images/driver-screening/background-screening.webp",
+    alt: "A magnifying glass rests on a file with a profile icon.",
   },
   {
     number: "04",
     title: "Ongoing eligibility",
     text: "Approval may be reviewed again if documents expire, safety concerns arise, or market requirements change.",
+    image: "/images/driver-screening/ongoing-eligibility.webp",
+    alt: "A calendar and clock represent future eligibility reviews.",
   },
 ];
 
@@ -539,34 +547,58 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
-          <div className="site-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Background and driving checks
-              </p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Screening supports platform safety
-              </h2>
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/56">
+        <section
+          aria-labelledby="akigo-driver-screening-title"
+          className="border-t border-white/[0.06] bg-[#070907] py-14 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container">
+            <div className="grid items-end gap-5 lg:grid-cols-2 lg:gap-6">
+              <div>
+                <p className="flex items-center gap-2 text-[0.6875rem] font-extrabold uppercase tracking-[0.12em] text-[#96ed08] min-[23rem]:gap-3 min-[23rem]:tracking-[0.16em] sm:text-xs">
+                  <span className="h-0.5 w-4 shrink-0 bg-current min-[23rem]:w-7" aria-hidden="true" />
+                  Background and driving checks
+                </p>
+                <h2
+                  id="akigo-driver-screening-title"
+                  className="font-display mt-4 text-[clamp(1.75rem,5vw,3rem)] leading-[1.07] font-extrabold tracking-[-0.05em] text-balance"
+                >
+                  Screening supports{" "}
+                  <span className="block text-[#96ed08]">platform safety</span>
+                </h2>
+              </div>
+              <p className="max-w-2xl text-base leading-7 text-pretty text-white/75 lg:pb-0.5 xl:text-lg">
                 Screening criteria and lookback periods may differ by law,
                 provider, market, and service type. AkiGO will provide required
                 notices and authorization steps during onboarding.
               </p>
             </div>
 
-            <div className="grid gap-4">
+            <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:gap-6">
               {screeningSteps.map((step) => (
                 <article
                   key={step.number}
-                  className="grid gap-4 rounded-[1.5rem] border border-white/[0.09] bg-[#0b0b0b] p-6 sm:grid-cols-[72px_1fr] sm:items-start"
+                  className="group grid min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101210] lg:grid-cols-[36%_minmax(0,1fr)] lg:grid-rows-1"
                 >
-                  <div className="font-display text-3xl font-extrabold text-[#96ed08]">
-                    {step.number}
+                  <div className="relative aspect-[5/4] w-full overflow-hidden lg:aspect-auto">
+                    <Image
+                      src={step.image}
+                      alt={step.alt}
+                      width={608}
+                      height={608}
+                      loading="lazy"
+                      unoptimized
+                      className="absolute inset-0 block h-full w-full object-cover group-first:object-[50%_18%] group-last:object-[50%_65%]"
+                    />
                   </div>
-                  <div>
-                    <h3 className="font-display text-xl font-bold">{step.title}</h3>
-                    <p className="mt-2 leading-7 text-white/50">{step.text}</p>
+                  <div className="min-w-0 px-5 pt-5 pb-6 xl:p-6">
+                    <div className="flex items-center gap-2.5 text-sm font-extrabold tracking-[0.1em] text-[#96ed08] tabular-nums">
+                      {step.number}
+                      <span className="h-px w-9 bg-[#96ed08]/60" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display mt-3 text-xl leading-tight font-bold tracking-[-0.035em] xl:text-[1.375rem]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{step.text}</p>
                   </div>
                 </article>
               ))}
