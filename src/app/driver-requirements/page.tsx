@@ -683,50 +683,88 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
-          <div className="site-container grid gap-8 lg:grid-cols-[1fr_1fr]">
-            <div className="rounded-[1.75rem] border border-[#96ed08]/20 bg-[#96ed08]/[0.035] p-7 sm:p-9">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Market-dependent disclosures
-              </p>
-              <h2 className="font-display mt-4 text-3xl font-bold">
-                Final requirements depend on where and how you drive
-              </h2>
+        <section
+          aria-labelledby="akigo-driver-disclosures-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
+          <div className="site-container">
+            <div className="mx-auto grid max-w-2xl gap-6 lg:max-w-none lg:grid-cols-[1.06fr_0.94fr]">
+              <article
+                aria-labelledby="akigo-driver-disclosures-title"
+                className="min-w-0 overflow-hidden rounded-[1.5rem] border border-white/[0.12] bg-[#0e100f]"
+              >
+                <Image
+                  src="/images/driver-disclosures/local-markets.webp"
+                  alt="A car passes a lakeside skyline near an airport."
+                  width={1254}
+                  height={415}
+                  loading="lazy"
+                  unoptimized
+                  className="block aspect-[2.35/1] h-auto w-full object-cover min-[30rem]:aspect-[3.3/1]"
+                />
+                <div className="p-5 sm:p-8 lg:p-6 xl:p-8">
+                  <p className="text-[0.6875rem] leading-4 font-extrabold tracking-[0.12em] text-[#96ed08] uppercase min-[23rem]:text-xs sm:tracking-[0.16em]">
+                    Market-dependent disclosures
+                  </p>
+                  <h2
+                    id="akigo-driver-disclosures-title"
+                    className="font-display mt-3 text-[1.625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance sm:text-[2rem]"
+                  >
+                    Final requirements depend on where and how you drive
+                  </h2>
+                  <ul role="list" className="mt-5 divide-y divide-white/10">
+                    {disclosures.map((item) => (
+                      <li key={item} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                        <Check aria-hidden="true" size={18} strokeWidth={2.5} className="mt-[3px] shrink-0 text-[#96ed08]" />
+                        <span className="text-base leading-6 text-pretty text-white/80">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
 
-              <div className="mt-7 space-y-3">
-                {disclosures.map((item) => (
-                  <div key={item} className="flex items-start gap-3">
-                    <Check className="mt-1 shrink-0 text-[#96ed08]" size={17} />
-                    <p className="leading-7 text-white/54">{item}</p>
+              <article
+                aria-labelledby="akigo-driver-prepare-title"
+                className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-[#96ed08]/20 bg-[#0e100f]"
+              >
+                <div className="relative aspect-[3/2] w-full lg:aspect-auto lg:min-h-72 lg:flex-1">
+                  <Image
+                    src="/images/driver-disclosures/prepare-documents.webp"
+                    alt="An applicant checks her documents before applying to drive."
+                    width={1254}
+                    height={833}
+                    loading="lazy"
+                    unoptimized
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-5 sm:p-8 lg:p-6 xl:p-8">
+                  <p className="text-[0.6875rem] leading-4 font-extrabold tracking-[0.12em] text-[#96ed08] uppercase min-[23rem]:text-xs sm:tracking-[0.16em]">
+                    Before you apply
+                  </p>
+                  <h2
+                    id="akigo-driver-prepare-title"
+                    className="font-display mt-3 text-[1.625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance sm:text-[2rem]"
+                  >
+                    Prepare clear and current information
+                  </h2>
+                  <p className="mt-4 text-base leading-6 text-pretty text-white/80">
+                    Use accurate legal, contact, driver, vehicle, and insurance
+                    information. Do not upload altered documents, expired records, or
+                    information belonging to another person or vehicle.
+                  </p>
+                  <div className="mt-6 grid gap-3 min-[30rem]:grid-cols-2 [&>a]:min-h-[3.25rem] [&>a]:px-3 [&>a]:py-3 [&>a]:text-base">
+                    <Link href="/drive" className={primaryButton}>
+                      Go to Driver page
+                      <ArrowRight aria-hidden="true" size={18} />
+                    </Link>
+                    <Link href="/help" className={secondaryButton}>
+                      Visit Help Center
+                      <ArrowRight aria-hidden="true" size={18} />
+                    </Link>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-[1.75rem] border border-white/[0.09] bg-[#0b0b0b] p-7 sm:p-9">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Before you apply
-              </p>
-              <h2 className="font-display mt-4 text-3xl font-bold">
-                Prepare clear and current information
-              </h2>
-              <p className="mt-4 leading-7 text-white/52">
-                Use accurate legal, contact, driver, vehicle, and insurance
-                information. Do not upload altered documents, expired records, or
-                information belonging to another person or vehicle.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link href="/drive" className={primaryButton}>
-                  Go to Driver page
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/help" className={secondaryButton}>
-                  Visit Help Center
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
