@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -64,21 +65,29 @@ const eligibilityItems = [
     icon: UserCheck,
     title: "Minimum age",
     text: "Drivers must meet the minimum age required by AkiGO and any applicable local or service-specific rules.",
+    image: "/images/driver-eligibility/minimum-age.webp",
+    alt: "An applicant checks a calendar beside a set of car keys.",
   },
   {
     icon: IdCard,
     title: "Valid driver license",
     text: "A current, valid driver license is required for the jurisdiction in which the driver is applying.",
+    image: "/images/driver-eligibility/driver-license.webp",
+    alt: "A driver shows her photo ID beside a parked car.",
   },
   {
     icon: CalendarCheck,
     title: "Driving experience",
     text: "AkiGO may require a minimum period of licensed driving experience depending on age, market, or service type.",
+    image: "/images/driver-eligibility/driving-experience.webp",
+    alt: "A driver wearing a seat belt keeps both hands on the wheel.",
   },
   {
     icon: Smartphone,
     title: "Compatible device",
     text: "Drivers need a compatible smartphone, reliable mobile data, location services, and notification access.",
+    image: "/images/driver-eligibility/compatible-device.webp",
+    alt: "A driver checks her smartphone in a parked car.",
   },
 ];
 
@@ -277,28 +286,46 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section
+          aria-labelledby="akigo-driver-eligibility-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 Driver eligibility
               </p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                General applicant requirements
+              <h2
+                id="akigo-driver-eligibility-title"
+                className="font-display mt-4 text-[clamp(2rem,6vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                General applicant <span className="text-[#96ed08]">requirements</span>
               </h2>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {eligibilityItems.map(({ icon: Icon, title, text }) => (
+            <div className="mx-auto mt-8 grid max-w-md gap-5 sm:mt-10 sm:max-w-[52rem] sm:grid-cols-2 min-[70rem]:max-w-none min-[70rem]:grid-cols-4 min-[70rem]:gap-4 xl:gap-5">
+              {eligibilityItems.map(({ icon: Icon, title, text, image, alt }) => (
                 <article
                   key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100f]"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
+                  <Image
+                    src={image}
+                    alt={alt}
+                    width={762}
+                    height={508}
+                    loading="lazy"
+                    unoptimized
+                    className="block aspect-[3/2] h-auto w-full object-cover"
+                  />
+                  <div className="px-5 pt-5 pb-6 min-[70rem]:max-xl:px-4">
+                    <div className="flex items-center gap-2">
+                      <Icon size={20} strokeWidth={2} className="shrink-0 text-[#96ed08]" aria-hidden="true" />
+                      <h3 className="font-display text-xl leading-tight font-bold tracking-[-0.035em] min-[70rem]:max-xl:text-[1.1875rem]">
+                        {title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-base leading-6 text-pretty text-white/75">{text}</p>
                   </div>
-                  <h3 className="font-display mt-7 text-2xl font-bold">{title}</h3>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
                 </article>
               ))}
             </div>
