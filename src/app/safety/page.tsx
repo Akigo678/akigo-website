@@ -797,34 +797,58 @@ export default function SafetyPage() {
         </section>
 
         {/* CONTACT CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
+        <section
+          aria-labelledby="safety-contact-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-10 text-white sm:py-14 lg:py-16"
+        >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Contact AkiGO
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Have a safety question or concern?
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Contact AkiGO for platform safety questions, launch
-                    information, or non-emergency concerns.
-                  </p>
-                </div>
-
-                <a
-                  href="#safety-concern"
-                  className={`${primaryButton} shrink-0`}
+            <div className="relative isolate mx-auto max-w-xl overflow-hidden rounded-[1.5rem] border border-white/[0.14] bg-[#090e0b] sm:rounded-[2rem] lg:max-w-none">
+              <div className="relative z-10 px-5 pt-7 pb-5 sm:px-10 sm:pt-10 sm:pb-8 lg:w-[55%] lg:p-11 lg:pr-3 xl:p-14 xl:pr-4">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  Contact AkiGO
+                </p>
+                <h2
+                  id="safety-contact-title"
+                  className="font-display mt-4 text-[clamp(1.625rem,7.8vw,3.125rem)] leading-[1.05] font-extrabold tracking-[-0.055em] lg:text-[clamp(2.875rem,4.55vw,3.5rem)]"
                 >
-                  Report a Safety Concern
-                  <ArrowRight size={18} />
-                </a>
+                  Have a safety <span className="block text-[#96ed08]">question or concern?</span>
+                </h2>
+                <p className="mt-5 max-w-[29rem] text-base leading-6 text-pretty text-white/80 sm:text-lg sm:leading-7">
+                  Use the form to ask a safety question or report a non-emergency issue with a ride or delivery.
+                </p>
+                <p className="mt-5 flex max-w-[31rem] items-start gap-2.5 text-[0.9375rem] leading-6 text-white/80">
+                  <AlertTriangle aria-hidden="true" size={18} className="mt-[3px] shrink-0 text-[#ff939a]" />
+                  <span><strong className="font-bold text-[#ffadaf]">In immediate danger?</strong> Call local emergency services now.</span>
+                </p>
+                <div className="mt-7 flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
+                  <a
+                    href="#safety-concern"
+                    className={`${primaryButton} w-full text-center max-sm:px-3 max-sm:text-[0.9375rem] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto`}
+                  >
+                    Report a Safety Concern
+                    <ArrowRight aria-hidden="true" size={18} className="shrink-0 -rotate-90" />
+                  </a>
+                  <Link
+                    href="/launch-markets"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md text-[0.9375rem] font-bold text-white/90 underline-offset-4 hover:text-[#96ed08] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]"
+                  >
+                    View launch markets
+                    <ArrowRight aria-hidden="true" size={17} />
+                  </Link>
+                </div>
+              </div>
+              <div className="relative aspect-[3/2] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[55%]">
+                <Image
+                  src="/images/safety/contact-rider.webp"
+                  alt="A rider checks her phone on the sidewalk beside a parked AkiGO vehicle."
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  unoptimized
+                  className="absolute inset-0 size-full object-cover object-[53%_center]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#090e0b,transparent_14%)] lg:bg-[linear-gradient(90deg,#090e0b_0%,rgba(9,14,11,0.94)_9%,rgba(9,14,11,0.5)_22%,transparent_40%)]" />
               </div>
             </div>
           </div>
