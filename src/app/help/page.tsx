@@ -171,31 +171,37 @@ const safetyGuidance = [
 
 const commonQuestions = [
   {
+    image: "/images/help-faq/city-availability.webp",
     question: "Is AkiGO available in my city?",
     answer:
       "Availability depends on launch-market readiness. AkiGO will share confirmed availability through official launch updates.",
   },
   {
+    image: "/images/help-faq/launch-list.webp",
     question: "How do I join the rider or driver launch list?",
     answer:
       "Use the launch-list form on the Ride page or the driver waitlist form on the Drive page.",
   },
   {
+    image: "/images/help-faq/contact-support.webp",
     question: "How do I contact AkiGO support?",
     answer:
       "For now, use the contact options on this page. In-app support workflows will be available within active AkiGO experiences.",
   },
   {
+    image: "/images/help-faq/ride-booking.webp",
     question: "Can I book a live ride from this website?",
     answer:
       "The marketing website does not currently provide live web booking. Ride requests are intended to be handled through the AkiGO rider experience when available.",
   },
   {
+    image: "/images/help-faq/safety-concerns.webp",
     question: "How are safety concerns handled?",
     answer:
       "Immediate danger should be reported to local emergency services. Platform-related concerns can be documented through AkiGO safety and support workflows.",
   },
   {
+    image: "/images/help-faq/business-partnership.webp",
     question: "Where can businesses request a partnership?",
     answer:
       "Use the Business page or contact AkiGO directly with your organization and operational needs.",
@@ -557,33 +563,51 @@ export default function HelpPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          id="help-faq"
+          aria-labelledby="help-faq-title"
+          className="scroll-mt-28 border-t border-white/[0.06] py-12 sm:py-14"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-[#96ed08]" />
                 Common questions
+                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="help-faq-title" className="font-display mt-4 text-balance text-[clamp(1.75rem,7.6vw,2.125rem)] font-extrabold leading-[1.08] tracking-[-.05em] text-white sm:text-[clamp(2.125rem,4.3vw,3rem)]">
                 Quick answers about AkiGO.
               </h2>
             </div>
 
-            <div className="mx-auto mt-12 max-w-4xl space-y-3">
-              {commonQuestions.map(({ question, answer }) => (
+            <div className="mx-auto mt-8 max-w-4xl space-y-3 sm:mt-9">
+              {commonQuestions.map(({ question, answer, image }) => (
                 <details
                   key={question}
-                  className="group rounded-2xl border border-white/[0.09] bg-[#0b0b0b] p-5"
+                  className="group rounded-[1.25rem] border border-white/[.14] bg-[#0d100e] transition-colors open:border-[#96ed08]/45 open:bg-[#10170e] hover:border-[#96ed08]/40"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-bold text-white [&::-webkit-details-marker]:hidden">
-                    {question}
-                    <ChevronRight
-                      size={19}
-                      className="shrink-0 text-[#96ed08] transition group-open:rotate-90"
+                  <summary className="flex cursor-pointer list-none items-center gap-3 rounded-[1.25rem] p-2.5 pr-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:gap-5 sm:p-3 sm:pr-5 [&::-webkit-details-marker]:hidden">
+                    <Image
+                      src={image}
+                      alt=""
+                      width={256}
+                      height={256}
+                      unoptimized
+                      loading="lazy"
+                      className="size-12 shrink-0 rounded-xl sm:size-16 sm:rounded-[.875rem]"
                     />
+                    <span className="font-display min-w-0 flex-1 text-pretty text-base font-bold leading-[1.35] tracking-[-.018em] text-white sm:text-[1.1875rem]">
+                      {question}
+                    </span>
+                    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08]/10 text-[#96ed08] transition-colors group-open:bg-[#96ed08] group-open:text-black sm:size-9">
+                      <ChevronRight
+                        size={20}
+                        strokeWidth={2.4}
+                        className="group-open:rotate-90 motion-safe:transition-transform"
+                      />
+                    </span>
                   </summary>
-
-                  <p className="mt-4 max-w-3xl border-t border-white/[0.07] pt-4 leading-7 text-white/50">
+                  <p className="mx-4 border-t border-white/[.12] pb-5 pt-4 text-pretty text-base leading-[1.65] text-white/80 sm:ml-24 sm:mr-7 sm:pb-6 sm:pr-9">
                     {answer}
                   </p>
                 </details>
