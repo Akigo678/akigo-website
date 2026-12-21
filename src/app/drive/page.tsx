@@ -711,29 +711,96 @@ export default async function DrivePage() {
         </section>
 
         {/* DRIVER RESOURCES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="drive-resources-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16"
+        >
           <div className="site-container">
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">Before you get started</p>
-                <h2 className="font-display mt-3 max-w-2xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">Everything you need to drive with confidence.</h2>
-              </div>
-              <p className="max-w-sm text-sm leading-7 text-white/50">Explore eligibility, driver standards, and answers to common questions before joining.</p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              <article className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-[2rem] border border-[#96ed08]/20 bg-[linear-gradient(145deg,#10190b,#080808_75%)] p-8 sm:p-10">
-                <div className="mb-10 flex size-14 items-center justify-center rounded-2xl border border-[#96ed08]/25 bg-[#96ed08]/10 text-[#96ed08]"><FileCheck2 size={27}/></div>
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-[#96ed08]">Eligibility & documents</p>
-                <h3 className="font-display mt-3 text-3xl font-bold tracking-tight">Driver requirements</h3>
-                <p className="mt-3 max-w-md leading-7 text-white/50">Know what to prepare, from license and vehicle documents to approval and local market rules.</p>
-                <Link href="/driver-requirements" className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]">Explore requirements <ArrowRight size={18} className="transition-transform group-hover:translate-x-1"/></Link>
+            <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+              <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+              Before you get started
+            </p>
+            <h2
+              id="drive-resources-heading"
+              className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-5xl xl:text-[3.25rem]"
+            >
+              Everything you need to <span className="text-[#96ed08]">drive with confidence.</span>
+            </h2>
+            <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-white/75 sm:text-lg">
+              Check who can drive with AkiGO, what to prepare, and how trips and payments work.
+            </p>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:gap-6">
+              <article
+                className="group relative flex min-w-0 flex-col overflow-hidden rounded-[1.65rem] border border-white/[0.12] bg-[#101110] transition-colors hover:border-[#96ed08]/60 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#96ed08]"
+              >
+                <div className="relative overflow-hidden">
+                  <Image
+                    src="/images/drive-resources/requirements.webp"
+                    alt="A driver checks her license and vehicle documents beside her SUV."
+                    width={1200}
+                    height={600}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+                  />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/5 bg-[linear-gradient(transparent,#101110)]" />
+                </div>
+                <div className="flex flex-1 flex-col items-start px-5 pb-6 pt-4 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                  <p className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#96ed08] sm:text-xs">
+                    <FileCheck2 size={20} aria-hidden="true" />
+                    Eligibility &amp; documents
+                  </p>
+                  <h3 className="font-display mt-3 text-balance text-2xl font-bold leading-tight tracking-[-0.035em] sm:text-[1.625rem] md:text-[clamp(1.375rem,2.9vw,2rem)]">
+                    Driver requirements
+                  </h3>
+                  <p className="mb-6 mt-2.5 text-pretty text-base leading-7 text-white/75">
+                    See how approval works and check local rules for your license, vehicle registration, and insurance.
+                  </p>
+                  <Link
+                    href="/driver-requirements"
+                    className="mt-auto inline-flex min-h-12 items-center gap-3 rounded-full bg-[#96ed08] px-5 py-3 text-[15px] font-bold text-black transition-colors after:absolute after:inset-0 after:z-10 group-hover:bg-[#afff2c] focus-visible:outline-none"
+                  >
+                    Explore requirements
+                    <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </article>
-              <article className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-[2rem] border border-white/[0.11] bg-[linear-gradient(145deg,#121212,#070907_75%)] p-8 sm:p-10">
-                <div className="mb-10 flex size-14 items-center justify-center rounded-2xl border border-[#96ed08]/25 bg-[#96ed08]/10 text-[#96ed08]"><Headphones size={27}/></div>
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-[#96ed08]">We're here to help</p>
-                <h3 className="font-display mt-3 text-3xl font-bold tracking-tight">Driver questions, answered.</h3>
-                <p className="mt-3 max-w-md leading-7 text-white/50">Learn about signup, trip offers, payments, driver support, and what to expect on the road.</p>
-                <Link href="/faq/drivers" className="mt-7 inline-flex items-center gap-2 font-bold text-[#96ed08]">View driver FAQs <ArrowRight size={18} className="transition-transform group-hover:translate-x-1"/></Link>
+
+              <article
+                className="group relative flex min-w-0 flex-col overflow-hidden rounded-[1.65rem] border border-white/[0.12] bg-[#101110] transition-colors hover:border-[#96ed08]/60 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-[#96ed08]"
+              >
+                <div className="relative overflow-hidden">
+                  <Image
+                    src="/images/drive-resources/faq.webp"
+                    alt="A driver support specialist wearing a headset at his laptop."
+                    width={1200}
+                    height={600}
+                    loading="lazy"
+                    unoptimized
+                    className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+                  />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/5 bg-[linear-gradient(transparent,#101110)]" />
+                </div>
+                <div className="flex flex-1 flex-col items-start px-5 pb-6 pt-4 sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                  <p className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#96ed08] sm:text-xs">
+                    <Headphones size={20} aria-hidden="true" />
+                    We’re here to help
+                  </p>
+                  <h3 className="font-display mt-3 text-balance text-2xl font-bold leading-tight tracking-[-0.035em] sm:text-[1.625rem] md:text-[clamp(1.375rem,2.9vw,2rem)]">
+                    Driver questions, answered.
+                  </h3>
+                  <p className="mb-6 mt-2.5 text-pretty text-base leading-7 text-white/75">
+                    Find answers about signing up, reviewing trip offers, getting paid, and contacting driver support.
+                  </p>
+                  <Link
+                    href="/faq/drivers"
+                    className="mt-auto inline-flex min-h-12 items-center gap-3 rounded-full bg-[#96ed08] px-5 py-3 text-[15px] font-bold text-black transition-colors after:absolute after:inset-0 after:z-10 group-hover:bg-[#afff2c] focus-visible:outline-none"
+                  >
+                    View driver FAQs
+                    <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </article>
             </div>
           </div>
