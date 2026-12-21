@@ -821,31 +821,73 @@ export default async function RidePage() {
         {/* WAITLIST */}
         <section
           id="rider-launch-list"
-          className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
+          aria-labelledby="akigo-rider-updates-title"
+          className="scroll-mt-28 border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20"
         >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-10 shadow-[0_22px_80px_rgba(0,0,0,.35)] sm:px-11 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-              <div className="pointer-events-none absolute -left-24 top-1/2 size-64 -translate-y-1/2 rounded-full bg-[#96ed08]/10 blur-[95px]" aria-hidden="true" />
+            <div className="mx-auto grid max-w-2xl items-center gap-7 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-12 xl:gap-16">
+              <div className="min-w-0">
+                <p className="flex items-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-xs">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  Rider launch list
+                </p>
+                <h2
+                  id="akigo-rider-updates-title"
+                  className="font-display mt-4 text-[clamp(1.75rem,8.7vw,3.5rem)] font-extrabold leading-[1.04] tracking-[-0.055em] lg:text-[clamp(2.75rem,4.55vw,3.5rem)]"
+                >
+                  Be among the first <span className="block text-[#96ed08]">to ride with AkiGO.</span>
+                </h2>
+                <p className="mt-4 max-w-[31rem] text-pretty text-base leading-6 text-white/80 sm:text-lg sm:leading-7">
+                  Get email updates about early access and find out when AkiGO rides are available in your area.
+                </p>
+                <Image
+                  src="/images/ride-launch-list/rider-updates.webp"
+                  alt="Two friends check a phone beside an AkiGO car on a palm-lined street."
+                  width={1344}
+                  height={672}
+                  unoptimized
+                  loading="lazy"
+                  className="mt-6 block h-auto w-full rounded-[1.25rem] sm:mt-7 sm:rounded-3xl"
+                />
+              </div>
 
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Be the first to ride
+              <div className="min-w-0 rounded-[1.5rem] border border-white/[0.14] bg-[#0d100c] p-5 sm:rounded-[2rem] sm:p-8 xl:p-9">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.12] pb-5">
+                  <h3 className="font-display text-2xl font-extrabold tracking-[-0.04em] sm:text-[1.65rem]">
+                    Your details
+                  </h3>
+                  <p className="text-sm text-white/75">
+                    <span className="font-bold text-[#96ed08]">*</span> Required
                   </p>
-
-                  <h2 className="font-display mt-3 max-w-md text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
-                    Be among the first to ride with AkiGO.
-                  </h2>
-
-                  <p className="mt-4 max-w-md text-base leading-7 text-white/55">
-                    Join the rider list for early access, launch-market updates,
-                    and availability information.
-                  </p>
-                  <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#96ed08]/20 bg-[#96ed08]/[.065] px-4 py-2 text-xs font-bold text-[#b7f76b]"><span className="size-2 rounded-full bg-[#96ed08]"/> Stay updated as AkiGO expands</div>
                 </div>
 
-                <LaunchListForm source="ride_page" />
+                {/* Keep field labels and spacing specific to this instance of the shared form. */}
+                <div
+                  className="
+                    [&_form>div.absolute:has(>input[name=website])]:invisible
+                    [&_form>.grid]:gap-x-5 [&_form>.grid]:gap-y-5
+                    [&_label>.sr-only]:not-sr-only [&_label>.sr-only]:mb-2 [&_label>.sr-only]:block
+                    [&_label>.sr-only]:text-sm [&_label>.sr-only]:font-bold [&_label>.sr-only]:text-white/90
+                    [&_label:has(>input:required)>.sr-only]:after:text-[#96ed08]
+                    [&_label:has(>input:required)>.sr-only]:after:content-['_*']
+                    [&_label:has(>input:optional)>.sr-only]:after:font-normal
+                    [&_label:has(>input:optional)>.sr-only]:after:text-white/65
+                    [&_label:has(>input:optional)>.sr-only]:after:content-['_(optional)']
+                    [&_label>.sr-only+input]:min-h-[3.25rem] [&_label>.sr-only+input]:bg-[#060706]
+                    [&_label>.sr-only+input]:border-white/40 [&_label>.sr-only+input]:text-base
+                    [&_label>.sr-only+input]:focus:border-[#96ed08] [&_label>.sr-only+input]:focus:ring-[#96ed08]/25
+                    [&_label:has(>.sr-only)>input]:placeholder:opacity-0
+                    [&_label:has(>input[type=checkbox])]:cursor-pointer [&_label:has(>input[type=checkbox])]:border-0
+                    [&_label:has(>input[type=checkbox])]:bg-transparent [&_label:has(>input[type=checkbox])]:p-0
+                    [&_input[type=checkbox]]:mt-0.5 [&_input[type=checkbox]]:size-5
+                    [&_input[type=checkbox]+span]:text-sm [&_input[type=checkbox]+span]:leading-[1.55]
+                    [&_input[type=checkbox]+span]:text-white/75 [&_form_a]:underline [&_form_a]:focus-visible:outline-2 [&_form_a]:focus-visible:outline-offset-2
+                    [&_form_button]:min-h-14 [&_form_button]:rounded-full [&_form_button]:text-base [&_form_button]:motion-reduce:transition-none
+                    [&_form_[aria-live]_p]:text-sm [&_form_[aria-live]_p]:leading-6 [&_form_[aria-live]_p]:break-words
+                  "
+                >
+                  <LaunchListForm source="ride_page" />
+                </div>
               </div>
             </div>
           </div>
