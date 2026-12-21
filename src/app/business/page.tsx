@@ -32,32 +32,44 @@ const industries = [
   {
     icon: UtensilsCrossed,
     title: "Restaurants",
-    text: "Coordinate eligible meal delivery, customer orders, and local fulfillment.",
+    text: "Arrange pickup and delivery for eligible meals as orders come in.",
+    image: "/images/business-solutions/restaurants.webp",
+    alt: "A chef hands a packed meal to a courier at the restaurant counter.",
   },
   {
     icon: Store,
     title: "Retail",
-    text: "Support customer convenience with practical local delivery workflows.",
+    text: "Send online and in-store orders from your shop to nearby customers.",
+    image: "/images/business-solutions/retail.webp",
+    alt: "A boutique owner packs a sweater for a customer.",
   },
   {
     icon: HeartPulse,
     title: "Healthcare",
-    text: "Coordinate approved transportation and delivery needs for local healthcare operations.",
+    text: "Coordinate approved rides and deliveries for your clinic or care team.",
+    image: "/images/business-solutions/healthcare.webp",
+    alt: "A healthcare worker walks with a visitor to a waiting car.",
   },
   {
     icon: Hotel,
     title: "Hospitality",
-    text: "Support guest transportation, local deliveries, and scheduled service needs.",
+    text: "Schedule guest rides and arrange deliveries to and from your hotel.",
+    image: "/images/business-solutions/hospitality.webp",
+    alt: "A hotel attendant helps a guest with her luggage beside an SUV.",
   },
   {
     icon: FileText,
     title: "Professional services",
-    text: "Move approved documents, materials, and time-sensitive local items.",
+    text: "Send approved documents and time-sensitive materials between offices.",
+    image: "/images/business-solutions/professional-services.webp",
+    alt: "An office manager hands a sealed envelope to a courier.",
   },
   {
     icon: Building2,
     title: "Local organizations",
-    text: "Manage recurring and on-demand mobility or delivery activity in one place.",
+    text: "Plan regular supply runs or request a ride for a community event.",
+    image: "/images/business-solutions/local-organizations.webp",
+    alt: "Volunteers unload boxes of school supplies at a community center.",
   },
 ];
 
@@ -233,38 +245,53 @@ export default async function BusinessPage() {
         </section>
 
         {/* INDUSTRIES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          aria-labelledby="business-solutions-heading"
+          className="border-t border-white/[0.06] bg-[#050505] py-10 text-white sm:py-12"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                 Business solutions
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Built for organizations that move locally.
+              <h2
+                id="business-solutions-heading"
+                className="font-display mt-3 text-balance text-[2.125rem] font-extrabold leading-[1.07] tracking-[-0.05em] sm:text-[clamp(2.5rem,4vw,3.25rem)]"
+              >
+                Built for organizations that <span className="text-[#96ed08]">move locally.</span>
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                AkiGO is designed to support practical local mobility,
-                delivery, and logistics needs across different industries.
+              <p className="mx-auto mt-3 max-w-3xl text-balance text-base leading-7 text-white/75 sm:text-lg">
+                See how AkiGO can help your team arrange rides, deliver orders, and move supplies.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {industries.map(({ icon: Icon, title, text }) => (
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {industries.map(({ icon: Icon, image, alt, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
+                  className="min-w-0 overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#101110]"
                 >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={23} />
+                  <div className="relative">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      width={1008}
+                      height={504}
+                      loading="lazy"
+                      unoptimized
+                      className="block h-auto w-full"
+                    />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[15%] bg-[linear-gradient(transparent,#101110)]" />
                   </div>
-
-                  <h3 className="font-display mt-8 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
+                  <div className="px-5 pb-5 pt-4 xl:px-6 xl:pb-6">
+                    <h3 className="font-display flex items-center gap-2.5 text-[1.35rem] font-bold leading-tight tracking-[-0.03em] xl:text-2xl">
+                      <Icon size={22} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-pretty text-base leading-6 text-white/75">{text}</p>
+                  </div>
                 </article>
               ))}
             </div>
