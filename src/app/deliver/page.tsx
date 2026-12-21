@@ -472,33 +472,44 @@ export default async function DeliverPage() {
         </section>
 
         {/* DELIVERY FAQ CTA */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section aria-labelledby="delivery-faq-heading" className="border-t border-white/[0.06] bg-[#050505] py-12 text-white sm:py-16 lg:py-20">
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0b0b0b] px-8 py-10 text-center shadow-[0_0_70px_rgba(150,237,8,0.035)] sm:px-10 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#0a1005_50%,#050505_100%)]" />
-              <div className="pointer-events-none absolute left-1/2 top-[-9rem] size-72 -translate-x-1/2 rounded-full bg-[#96ed08]/[0.08] blur-[120px]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="relative isolate grid items-center overflow-hidden rounded-[1.6rem] border border-[#96ed08]/20 bg-[#0d100b] md:grid-cols-[1.3fr_1fr] lg:rounded-[2rem]">
+              <div className="relative z-10 px-5 pb-8 pt-5 text-center sm:px-9 sm:pb-10 md:py-11 md:pr-0 md:text-left lg:py-14 lg:pl-14 xl:pl-16">
+                <p className="flex items-center justify-center gap-3 text-[0.6875rem] font-extrabold uppercase tracking-[0.18em] text-[#96ed08] sm:text-xs md:justify-start">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
                   Delivery questions
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Find answers before creating a delivery.
+                <h2 id="delivery-faq-heading" className="font-display mt-4 text-balance text-[clamp(2rem,8vw,2.75rem)] font-extrabold leading-[1.06] tracking-[-0.05em] md:text-[clamp(2rem,4.15vw,3.375rem)]">
+                  Know before <span className="whitespace-nowrap text-[#96ed08]">you send.</span>
                 </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Review eligible items, prohibited goods, tracking, scheduling,
-                  failed deliveries, refunds, and delivery-support guidance.
+                <p className="mx-auto mt-4 max-w-[34rem] text-pretty text-base leading-6 text-white/80 md:mx-0 lg:text-lg lg:leading-7">
+                  See what you can and can’t send. Learn how to schedule a pickup, track a package, or get help with a failed delivery or a refund.
                 </p>
-
                 <Link
                   href="/faq/delivery"
-                  className={`${primaryButton} mt-8 inline-flex`}
+                  className={`${primaryButton} mt-6 max-w-full text-center motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:mt-7`}
                 >
                   View Delivery FAQ
-                  <ArrowRight size={18} />
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
                 </Link>
+              </div>
+
+              <div aria-hidden="true" className="relative row-start-1 flex h-full items-center justify-center pt-7 md:col-start-2 md:px-4 md:py-9 lg:pr-10">
+                <div className="pointer-events-none absolute -inset-x-1/4 -inset-y-8 bg-[radial-gradient(ellipse_at_center,rgba(150,237,8,0.17),transparent_68%)]" />
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(200,255,119,0.17)_1px,transparent_1.2px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_72%)]" />
+                <div className="relative w-[75%] max-w-[16rem] sm:max-w-[18rem] md:w-full md:max-w-[24rem] lg:max-w-[26rem]">
+                  <div className="absolute -bottom-1 left-1/4 h-[8%] w-1/2 rounded-[50%] bg-black/70 blur-md" />
+                  <Image
+                    src="/images/delivery-faq/delivery-questions.webp"
+                    alt=""
+                    width={1024}
+                    height={768}
+                    unoptimized
+                    loading="lazy"
+                    className="relative block h-auto w-full"
+                  />
+                </div>
               </div>
             </div>
           </div>
