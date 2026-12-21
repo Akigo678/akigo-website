@@ -246,26 +246,46 @@ const approvalSteps = [
     number: "01",
     title: "Create a driver account",
     text: "Provide accurate contact, identity, and account information.",
+    image: "/images/driver-approval/create-account.webp",
+    alt: "An applicant creates her driver account on a smartphone.",
+    width: 637,
+    height: 393,
   },
   {
     number: "02",
     title: "Submit documents",
     text: "Upload the required driver, vehicle, insurance, and market-specific records.",
+    image: "/images/driver-approval/submit-documents.webp",
+    alt: "A driver photographs a license for upload.",
+    width: 637,
+    height: 393,
   },
   {
     number: "03",
     title: "Complete screening",
     text: "Finish any identity, driving-record, background, inspection, or compliance review.",
+    image: "/images/driver-approval/complete-screening.webp",
+    alt: "An inspector reviews a car in a service bay.",
+    width: 638,
+    height: 393,
   },
   {
     number: "04",
     title: "Receive a decision",
     text: "AkiGO reviews the completed application and communicates approval, additional requirements, or ineligibility.",
+    image: "/images/driver-approval/receive-decision.webp",
+    alt: "An envelope and a notification bell represent a decision on the application.",
+    width: 961,
+    height: 396,
   },
   {
     number: "05",
     title: "Activate when available",
     text: "Approved drivers can go online only after their market, service type, and account access are active.",
+    image: "/images/driver-approval/activate-when-available.webp",
+    alt: "A driver wears a seat belt behind the wheel on a sunny street.",
+    width: 961,
+    height: 396,
   },
 ];
 
@@ -606,34 +626,60 @@ export default function DriverRequirementsPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section
+          aria-labelledby="akigo-driver-approval-title"
+          className="border-t border-white/[0.06] bg-[#050505] py-14 text-white sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
                 Approval process
               </p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                From application to activation
+              <h2
+                id="akigo-driver-approval-title"
+                className="font-display mt-4 text-[clamp(1.875rem,5vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.05em] text-balance"
+              >
+                From application <span className="text-[#96ed08]">to activation</span>
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+            <ol
+              role="list"
+              className="mx-auto mt-8 grid max-w-lg gap-5 sm:mt-10 sm:max-w-none sm:grid-cols-2 lg:grid-cols-6"
+            >
               {approvalSteps.map((step) => (
-                <article
+                <li
                   key={step.number}
-                  className="relative rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
+                  className="min-w-0 sm:last:col-span-2 lg:col-span-2 lg:nth-4:col-span-3 [&:nth-child(3)_img]:object-[50%_18%] sm:last:[&_img]:aspect-[5/2] lg:last:[&_img]:aspect-auto lg:last:col-span-3"
                 >
-                  <span className="font-display text-5xl font-extrabold text-white/[0.06]">
-                    {step.number}
-                  </span>
-                  <div className="mt-[-0.5rem] h-1 w-14 rounded-full bg-[#96ed08]" />
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 leading-7 text-white/50">{step.text}</p>
-                </article>
+                  <article className="h-full overflow-hidden rounded-[1.4rem] border border-white/[0.12] bg-[#0e100f]">
+                    <Image
+                      src={step.image}
+                      alt={step.alt}
+                      width={step.width}
+                      height={step.height}
+                      loading="lazy"
+                      unoptimized
+                      className="block aspect-[16/9] h-auto w-full object-cover lg:aspect-auto lg:h-[clamp(10.75rem,16vw,12.5rem)]"
+                    />
+                    <div className="px-4 pt-5 pb-6 min-[23rem]:px-5 sm:px-4 md:px-5 xl:px-6">
+                      <div className="flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="font-display shrink-0 border-r border-white/20 pr-3 text-lg leading-none font-bold text-[#96ed08] tabular-nums"
+                        >
+                          {step.number}
+                        </span>
+                        <h3 className="font-display text-lg leading-tight font-bold tracking-[-0.035em] min-[23rem]:text-xl sm:text-lg md:text-xl xl:text-[1.375rem]">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-3 text-base leading-6 text-pretty text-white/75">{step.text}</p>
+                    </div>
+                  </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
