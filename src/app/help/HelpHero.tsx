@@ -1,20 +1,28 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowRight, Building2, CarFront, CreditCard, Headphones, PackageCheck, Search, ShieldCheck, UserCheck, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { AlertTriangle, ArrowRight, Headphones, Search, X } from "lucide-react";
 
 const topics = [
-  { title: "Rides", description: "Bookings, pickups, cancellations and refunds", href: "#rider-help", icon: CarFront, words: "rider trip ride booking cancel pickup refund" },
-  { title: "Driving", description: "Applications, trips, earnings and payouts", href: "#driver-help", icon: UserCheck, words: "driver onboarding vehicle documents earnings payout" },
-  { title: "Deliveries", description: "Pickup, tracking, drop-off and missing items", href: "#delivery-help", icon: PackageCheck, words: "courier package food restaurant delivery missing" },
-  { title: "Business", description: "Merchant accounts, orders and partnerships", href: "#business-help", icon: Building2, words: "merchant restaurant business partner order" },
-  { title: "Payments", description: "Cards, wallets, charges and refunds", href: "#payments-help", icon: CreditCard, words: "charge billing payment money wallet refund" },
-  { title: "Safety", description: "Emergency guidance and reporting concerns", href: "#safety-help", icon: ShieldCheck, words: "security concern incident emergency report" },
+  { title: "Rides", description: "Bookings, pickups, cancellations and refunds", href: "#rider-help", image: "/images/help-topics/rides.webp", words: "rider trip ride booking cancel pickup refund" },
+  { title: "Driving", description: "Applications, trips, earnings and payouts", href: "#driver-help", image: "/images/help-topics/driving.webp", words: "driver onboarding vehicle documents earnings payout" },
+  { title: "Deliveries", description: "Pickup, tracking, drop-off and missing items", href: "#delivery-help", image: "/images/help-topics/deliveries.webp", words: "courier package food restaurant delivery missing" },
+  { title: "Business", description: "Merchant accounts, orders and partnerships", href: "#business-help", image: "/images/help-topics/business.webp", words: "merchant restaurant business partner order" },
+  { title: "Payments", description: "Cards, wallets, charges and refunds", href: "#payments-help", image: "/images/help-topics/payments.webp", words: "charge billing payment money wallet refund" },
+  { title: "Safety", description: "Emergency guidance and reporting concerns", href: "#safety-help", image: "/images/help-topics/safety.webp", words: "security concern incident emergency report" },
 ];
 
 export default function HelpHero() {
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  function clearSearch() {
+    setQuery("");
+    searchInput.current?.focus();
+  }
+
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase();
     if (!search) return topics;
@@ -52,34 +60,85 @@ export default function HelpHero() {
           <p className="mt-7 flex items-center gap-2 text-sm text-white/45"><Headphones size={17} className="text-[#96ed08]" /> Support for riders, drivers, couriers and businesses</p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[1050px] rounded-[2rem] border border-white/15 bg-[#0d100b]/95 p-5 shadow-[0_25px_100px_rgba(0,0,0,.5)] sm:p-8">
-          <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[#96ed08]/10 blur-[85px]" />
-          <div className="relative">
-            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#96ed08]">How can we help?</p>
-            <h2 className="font-display mt-2 text-2xl font-bold tracking-[-.04em] text-white sm:text-3xl">Find your answer</h2>
-            <label htmlFor="akigo-help-search" className="sr-only">Search support topics</label>
-            <div className="mt-6 flex h-16 items-center gap-3 rounded-2xl border border-white/20 bg-black/65 px-5 focus-within:border-[#96ed08]">
-              <Search size={21} className="shrink-0 text-[#96ed08]" />
-              <input id="akigo-help-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search rides, refunds, deliveries..." className="min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/40" />
-              {query && <button type="button" onClick={() => setQuery("")} className="rounded-full p-1 text-white/60 hover:text-white" aria-label="Clear search"><X size={18} /></button>}
+        <div aria-labelledby="akigo-topic-title" role="region" className="min-w-0">
+          <div className="grid items-center gap-6 md:grid-cols-2 md:gap-8">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">
+                <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                How can we help?
+              </p>
+              <h2 id="akigo-topic-title" className="font-display mt-3 text-[clamp(2rem,4.3vw,3.25rem)] font-bold leading-[1.04] tracking-[-.055em] text-white">
+                Find your <span className="text-[#96ed08]">answer</span>
+              </h2>
             </div>
-            <div className="mt-6 flex items-center justify-between gap-3">
-              <p className="text-sm font-bold text-white/80">{query ? "Matching support topics" : "Browse by topic"}</p>
-              <span className="text-xs text-white/40">{filtered.length} {filtered.length === 1 ? "topic" : "topics"}</span>
+            <div className="flex min-h-14 min-w-0 items-center gap-3 rounded-full border border-white/25 bg-[#101310] pl-4 pr-2 focus-within:border-[#96ed08] focus-within:ring-2 focus-within:ring-[#96ed08]/20 sm:min-h-16 sm:pl-6">
+              <label htmlFor="akigo-help-search" className="sr-only">Search support topics</label>
+              <Search aria-hidden="true" size={22} className="shrink-0 text-[#96ed08]" />
+              <input
+                ref={searchInput}
+                id="akigo-help-search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && !event.nativeEvent.isComposing) clearSearch();
+                }}
+                placeholder="Search rides, refunds, deliveries…"
+                className="min-w-0 flex-1 bg-transparent py-3 text-base text-white caret-[#96ed08] outline-none placeholder:text-white/60 max-[360px]:placeholder:text-sm"
+              />
+              {query && (
+                <button type="button" onClick={clearSearch} aria-label="Clear search" className="grid size-11 shrink-0 place-items-center rounded-full text-white/80 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#96ed08]">
+                  <X aria-hidden="true" size={20} />
+                </button>
+              )}
             </div>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {filtered.map(({ title, description, href, icon: Icon }) => (
-                <a key={title} href={href} className="group flex min-h-[104px] items-start gap-3 rounded-2xl border border-white/10 bg-black/50 p-4 transition hover:border-[#96ed08]/55 hover:bg-[#96ed08]/[.055]">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]"><Icon size={21} /></span>
-                  <span className="min-w-0"><span className="flex items-center gap-1 text-base font-bold text-white">{title}<ArrowRight size={14} className="text-[#96ed08] opacity-0 transition group-hover:opacity-100" /></span><span className="mt-1 block text-xs leading-5 text-white/55">{description}</span></span>
+          </div>
+
+          <div className="mb-4 mt-8 flex items-center justify-between gap-4 sm:mt-10">
+            <h3 className="text-base font-bold text-white sm:text-lg">{query.trim() ? "Matching support topics" : "Browse by topic"}</h3>
+            <span role="status" aria-atomic="true" className="shrink-0 text-sm font-medium text-white/65">
+              {filtered.length} {filtered.length === 1 ? "topic" : "topics"}
+            </span>
+          </div>
+
+          {filtered.length ? (
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              {filtered.map(({ title, description, href, image }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="group grid min-w-0 grid-cols-[32%_1fr] overflow-hidden rounded-2xl border border-white/15 bg-[#101310] transition-colors hover:border-[#96ed08]/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:flex sm:flex-col sm:rounded-[1.4rem]"
+                >
+                  <span className="relative block min-h-28 overflow-hidden bg-[#1b211b] sm:aspect-[768/378] sm:w-full">
+                    <Image
+                      src={image}
+                      alt=""
+                      width={768}
+                      height={378}
+                      unoptimized
+                      loading="lazy"
+                      className="absolute inset-0 size-full object-cover object-[28%_center] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.035]"
+                    />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col justify-center p-3.5 min-[400px]:p-4 sm:justify-start sm:px-5 sm:pb-5 sm:pt-4">
+                    <span className="flex items-center justify-between gap-2 text-lg font-bold tracking-[-.025em] text-white sm:text-xl">
+                      {title}
+                      <ArrowRight aria-hidden="true" size={20} className="shrink-0 text-[#96ed08] motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                    </span>
+                    <span className="mt-1 block text-sm leading-5 text-white/70 sm:text-[.9375rem] sm:leading-[1.45]">{description}</span>
+                  </span>
                 </a>
               ))}
             </div>
-            {filtered.length === 0 && <p role="status" className="mt-4 rounded-xl border border-white/10 p-5 text-sm leading-6 text-white/65">No matching category yet. Try “ride,” “payment,” or “delivery,” or contact support below.</p>}
-            <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[.055] p-4">
-              <AlertTriangle size={18} className="mt-0.5 shrink-0 text-[#96ed08]" />
-              <p className="text-xs leading-6 text-white/65">In immediate danger, contact local emergency services. AkiGO support is not an emergency-response service.</p>
-            </div>
+          ) : (
+            <p className="rounded-2xl border border-white/15 bg-[#101310] p-6 text-base leading-7 text-white/80">
+              No matching topics. Try “ride,” “payment,” or “delivery,” or{" "}
+              <a href="#support-request" className="font-bold text-[#96ed08] underline underline-offset-4">contact support</a>.
+            </p>
+          )}
+
+          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[.055] p-4 sm:px-5">
+            <AlertTriangle aria-hidden="true" size={19} className="mt-0.5 shrink-0 text-[#96ed08]" />
+            <p className="text-sm leading-6 text-white/80">In immediate danger, contact local emergency services. AkiGO support is not an emergency-response service.</p>
           </div>
         </div>
       </div>
