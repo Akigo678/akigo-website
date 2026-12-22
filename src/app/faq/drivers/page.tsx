@@ -1,586 +1,442 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
-  BadgeCheck,
-  Banknote,
-  BellRing,
-  CarFront,
-  CircleHelp,
-  Clock3,
-  FileCheck2,
-  Headphones,
-  MapPinned,
-  Navigation,
-  ShieldCheck,
-  Smartphone,
-  WalletCards,
-  Zap,
+  ArrowDown, ArrowRight, ArrowUp, BadgeCheck, Banknote, BellRing, ChevronRight, CircleHelp, ClipboardCheck, Headphones, Link2,
+  Minus, Plus, Power, Printer, Search, ShieldCheck, Smartphone, WalletCards, X,
 } from "lucide-react";
+import { MarketingLayout } from "@/components/marketing";
+import DriverFaq from "./DriverFaq";
+import "./driver-faq.css";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+const hero = "/images/faq/akigo-driver-faq-hero.png";
+const title = "Driver FAQ";
+const description = "Get help with AkiGO driver registration, application reviews, going online, trip offers, earnings, payouts, safety and driver support.";
 
 export const metadata: Metadata = {
-  title: "Driver FAQ | AkiGO Help",
-  description:
-    "Find answers about driver registration, approval, going online, trip offers, earnings, payouts, safety, and support with AkiGO.",
-  alternates: {
-    canonical: "/faq/drivers",
-  },
+  title, description,
+  alternates: { canonical: "/faq/drivers" },
   openGraph: {
-    title: "AkiGO Driver FAQ",
-    description:
-      "Answers for drivers about registration, approval, trip offers, earnings, payouts, safety, and support.",
-    url: "/faq/drivers",
-    siteName: "AkiGO",
-    type: "website",
-    images: [
-      {
-        url: "/images/faq/akigo-driver-faq-hero.png",
-        alt: "AkiGO driver frequently asked questions",
-      },
-    ],
+    title: "AkiGO Driver FAQ", description, url: "/faq/drivers", siteName: "AkiGO", type: "website",
+    images: [{ url: hero, alt: "An AkiGO driver beside a parked SUV in Orlando" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "AkiGO Driver FAQ",
-    description:
-      "Answers for drivers about registration, approval, trip offers, earnings, payouts, safety, and support.",
-    images: ["/images/faq/akigo-driver-faq-hero.png"],
-  },
+  twitter: { card: "summary_large_image", title: "AkiGO Driver FAQ", description, images: [hero] },
 };
 
-const categories = [
+const actions = {
+  app: { text: "Get the AkiGO Driver app", url: "/download#driver" },
+  guide: { text: "Explore driving with AkiGO", url: "/drive" },
+  requirements: { text: "View driver requirements", url: "/driver-requirements" },
+  markets: { text: "Check launch markets", url: "/launch-markets" },
+  contact: { text: "Open the contact form", url: "/contact#contact-form" },
+  help: { text: "Get help with your driver account", url: "/help#driver-help" },
+  report: { text: "Report a non-emergency concern", url: "/contact?inquiry=safety#contact-form" },
+  safety: { text: "Visit the Safety Center", url: "/safety-center" },
+};
+
+type Topic = {
+  id: string;
+  name: string;
+  icon: typeof Smartphone;
+  summary: string;
+  title: string;
+  items: { slug: string; question: string; answer: string; action?: { text: string; url: string } }[];
+};
+
+const topics: Topic[] = [
   {
-    id: "registration",
-    icon: Smartphone,
-    title: "Registration",
-    text: "Creating an account and submitting driver information.",
+    id: "registration", name: "Registration", icon: Smartphone,
+    summary: "Sign up and prepare your documents", title: "Starting your application",
+    items: [
+      {
+        slug: "start", question: "How do I register to drive with AkiGO?",
+        answer: "Get the AkiGO Driver app and create an account. Use your own name and contact details, select your market and follow the steps to submit your information.",
+        action: actions.app,
+      },
+      {
+        slug: "info", question: "What information do I need to provide?",
+        answer: "Have your contact information, driver’s license, vehicle details, registration and proof of insurance ready. You may also need to verify your identity or provide additional records for your area.",
+        action: actions.requirements,
+      },
+      {
+        slug: "market", question: "Can I register before AkiGO launches in my market?",
+        answer: "If AkiGO is collecting interest in your city, you can sign up for updates before applications open. Joining the list doesn’t guarantee approval or a launch date.",
+        action: actions.markets,
+      },
+      {
+        slug: "documents", question: "Can I use someone else’s documents or vehicle information?",
+        answer: "No. Use your own identity and license details. Submit clear, current documents for the vehicle you plan to drive. The information must match your application and meet local requirements.",
+      },
+      {
+        slug: "requirements", question: "Where can I review driver requirements?",
+        answer: "The Driver Requirements page covers eligibility, vehicle standards, documents and screening. Check the requirements for your area and the service you want to provide.",
+        action: actions.requirements,
+      },
+    ],
   },
   {
-    id: "approval",
-    icon: BadgeCheck,
-    title: "Approval",
-    text: "Documents, screening, review, and account activation.",
+    id: "approval", name: "Approval", icon: BadgeCheck,
+    summary: "Review steps and application status", title: "How application review works",
+    items: [
+      {
+        slug: "review", question: "What happens after I submit my application?",
+        answer: "AkiGO checks your identity, license, vehicle and insurance details. Depending on your market, you may need to complete further screening or clarify information in your application.",
+        action: actions.requirements,
+      },
+      {
+        slug: "time", question: "How long does approval take?",
+        answer: "Review times vary. A missing document, a screening check or a high number of applications can extend the wait. Check your account for requests for more information.",
+      },
+      {
+        slug: "eligibility", question: "Does meeting the requirements guarantee approval?",
+        answer: "No. AkiGO makes a decision after reviewing your application, screening results, account status and the requirements for your market.",
+      },
+      {
+        slug: "pending", question: "Why is my application still pending?",
+        answer: "Check your application for missing, expired or blurry documents. Make sure names and vehicle details match. If everything looks right, screening may still be underway or applications may be on hold in your market. Choose Driver support on the contact form if you need an update.",
+        action: actions.contact,
+      },
+      {
+        slug: "recheck", question: "Can my approval be reviewed again later?",
+        answer: "Yes. AkiGO may review your eligibility again when documents expire, account details change, a safety concern comes up or local requirements change.",
+      },
+    ],
   },
   {
-    id: "going-online",
-    icon: Zap,
-    title: "Going online",
-    text: "Availability, account readiness, and receiving opportunities.",
+    id: "going-online", name: "Going online", icon: Power,
+    summary: "Account status and connection issues", title: "Getting online",
+    items: [
+      {
+        slug: "ready", question: "When can I go online?",
+        answer: "You can go online once your account is approved, your documents are current and your market is active. You also need approval for the service you plan to offer.",
+        action: actions.markets,
+      },
+      {
+        slug: "blocked", question: "Why can’t I go online?",
+        answer: "Check for a pending review, an expired document, an account restriction or a trip still in progress. Confirm you’re in an approved area and that your phone has internet and location access. If you’re still unable to go online, choose Driver support on the contact form and include the exact message you see.",
+        action: actions.contact,
+      },
+      {
+        slug: "schedule", question: "Can I choose when I drive?",
+        answer: "You can generally choose when to go online. Your account needs to remain eligible, and any local operating restrictions still apply.",
+      },
+      {
+        slug: "area", question: "Can I go online in another city or state?",
+        answer: "Check before you drive in a new area. Approval in one city or state doesn’t automatically carry over. Another market may require different insurance, permits or vehicle documents.",
+        action: actions.markets,
+      },
+      {
+        slug: "connection", question: "What happens if I lose internet or location access?",
+        answer: "The app may pause trip updates or stop showing offers. Once you’re safely parked, check your network connection and the app’s location permission. Reopen the app and check your trip or online status.",
+        action: actions.help,
+      },
+    ],
   },
   {
-    id: "trip-offers",
-    icon: BellRing,
-    title: "Trip offers",
-    text: "Offer details, accepting, declining, and expiration.",
+    id: "trip-offers", name: "Trip offers", icon: BellRing,
+    summary: "Review, accept or decline a request", title: "Responding to trip offers",
+    items: [
+      {
+        slug: "details", question: "How do trip offers work?",
+        answer: "When you receive an offer, review the pickup, destination, route, driver pay and any timing details shown. Respond before the offer expires.",
+        action: actions.guide,
+      },
+      {
+        slug: "match", question: "Do all online drivers receive every offer?",
+        answer: "No. Offers depend on factors such as your location, availability, approved services and vehicle type. The rider’s needs and local dispatch rules also affect which drivers receive a request.",
+      },
+      {
+        slug: "decline", question: "Can I decline a trip offer?",
+        answer: "You can generally accept or decline an offer within the time shown. AkiGO’s driver standards and account policies still apply to repeated declines.",
+      },
+      {
+        slug: "expired", question: "What happens if the offer expires?",
+        answer: "Once the timer runs out, you can no longer accept that offer. AkiGO may send it to another driver, put it back in the queue or cancel it.",
+      },
+      {
+        slug: "duplicate", question: "Can I accept the same trip twice?",
+        answer: "No. A trip has one confirmed assignment. If you’re unsure whether your response went through, check your active trip in the app before trying again.",
+      },
+      {
+        slug: "disappeared", question: "Why did a trip disappear?",
+        answer: "The offer may have expired, the rider may have canceled or another driver may have received the assignment. Check whether you’re still online and connected. If a confirmed trip is missing, contact Driver support.",
+        action: actions.help,
+      },
+    ],
   },
   {
-    id: "earnings",
-    icon: WalletCards,
-    title: "Earnings",
-    text: "Driver pay, completed trips, incentives, and adjustments.",
+    id: "earnings", name: "Earnings", icon: WalletCards,
+    summary: "Pay details and completed trips", title: "Understanding your earnings",
+    items: [
+      {
+        slug: "details", question: "What earnings information will I see?",
+        answer: "Look for your driver pay, completed trips, incentives, adjustments and payout activity in the app. Driver pay is the amount for your work. The fare a rider pays can be different.",
+      },
+      {
+        slug: "offer", question: "Will I see driver pay before accepting?",
+        answer: "Yes. Eligible trip offers show driver pay before you accept. Review the amount along with the pickup and destination.",
+        action: actions.guide,
+      },
+      {
+        slug: "posted", question: "When is trip pay added to earnings?",
+        answer: "Trip pay generally appears after you complete an eligible ride or delivery and any required payment checks or reviews finish. A payout to your bank or card is a separate step.",
+      },
+      {
+        slug: "adjustment", question: "Why was my final pay adjusted?",
+        answer: "Your final pay can change after a route change, approved waiting time, a cancellation, an incentive or a correction. For a review, choose Driver support on the contact form and include the trip reference and the amount you expected.",
+        action: actions.contact,
+      },
+      {
+        slug: "history", question: "Where can I review completed trips?",
+        answer: "Open Trips in the Driver app to look for a completed trip. Check Earnings or Wallet for the related pay and any adjustments, where available.",
+      },
+    ],
   },
   {
-    id: "payouts",
-    icon: Banknote,
-    title: "Payouts",
-    text: "Payout methods, timing, status, and failed transfers.",
+    id: "payouts", name: "Payouts", icon: Banknote,
+    summary: "Bank transfers, timing and delays", title: "Tracking your payouts",
+    items: [
+      {
+        slug: "methods", question: "What payout methods may be available?",
+        answer: "You may be able to receive payouts in an eligible bank account or use a supported debit card for faster transfers. Check the payout options available to you in the Driver app.",
+      },
+      {
+        slug: "time", question: "How long do payouts take?",
+        answer: "Timing depends on the method you choose, verification and your bank’s processing schedule. Weekends, holidays and additional reviews can delay a transfer.",
+      },
+      {
+        slug: "pending", question: "Why is my payout pending?",
+        answer: "A pending payout may still be processing or waiting for your bank to complete the transfer. Check for requests to verify your account or update your payout method.",
+      },
+      {
+        slug: "failed", question: "Why did my payout fail?",
+        answer: "A bank or card provider may reject the transfer if the details are incorrect or the account is unsupported. Verification, balance limits or a temporary processing issue can also cause a failure. Review your payout method in the app. If the problem continues, choose Driver support on the contact form.",
+        action: actions.contact,
+      },
+      {
+        slug: "instant", question: "Can I cash out instantly?",
+        answer: "Faster cash out may be available if your account, market, debit card and balance qualify. Check the app for availability and review any fees and limits before you confirm.",
+      },
+      {
+        slug: "missing", question: "What should I do if a payout is missing?",
+        answer: "Check the payout status, processing date and destination in the app, then compare them with your bank activity. If the payout is still missing, choose Driver support on the contact form. Include the payout reference, date and amount. Keep full bank and card numbers private.",
+        action: actions.contact,
+      },
+    ],
   },
   {
-    id: "safety",
-    icon: ShieldCheck,
-    title: "Safety",
-    text: "Incident reporting, emergency guidance, and trip safety.",
+    id: "safety", name: "Safety", icon: ShieldCheck,
+    summary: "Report a concern or a lost item", title: "Safety on the road",
+    items: [
+      {
+        slug: "emergency", question: "What should I do in an emergency?",
+        answer: "If anyone is in immediate danger, call local emergency services right away. In the U.S., call 911. Once you’re safe, report the incident to AkiGO.",
+        action: actions.safety,
+      },
+      {
+        slug: "report", question: "How do I report a rider or trip concern?",
+        answer: "For a non-emergency, use the app’s safety or support tools when available, or select Safety support on the contact form. Give the trip reference, time, location and a brief account of what happened.",
+        action: actions.report,
+      },
+      {
+        slug: "unsafe", question: "Can I end or refuse an unsafe trip?",
+        answer: "Put your safety first. If you feel unsafe, decline the request or stop in a safe place as soon as you can. Follow local law and use the app’s cancellation or trip support options when safe. Call emergency services if there’s immediate danger.",
+        action: actions.safety,
+      },
+      {
+        slug: "tools", question: "What safety tools may be available?",
+        answer: "Depending on your market and app version, you may see trip sharing, trusted contacts, rider messaging, emergency tools or options to report an unsafe pickup or incident.",
+        action: actions.safety,
+      },
+      {
+        slug: "lost-item", question: "How should I handle a lost item?",
+        answer: "Use the lost item option in the app if available, or choose Driver support on the contact form. Provide the trip reference and a description of the item. Follow the return instructions and keep your personal contact details private.",
+        action: actions.contact,
+      },
+    ],
   },
   {
-    id: "support",
-    icon: Headphones,
-    title: "Support",
-    text: "Account, trip, document, earnings, payout, and safety help.",
+    id: "support", name: "Support", icon: Headphones,
+    summary: "Sign-in help and document updates", title: "Help with your driver account",
+    items: [
+      {
+        slug: "contact", question: "How do I contact driver support?",
+        answer: "Use in-app support when available, or open the AkiGO contact form and choose Driver support for account, trip, document, earnings or payout questions. Choose Safety support for a non-emergency safety concern.",
+        action: actions.contact,
+      },
+      {
+        slug: "details", question: "What information should I include?",
+        answer: "Include the email linked to your driver account, what happened, the approximate date and time, and any trip or payout reference. Remove sensitive information from screenshots. Never send passwords, verification codes, full card numbers or bank account details.",
+      },
+      {
+        slug: "expired", question: "How do I update an expired document?",
+        answer: "Open the documents section of your Driver account and upload a clear copy of the current document. Your account may stay restricted while AkiGO reviews the replacement.",
+        action: actions.requirements,
+      },
+      {
+        slug: "sign-in", question: "What if I cannot sign in?",
+        answer: "Choose Driver support on the contact form. Include the email or phone number on your existing account and explain where sign-in failed. Keep passwords and verification codes private. Avoid creating a second account.",
+        action: actions.contact,
+      },
+      {
+        slug: "hours", question: "Is support available 24/7?",
+        answer: "Support hours and response times vary. Check the app or Help Center for available options. If anyone is in immediate danger, call local emergency services right away.",
+        action: actions.help,
+      },
+    ],
   },
 ];
 
-const faqSections = [
-  {
-    id: "registration",
-    eyebrow: "Registration",
-    title: "Creating and preparing your driver account",
-    icon: Smartphone,
-    items: [
-      {
-        question: "How do I register to drive with AkiGO?",
-        answer:
-          "Start from the AkiGO Driver page or driver experience, create an account, provide accurate identity and contact information, and complete the required onboarding steps for your selected market.",
-      },
-      {
-        question: "What information do I need to provide?",
-        answer:
-          "Driver onboarding may require identity details, contact information, driver-license information, vehicle details, insurance, registration, profile verification, and market-specific records.",
-      },
-      {
-        question: "Can I register before AkiGO launches in my market?",
-        answer:
-          "AkiGO may collect driver interest before onboarding opens. Registering interest does not guarantee approval, activation, or a launch date.",
-      },
-      {
-        question: "Can I use someone else’s documents or vehicle information?",
-        answer:
-          "No. Information and documents must be accurate, current, readable, and associated with the applicant or eligible vehicle as required.",
-      },
-      {
-        question: "Where can I review driver requirements?",
-        answer:
-          "Visit the Driver Requirements page for general eligibility, vehicle, document, screening, and market-dependent information.",
-      },
-    ],
-  },
-  {
-    id: "approval",
-    eyebrow: "Approval",
-    title: "Documents, screening, and activation",
-    icon: BadgeCheck,
-    items: [
-      {
-        question: "What happens after I submit my application?",
-        answer:
-          "AkiGO reviews the submitted account, identity, license, vehicle, insurance, and other required information. Additional screening or clarification may be requested.",
-      },
-      {
-        question: "How long does approval take?",
-        answer:
-          "Review time can vary based on document completeness, screening providers, market requirements, applicant volume, and whether additional information is needed.",
-      },
-      {
-        question: "Does meeting the requirements guarantee approval?",
-        answer:
-          "No. Meeting general requirements does not guarantee approval. Final eligibility depends on completed review, applicable standards, market access, and account status.",
-      },
-      {
-        question: "Why is my application still pending?",
-        answer:
-          "An application may remain pending because a document is missing, expired, unreadable, under review, inconsistent with other information, or because market onboarding is not yet active.",
-      },
-      {
-        question: "Can my approval be reviewed again later?",
-        answer:
-          "Yes. AkiGO may review eligibility again when documents expire, account information changes, safety concerns arise, or market requirements are updated.",
-      },
-    ],
-  },
-  {
-    id: "going-online",
-    eyebrow: "Going online",
-    title: "Availability and driver status",
-    icon: Zap,
-    items: [
-      {
-        question: "When can I go online?",
-        answer:
-          "A driver can go online only after the account is approved, required documents are current, the selected market is active, and the driver is eligible for the available service type.",
-      },
-      {
-        question: "Why can’t I go online?",
-        answer:
-          "Possible reasons include pending approval, expired documents, an account restriction, an active trip, unsupported market access, connectivity issues, or a temporary system problem.",
-      },
-      {
-        question: "Can I choose when I drive?",
-        answer:
-          "The driver experience is designed to let eligible drivers control when they go online, subject to market access, account status, and operational restrictions.",
-      },
-      {
-        question: "Can I go online in another city or state?",
-        answer:
-          "Market access may depend on local requirements, approved documents, vehicle eligibility, insurance, permits, and account configuration. Approval in one market does not automatically authorize another.",
-      },
-      {
-        question: "What happens if I lose internet or location access?",
-        answer:
-          "The driver experience may show a connection warning, pause updates, or prevent online activity until reliable network and location access are restored.",
-      },
-    ],
-  },
-  {
-    id: "trip-offers",
-    eyebrow: "Trip offers",
-    title: "Receiving, reviewing, and responding to offers",
-    icon: BellRing,
-    items: [
-      {
-        question: "How do trip offers work?",
-        answer:
-          "When an eligible trip is assigned or offered, the driver experience is designed to show the available pickup, destination, route, driver-pay, timing, and request details before acceptance.",
-      },
-      {
-        question: "Do all online drivers receive every offer?",
-        answer:
-          "No. Offers may depend on admin dispatch, distance, service eligibility, vehicle type, rider requirements, driver status, market rules, and other operational criteria.",
-      },
-      {
-        question: "Can I decline a trip offer?",
-        answer:
-          "Eligible offers can generally be accepted or declined within the time shown. Repeated behavior may still be subject to applicable driver standards and account policy.",
-      },
-      {
-        question: "What happens if the offer expires?",
-        answer:
-          "An expired offer is no longer available to accept. It may be reassigned, cancelled, or returned to dispatch depending on the trip workflow.",
-      },
-      {
-        question: "Can I accept the same trip twice?",
-        answer:
-          "No. The platform should protect against duplicate acceptance and confirm only one eligible assignment.",
-      },
-      {
-        question: "Why did a trip disappear?",
-        answer:
-          "A trip may disappear because it expired, was reassigned, was cancelled, no longer matched eligibility, or the account lost online or connection status.",
-      },
-    ],
-  },
-  {
-    id: "earnings",
-    eyebrow: "Earnings",
-    title: "Driver pay and completed-trip activity",
-    icon: WalletCards,
-    items: [
-      {
-        question: "What earnings information will I see?",
-        answer:
-          "The driver experience is designed to show driver pay, completed-trip activity, incentives, adjustments, and payout progress without displaying rider fare, platform margin, or internal commission information.",
-      },
-      {
-        question: "Will I see driver pay before accepting?",
-        answer:
-          "AkiGO is designed to present driver-pay information with eligible trip offers before acceptance.",
-      },
-      {
-        question: "When is trip pay added to earnings?",
-        answer:
-          "Driver pay is generally recorded after the trip or delivery reaches an eligible completed state and required payment or review steps are satisfied.",
-      },
-      {
-        question: "Why was my final pay adjusted?",
-        answer:
-          "Adjustments may result from approved waiting time, cancellation handling, incentives, route changes, corrections, disputes, or other trip-specific review.",
-      },
-      {
-        question: "Where can I review completed trips?",
-        answer:
-          "Completed-trip and earnings activity should appear in the driver earnings, trip history, or wallet sections when available.",
-      },
-    ],
-  },
-  {
-    id: "payouts",
-    eyebrow: "Payouts",
-    title: "Receiving your eligible driver balance",
-    icon: Banknote,
-    items: [
-      {
-        question: "What payout methods may be available?",
-        answer:
-          "Supported methods may include an eligible bank account and an eligible debit card for faster payout where available.",
-      },
-      {
-        question: "How long do payouts take?",
-        answer:
-          "Timing depends on the payout method, account verification, banking network, processing schedule, weekends, holidays, reviews, and provider availability.",
-      },
-      {
-        question: "Why is my payout pending?",
-        answer:
-          "A payout may remain pending because it is processing, under review, waiting for bank settlement, affected by a weekend or holiday, or blocked by an account or payment-method issue.",
-      },
-      {
-        question: "Why did my payout fail?",
-        answer:
-          "A payout can fail because of invalid bank or debit-card information, an unsupported account, provider rejection, verification issues, balance restrictions, or a temporary processing problem.",
-      },
-      {
-        question: "Can I cash out instantly?",
-        answer:
-          "Instant or faster payout may be available only for eligible drivers, supported debit cards, qualifying balances, and active markets. Fees or limits may apply where disclosed.",
-      },
-      {
-        question: "What should I do if a payout is missing?",
-        answer:
-          "Check the payout status, payment method, account details, processing date, and bank activity. Contact driver support with the payout reference if additional review is needed.",
-      },
-    ],
-  },
-  {
-    id: "safety",
-    eyebrow: "Safety",
-    title: "Safety tools and incident reporting",
-    icon: ShieldCheck,
-    items: [
-      {
-        question: "What should I do in an emergency?",
-        answer:
-          "Call local emergency services immediately when there is immediate danger. Use AkiGO safety or support tools afterward when it is safe to do so.",
-      },
-      {
-        question: "How do I report a rider or trip concern?",
-        answer:
-          "Use the in-app safety or support workflow and include accurate trip details, messages, photos, and any other relevant information.",
-      },
-      {
-        question: "Can I end or refuse an unsafe trip?",
-        answer:
-          "Drivers should prioritize immediate safety and follow applicable law and AkiGO safety guidance. Use the appropriate trip, cancellation, or support workflow and move to a safe location when possible.",
-      },
-      {
-        question: "What safety tools may be available?",
-        answer:
-          "Available tools may include trip sharing, emergency workflows, rider communication, incident reporting, unsafe-pickup reporting, trusted contacts, and support access.",
-      },
-      {
-        question: "How should I handle a lost item?",
-        answer:
-          "Use the approved lost-item or support workflow. Do not share unnecessary personal contact information or arrange unsafe handoffs.",
-      },
-    ],
-  },
-  {
-    id: "support",
-    eyebrow: "Support",
-    title: "Getting help with your driver account",
-    icon: Headphones,
-    items: [
-      {
-        question: "How do I contact driver support?",
-        answer:
-          "Use the Help Center, Contact page, or in-app driver support workflow when available. Choose the category that best matches the account, trip, document, earnings, payout, or safety issue.",
-      },
-      {
-        question: "What information should I include?",
-        answer:
-          "Include the driver account email, relevant trip or payout reference, date, approximate time, screenshots where appropriate, and a clear description of the problem. Do not send passwords or complete payment-card numbers.",
-      },
-      {
-        question: "How do I update an expired document?",
-        answer:
-          "Use the driver document or account workflow to upload the current replacement. The account may remain restricted until the document is reviewed and accepted.",
-      },
-      {
-        question: "What if I cannot sign in?",
-        answer:
-          "Use the account-support workflow and provide the email or phone number associated with the driver account. Do not create duplicate accounts to work around an access problem.",
-      },
-      {
-        question: "Is support available 24/7?",
-        answer:
-          "AkiGO should not claim continuous support coverage unless that service is operational. Available channels and response expectations will be shown in the applicable experience.",
-      },
-    ],
-  },
-];
+const questions = topics.flatMap((topic) => topic.items);
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map(({ question, answer }) => ({
+    "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 
 export default function DriverFaqPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqSections.flatMap((section) =>
-      section.items.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    ),
-  };
-
   return (
     <MarketingLayout>
-      <main className="bg-[#050505]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-
-        <section className="relative isolate overflow-hidden pt-[88px]">
-          <Image src="/images/faq/akigo-driver-faq-hero.png" alt="Professional AkiGO driver checking his driver app beside a black branded SUV in Orlando" fill priority sizes="100vw" className="-z-20 object-cover object-[62%_center]" />
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.76)_0%,rgba(0,0,0,.58)_35%,rgba(0,0,0,.13)_68%,rgba(0,0,0,0)_100%)]" />
-          <div className="site-container relative z-10 flex min-h-[650px] items-center py-16">
-            <div className="max-w-[720px]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                Driver FAQ
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.1rem]">
-                Answers for every
-                <br />
-                <span className="text-[#96ed08]">step of driving.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[650px] text-lg font-medium leading-8 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.9)]">
-                Find guidance about registration, approval, going online, trip
-                offers, earnings, payouts, safety, and driver support.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link href="/drive" className={primaryButton}>
-                  Explore the Driver page
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/driver-requirements" className={secondaryButton}>
-                  Driver Requirements
-                  <ArrowRight size={18} />
-                </Link>
+      <div className="df-page" id="driver-faq">
+        <script type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+        <a className="df-skip" href="#questions">Skip to driver questions</a>
+        <section className="df-hero" aria-labelledby="df-title">
+          <div className="df-scene">
+            <Image src={hero} priority sizes="100vw" width={1672} height={941}
+              alt="An AkiGO driver checking his phone beside a parked SUV in Orlando" />
+          </div>
+          <div className="site-container">
+            <div className="df-intro">
+              <nav aria-label="Breadcrumb" className="df-path">
+                <a href="/help">Help Center</a><ChevronRight size={16} aria-hidden="true" />
+                <span aria-current="page">Driver FAQ</span>
+              </nav>
+              <h1 id="df-title">Answers for{" "}<br /><span>AkiGO drivers.</span></h1>
+              <form role="search" className="df-search df-js" aria-label="Driver FAQ" action="#questions">
+                <Search size={23} aria-hidden="true" />
+                <input id="df-query" type="search" maxLength={120} autoComplete="off" spellCheck="false"
+                  aria-label="Search driver questions and answers" placeholder="Search driver questions" />
+                <button type="button" className="df-clear" hidden aria-label="Clear search"><X aria-hidden="true" size={19}/></button>
+                <button type="submit" className="df-submit" aria-label="Search driver questions">
+                  <span>Search</span><ArrowRight size={19} strokeWidth={2.5} aria-hidden="true" />
+                </button>
+              </form>
+              <div className="df-fast">
+                <div className="df-shortcuts">
+                  <span>Quick links</span>
+                  <a href="#approval-pending">Approval<span> delays</span></a>
+                  <a href="#going-online-blocked">Going online</a>
+                  <a href="#payouts-missing">Missing payout</a>
+                </div>
+                <a className="df-view" href="#questions" hidden><span /> <ArrowDown size={16} aria-hidden="true" /></a>
+                <span className="df-sr" role="status" aria-atomic="true" id="df-status" />
               </div>
             </div>
           </div>
         </section>
 
-        <section className="border-t border-white/[0.06] bg-[#080c06] py-12 sm:py-16">
-          <div className="site-container">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0a0a0a] p-7 shadow-[0_30px_90px_rgba(0,0,0,.45)] sm:p-9">
-                <div className="flex items-start justify-between gap-6">
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                      Quick guidance
-                    </p>
-                    <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em]">
-                      Start with the right topic
-                    </h2>
-                  </div>
-
-                  <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <CircleHelp size={27} />
-                  </div>
-                </div>
-
-                <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {categories.map(({ id, icon: Icon, title }) => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      className="flex min-h-14 items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 text-sm font-bold text-white/68 transition hover:border-[#96ed08]/30 hover:bg-[#96ed08]/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                    >
-                      <Icon size={19} className="text-[#96ed08]" />
-                      {title}
-                    </a>
-                  ))}
-                </div>
-
-                <div className="mt-7 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.045] p-5">
-                  <p className="text-sm leading-6 text-white/52">
-                    Onboarding, market access, trip availability, payout options,
-                    and support workflows may vary by market and release stage.
-                  </p>
-                </div>
-              </div>
+        <section className="site-container df-guide" aria-labelledby="topics">
+          <div className="df-guide-title">
+            <h2 id="topics" tabIndex={-1}>Browse by topic</h2>
+            <a href="#questions">All {questions.length} questions <ArrowDown aria-hidden="true" size={17}/></a>
           </div>
-        </section>
-
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {categories.slice(0, 4).map(({ id, icon: Icon, title, text }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition hover:-translate-y-1 hover:border-[#96ed08]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                >
-                  <Icon className="text-[#96ed08]" size={28} />
-                  <h2 className="font-display mt-6 text-2xl font-bold">{title}</h2>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </a>
-              ))}
+          <nav className="df-topics" aria-label="Browse driver topics">
+            {topics.map(({ id, name, summary }) => (
+              <a key={id} href={`#${id}`} className="df-topic">
+                <div className="df-photo">
+                  <Image alt="" unoptimized src={`/images/faq/driver-topics/${id}.webp`} width={616} height={308} />
+                </div>
+                <div className="df-topic-body">
+                  <h3>{name}<ArrowRight size={18} strokeWidth={2.3} aria-hidden="true" /></h3>
+                  <p>{summary}</p>
+                </div>
+              </a>
+            ))}
+          </nav>
+          <p className="df-note">Application requirements, trip availability, payout options and support vary by market.</p>
+          <aside className="df-quote" aria-labelledby="df-quote-title">
+            <ClipboardCheck size={32} aria-hidden="true" />
+            <div>
+              <h3 id="df-quote-title">Getting ready to apply?</h3>
+              <p>Check which documents you’ll need and what qualifies a vehicle in your area.</p>
             </div>
-          </div>
+            <a className="df-button" href={actions.requirements.url}>Driver requirements <ArrowRight size={18} aria-hidden="true" /></a>
+          </aside>
         </section>
 
-        {faqSections.map(({ id, eyebrow, title, icon: Icon, items }) => (
-          <section
-            key={id}
-            id={id}
-            className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
-          >
-            <div className="site-container grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
-              <div>
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <Icon size={24} />
-                </div>
-
-                <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  {eyebrow}
-                </p>
-
-                <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  {title}
-                </h2>
+        <div className="df-rule">
+          <section className="site-container df-reader" aria-labelledby="questions">
+            <div className="df-toolbar">
+              <h2 id="questions" tabIndex={-1}>Driver FAQs</h2>
+              <div className="df-tools df-js">
+                <button type="button" className="df-showall" hidden>Clear search</button>
+                <button type="button" className="df-expand">Expand all</button>
+                <button type="button" className="df-print"><Printer size={16} aria-hidden="true" /> Print all</button>
               </div>
-
-              <div className="space-y-4">
-                {items.map((item) => (
-                  <details
-                    key={item.question}
-                    className="group rounded-[1.4rem] border border-white/[0.09] bg-[#0b0b0b] px-6 py-5 open:border-[#96ed08]/25"
-                  >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] [&::-webkit-details-marker]:hidden">
-                      <span>{item.question}</span>
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-white/[0.10] text-[#96ed08] transition group-open:rotate-45">
-                        +
-                      </span>
-                    </summary>
-
-                    <p className="mt-4 max-w-3xl border-t border-white/[0.07] pt-4 leading-7 text-white/52">
-                      {item.answer}
-                    </p>
-                  </details>
+            </div>
+            <div className="df-empty" hidden>
+              <h3>Try a different search</h3>
+              <p>Use a shorter phrase like “payout” or “license”, or browse all eight topics.</p>
+              <a className="df-button" href="#topics">Browse all topics <ArrowUp size={17} aria-hidden="true" /></a>
+            </div>
+            <div className="df-columns">
+              <nav className="df-index" aria-label="Jump to a driver FAQ section">
+                {topics.map(({ id, name, icon: Icon, items }) => (
+                  <a key={id} href={`#${id}`}>
+                    <Icon size={19} aria-hidden="true"/>{name}<span>{items.length}</span>
+                  </a>
+                ))}
+                <a href="#driver-faq" className="df-back"><ArrowUp size={17} aria-hidden="true" />Back to top</a>
+              </nav>
+              <div className="df-results">
+                {topics.map(({ id, name, title, items, icon: Icon }) => (
+                  <section key={id} id={id} className="df-section" aria-labelledby={id + "-heading"} tabIndex={-1}>
+                    <div className="df-head">
+                      <Icon size={21} aria-hidden="true" />
+                      <h3 id={id + "-heading"}>{title}</h3>
+                    </div>
+                    <div className="df-answers">
+                      {items.map(({ slug, question, answer, action }) => (
+                        <details key={slug} id={id + "-" + slug} data-category={name}>
+                          <summary>
+                            <span>{question}</span>
+                            <Plus size={18} className="df-plus" aria-hidden="true" />
+                            <Minus size={18} className="df-minus" aria-hidden="true" />
+                          </summary>
+                          <div className="df-answer">
+                            <p>{answer}</p>
+                            <div className="df-links">
+                              {action && <a href={action.url}>{action.text} <ArrowRight size={16} aria-hidden="true" /></a>}
+                              <a href={`#${id}-${slug}`} className="df-permalink" aria-label={`Link to this answer — ${question}`}>
+                                <Link2 size={16} aria-hidden="true"/>Link to this answer
+                              </a>
+                            </div>
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                    <a className="df-mobile-up" href="#topics"><ArrowUp size={16} aria-hidden="true"/>All topics</a>
+                  </section>
                 ))}
               </div>
             </div>
           </section>
-        ))}
+        </div>
 
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/20 bg-[#0b0b0b] px-8 py-10 text-center shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  Still need help?
-                </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Contact AkiGO driver support
-                </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Use the contact workflow for account, trip, document, earnings,
-                  payout, safety, or website questions.
-                </p>
-
-                <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-                  <Link href="/contact#contact-form" className={primaryButton}>
-                    Contact AkiGO
-                    <ArrowRight size={18} />
-                  </Link>
-
-                  <Link href="/help" className={secondaryButton}>
-                    Visit Help Center
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-            </div>
+        <section className="site-container df-help" aria-labelledby="df-help-heading">
+          <div>
+            <h2 id="df-help-heading">Still need help?</h2>
+            <p>Choose <strong>Driver support</strong> on the contact form for help with your account, documents, trips or pay. Include a trip or payout reference if you have one.</p>
+          </div>
+          <div className="df-help-links">
+            <a className="df-button" href={actions.contact.url}>Contact AkiGO <ArrowRight aria-hidden="true" size={18} /></a>
+            <a className="df-button df-secondary" href="/help#driver-help"><CircleHelp aria-hidden="true" size={18}/> Visit Help Center</a>
           </div>
         </section>
-      </main>
+        <DriverFaq />
+      </div>
     </MarketingLayout>
   );
 }

@@ -1,0 +1,244 @@
+/* Driver help. Restrict layout overrides to this route. */
+main:has(> .df-page) { overflow:clip }
+.df-page {
+  --lime:#96ed08; --muted:#b8bcb6; --edge:#2c302b;
+  padding-top:88px; background:#070807; color:#fbfcf9;
+  font-family:Arial,Helvetica,sans-serif; overflow-wrap:anywhere;
+}
+.df-page :is(h1,h2,h3,p) { margin:0 }
+.df-page :is(h1,h2,h3) { text-wrap:balance; font-weight:750; line-height:1.12; letter-spacing:-.042em }
+.df-page h2 { font-size:clamp(1.9rem,3vw,2.55rem) }
+.df-page p { color:var(--muted); line-height:1.62 }
+.df-page svg { flex:none }
+.df-page :is(button,summary) { cursor:pointer }
+.df-page :is(a,button,summary,input,[id]) { scroll-margin-top:112px }
+.df-page :is(a,button,summary):focus-visible, .df-search:focus-within { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 4px #192311 }
+.df-page :is(h2,.df-section)[tabindex="-1"]:focus { outline:none }
+.df-page :is(h2,.df-section)[tabindex="-1"]:focus-visible { outline:2px solid var(--lime); outline-offset:7px; border-radius:5px }
+.df-sr,.df-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.df-skip:focus { position:fixed; top:1rem; left:1rem; z-index:100; padding:.8rem 1.25rem; background:#111; color:white }
+.df-page:not(.df-ready) .df-js { display:none }
+.df-page:not(.df-ready) details:target > summary { outline:2px solid var(--lime); outline-offset:-2px }
+@media screen { .df-page [hidden] { display:none!important } }
+
+/* A single search and shortcut row on the existing Orlando photo. */
+.df-hero { position:relative; isolation:isolate; background:#090c08 }
+.df-scene,.df-scene::after { position:absolute; inset:0; z-index:-1 }
+.df-scene img { width:100%; height:100%; object-fit:cover; object-position:69% 22% }
+.df-scene::after { content:""; z-index:0; background:linear-gradient(90deg,rgba(3,6,5,.96) 0%,rgba(4,7,5,.82) 31%,rgba(4,7,4,.52) 48%,rgba(4,7,5,.04) 69%),linear-gradient(0deg,rgba(5,7,5,.32),transparent 32%) }
+.df-hero > .site-container { position:relative; display:flex; align-items:center; min-height:clamp(460px,37vw,595px); padding-block:4rem }
+.df-intro { width:min(58%,630px) }
+.df-path,.df-fast,.df-shortcuts,.df-view,.df-guide-title a,.df-tools,.df-tools button,.df-head,.df-links a,.df-button,.df-help-links,.df-mobile-up { display:flex; align-items:center; gap:.5rem }
+.df-path { font-size:.93rem; font-weight:650; color:#e5e8e1; margin-bottom:1.25rem }
+.df-path svg { color:#b3b7ae }
+.df-path span,.df-hero h1 span,.df-guide-title a,.df-view,.df-mobile-up { color:var(--lime) }
+.df-hero h1 { font-size:clamp(2.85rem,5.25vw,4.75rem); letter-spacing:-.057em; line-height:1.01 }
+.df-search { display:flex; gap:.65rem; align-items:center; background:white; border-radius:1rem; padding:.45rem .45rem .45rem 1.2rem; margin-top:2.1rem; width:min(100%,35rem); box-shadow:0 8px 25px #0002; color:#252a21; color-scheme:light }
+.df-search input { min-width:0; flex:auto; font:inherit; font-size:1.06rem; color:#10110e; height:3rem; background:white; outline:none }
+.df-search input::placeholder { color:#595e54; opacity:1 }
+.df-search input::-webkit-search-cancel-button { display:none }
+.df-search .df-clear { display:grid; place-items:center; min-height:42px; width:36px; flex:none; border-radius:.65rem }
+.df-clear:hover { background:#eee }
+.df-search button:focus-visible { outline:2px solid #161914; outline-offset:1px; box-shadow:none }
+.df-submit,.df-button { display:inline-flex; justify-content:center; align-items:center; flex:none; color:#070904; font-weight:750; min-height:3.1rem; gap:.7rem; line-height:1.25; padding:.78rem 1.45rem; border-radius:100px; background:var(--lime); text-align:center }
+.df-submit { border-radius:.7rem; padding-inline:1.15rem }
+.df-fast { margin-top:1rem; min-height:36px; font-weight:650; font-size:.93rem }
+.df-shortcuts { flex-wrap:wrap; gap:.5rem 1.25rem }
+.df-shortcuts > span { color:#d1d5ce; font-weight:400 }
+.df-shortcuts a,.df-view { text-underline-offset:.26em; text-decoration:underline; text-decoration-color:#fff9; padding-block:.4rem }
+.df-shortcuts a:hover,.df-path a:hover,.df-links a:hover { color:var(--lime); text-decoration:underline; text-underline-offset:.23em }
+.df-guide-title a:hover,.df-view:hover,.df-mobile-up:hover { text-decoration:underline; text-underline-offset:.23em; color:white }
+
+/* Illustrated topic directory */
+.df-guide { padding-block:clamp(2.5rem,4vw,4.25rem) clamp(3rem,5vw,5rem) }
+.df-guide-title,.df-toolbar,.df-quote,.df-help { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.df-guide-title,.df-toolbar { margin-bottom:1.75rem; flex-wrap:wrap }
+.df-guide-title a { font-weight:650; padding-block:.55rem }
+.df-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2rem }
+.df-topic { overflow:hidden; border-radius:1.1rem; background:#121411; border:1px solid var(--edge); transition:border-color .16s,background-color .16s }
+.df-topic:hover,.df-topic:focus-visible { border-color:#86c32c; background:#181e13 }
+.df-photo { aspect-ratio:2; background:#22281d; overflow:hidden }
+.df-photo img { width:100%; height:100%; object-fit:cover; transition:transform .28s }
+.df-topic:hover img { transform:scale(1.035) }
+.df-topic-body { padding:1.2rem 1.22rem 1.35rem }
+.df-topic h3 { display:flex; justify-content:space-between; align-items:center; gap:.35rem; font-size:clamp(1.17rem,1.69vw,1.39rem); letter-spacing:-.033em }
+.df-topic svg { color:var(--lime) }
+.df-topic p { margin-top:.48rem; font-size:.97rem; line-height:1.47; text-wrap:pretty }
+.df-guide .df-note { margin-top:1rem; font-size:.935rem; color:#afb3ac }
+.df-quote,.df-help { padding:clamp(1.6rem,3.2vw,3rem); background:radial-gradient(ellipse at 92% 150%,#243a10,transparent 65%),#10160e; border:1px solid #37462a; border-radius:1.35rem; gap:1.65rem }
+.df-quote { margin-top:2rem; padding-block:2rem }
+.df-quote > svg,.df-head > svg { box-sizing:content-box; color:var(--lime); padding:.85rem; border-radius:1rem; background:#96ed0817 }
+.df-quote div { flex:auto }
+.df-quote h3 { font-size:clamp(1.55rem,2.2vw,1.95rem) }
+.df-quote p,.df-help p { max-width:38rem; margin-top:.45rem; color:#cbd1c6 }
+.df-button:hover,.df-submit:hover { background:#b1ff3c }
+
+/* Native question disclosures and sticky topic list */
+.df-rule { border-block:1px solid #242722; background:#0a0b0a }
+.df-reader { padding-block:clamp(3rem,5vw,5.5rem) }
+.df-toolbar { margin-bottom:2.45rem }
+.df-tools { flex-wrap:wrap; gap:.65rem }
+.df-tools button { min-height:44px; border-radius:50px; padding:.6rem 1.05rem; font-weight:650; font-size:.93rem; border:1px solid #41453d; background:#141613 }
+.df-tools button:hover,.df-secondary:hover { border-color:var(--lime); color:var(--lime); background:#192313 }
+.df-tools .df-showall { color:var(--lime) }
+.df-columns { display:grid; grid-template-columns:minmax(16rem,25%) minmax(0,1fr); align-items:start; gap:clamp(2.25rem,5vw,5rem) }
+.df-index { display:grid; gap:.2rem; position:sticky; top:110px; max-height:calc(100dvh - 128px); overflow:auto; padding:.75rem; background:#121411; border:1px solid var(--edge); border-radius:1.2rem; scroll-padding-block:1rem }
+.df-index a { display:flex; align-items:center; min-height:49px; gap:.75rem; padding:.66rem .85rem; font-weight:600; letter-spacing:-.01em; color:#d7dbd5; border-radius:.65rem; scroll-margin-top:10px }
+.df-index span { margin-left:auto; color:#aeb4aa; font-size:.9rem; font-variant-numeric:tabular-nums }
+.df-index a:hover { background:#22261e }
+.df-index [aria-current] { color:var(--lime); background:#233218 }
+.df-index [aria-current] span { color:inherit }
+.df-index .df-back { color:var(--muted); margin-top:.45rem; font-size:.95rem; border-top:1px solid var(--edge); border-radius:0 }
+.df-results { display:grid; gap:3.4rem }
+.df-head { gap:.9rem; margin:0 0 1.1rem }
+.df-head > svg { padding:.64rem; border-radius:.75rem }
+.df-head h3 { font-size:clamp(1.55rem,2.3vw,2.05rem) }
+.df-answers { border-radius:1.1rem; border:1px solid var(--edge); background:#121411 }
+.df-answers details:not([hidden]) ~ details:not([hidden]) { border-top:1px solid var(--edge) }
+.df-answers summary { padding:1.18rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; color:#f5f7f3; line-height:1.42; font-size:1.12rem; font-weight:650; letter-spacing:-.013em }
+.df-answers summary::-webkit-details-marker { display:none }
+.df-answers summary svg { color:var(--lime); padding:.27rem; box-sizing:content-box; border-radius:100%; border:1px solid #3b4236 }
+.df-answers summary:hover,.df-answers details[open] summary { color:var(--lime) }
+.df-answers .df-minus,.df-answers details[open] .df-plus { display:none }
+.df-answers details[open] .df-minus { display:block; background:#243418 }
+.df-answer { padding:0 1.5rem 1.35rem }
+.df-answer p { max-width:70ch; font-size:1.05rem; color:#d1d5ce; line-height:1.68 }
+.df-links { display:flex; align-items:center; gap:.2rem 1.35rem; flex-wrap:wrap; margin-top:.75rem }
+.df-links a,.df-mobile-up { font-size:.95rem; font-weight:650; color:var(--lime); min-height:40px }
+.df-links .df-permalink { color:var(--muted); font-size:.88rem; font-weight:500 }
+.df-mobile-up { display:none }
+.df-empty { padding:2rem 1.25rem; text-align:center; background:#131512; border-radius:1rem; border:1px solid var(--edge) }
+.df-empty h3 { font-size:1.6rem }
+.df-empty p { margin:.65rem auto 1.35rem }
+.df-help { margin-block:clamp(2.5rem,5vw,5rem) }
+.df-help strong { color:white }
+.df-help-links { gap:.8rem; flex-wrap:wrap; flex:none }
+.df-secondary { background:#10130f; border:1px solid #51584d; color:white }
+
+@media screen and (max-width:1080px) {
+  .df-topics { gap:1rem }
+  .df-topic-body { padding:1rem }
+  .df-help,.df-quote { gap:1.2rem }
+  .df-help-links { flex-direction:column; align-items:stretch }
+  .df-search { gap:.45rem }
+}
+@media screen and (max-width:960px) {
+  .df-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .df-topic h3 { font-size:1.3rem }
+  .df-shortcuts { gap:.35rem 1rem }
+  .df-shortcuts > span { display:none }
+  .df-submit { padding-inline:.95rem }
+  .df-columns { display:block }
+  .df-index { display:none }
+  .df-mobile-up { display:inline-flex; margin-top:.6rem }
+  .df-results { gap:2rem }
+}
+@media screen and (max-width:760px) {
+  .df-hero > .site-container { padding-block:clamp(13rem,50vw,21rem) 1.75rem; min-height:auto }
+  .df-intro { width:100% }
+  .df-scene { height:clamp(18rem,66vw,30rem) }
+  .df-scene img { object-position:92% 26% }
+  .df-scene::after { background:linear-gradient(0deg,#090c08 1%,#090c08ce 17%,transparent 55%) }
+  .df-path { margin-bottom:.95rem; font-size:.9rem }
+  .df-hero h1 { font-size:clamp(2rem,10vw,3.6rem) }
+  .df-search { margin-top:1.45rem; padding:.35rem .35rem .35rem .9rem; border-radius:.85rem }
+  .df-search input { height:2.75rem; font-size:1rem }
+  .df-fast { margin-top:.7rem; font-size:.89rem }
+  .df-guide-title,.df-toolbar { gap:.75rem; margin-bottom:1.3rem }
+  .df-guide-title a { font-size:.89rem }
+  .df-guide { padding-top:1.85rem }
+  .df-quote,.df-help { padding:1.6rem; align-items:flex-start; flex-direction:column }
+  .df-quote > svg { padding:.6rem; width:1.5rem; height:1.5rem }
+  .df-help-links { flex-direction:row }
+  .df-answers summary { font-size:1.045rem; padding:1.08rem 1rem; gap:.75rem }
+  .df-answer { padding:0 1rem 1.15rem }
+  .df-answer p { font-size:1rem }
+  .df-head { gap:.7rem }
+  .df-head h3 { font-size:1.48rem }
+  .df-toolbar { margin-bottom:1.85rem }
+  .df-tools { gap:.45rem }
+  .df-tools button { font-size:.875rem; padding:.55rem .85rem }
+}
+@media screen and (max-width:540px) {
+  .df-submit span { display:none }
+  .df-submit { min-height:44px; width:44px; padding:0 }
+  .df-search > svg { width:19px }
+  .df-guide-title { gap:.4rem; align-items:center }
+  .df-guide-title h2 { font-size:clamp(1.32rem,5.7vw,1.8rem) }
+  .df-guide-title a { font-size:.83rem; gap:.24rem }
+  .df-topics { gap:.78rem }
+  .df-topic { border-radius:.85rem }
+  .df-topic-body { padding:.85rem .72rem .95rem }
+  .df-topic h3 { font-size:clamp(1rem,4.35vw,1.22rem); line-height:1.2 }
+  .df-topic p { font-size:.88rem; margin-top:.35rem }
+  .df-topic svg { width:15px }
+  .df-guide .df-note { font-size:.88rem }
+  .df-help-links,.df-quote .df-button,.df-help-links a { width:100% }
+  .df-help,.df-quote { padding:1.25rem }
+  .df-help h2,.df-toolbar h2 { font-size:1.75rem }
+  .df-toolbar { flex-direction:column; align-items:flex-start }
+  .df-tools button { padding:.55rem .72rem }
+}
+@media screen and (max-width:375px) {
+  .df-topic svg,.df-search > svg { display:none }
+  .df-shortcuts { gap:.2rem .72rem; font-size:.85rem }
+  .df-topic-body { padding:.75rem .55rem }
+  .df-topic h3 { font-size:1rem }
+}
+@media screen and (max-width:310px) {
+  .df-topics { grid-template-columns:1fr }
+  .df-button { padding:.6rem .8rem; flex:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.df-page) { scroll-behavior:auto }
+  .df-topic,.df-topic img { transition:none; transform:none!important }
+}
+@media (forced-colors:active) {
+  .df-index [aria-current],.df-button,.df-search,.df-submit { outline:2px solid LinkText }
+  .df-index [aria-current] { text-decoration:underline }
+}
+/* Keep the site's navigation button within reach on narrow phones. */
+@media screen and (max-width:430px) {
+  main:has(> .df-page) > header > .site-container { gap:.45rem; }
+  main:has(> .df-page) > header > div > div { gap:.5rem; }
+  main:has(> .df-page) > header > div > div > a[href^="https://apps.apple.com/"] {
+    padding:.7rem .8rem; min-height:44px; font-size:.8rem; gap:.35rem;
+  }
+}
+@media screen and (max-width:350px) {
+  main:has(> .df-page) > header > div > div > a[href^="https://apps.apple.com/"] svg { display:none }
+  main:has(> .df-page) > header > div > div > a[href^="https://apps.apple.com/"] { padding-inline:.55rem }
+}
+@media screen and (max-width:315px) {
+  main:has(> .df-page) > header > div > div > a[href^="https://apps.apple.com/"] { display:none; }
+}
+main:has(> .df-page) > header nav[aria-label="Mobile navigation"] { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+
+@media print {
+  @page { margin:15mm }
+  :root,html:has(.df-page) body,main:has(> .df-page),.df-page,.df-page * { color-scheme:light; background:white!important; color:black!important; border-color:#ccc!important; box-shadow:none!important; overflow:visible!important; outline:0!important }
+  main:has(> .df-page) > :not(.df-page),.df-page :is(svg,.df-scene,.df-path,.df-search,.df-fast,.df-index,.df-tools,.df-help,.df-links,.df-empty,.df-toolbar,.df-guide,.df-mobile-up,.df-skip) { display:none!important }
+  .df-page,.df-page .site-container,.df-reader,.df-intro { width:100%; padding:0; min-height:0 }
+  .df-hero { margin-bottom:1.5rem }
+  .df-hero h1 { font-size:22pt }
+  .df-hero h1::before { content:"AkiGO Driver FAQ"; display:block; font-size:12pt; letter-spacing:0; margin-bottom:6pt }
+  .df-hero h1 br { display:none }
+  .df-hero h1 span { white-space:normal }
+  .df-page .df-columns,.df-page .df-results,.df-page .df-section,.df-page details,.df-page details::details-content { display:block!important; content-visibility:visible!important }
+  .df-head { break-after:avoid; margin:14pt 0 4pt }
+  .df-head h3 { font-size:15pt }
+  .df-answers,.df-rule { border:0 }
+  .df-answers details { break-inside:avoid; padding:8pt 0 }
+  .df-answers summary { display:block; padding:0 0 3pt; font-size:11pt }
+  .df-answer { padding:0 }
+  .df-answer p { max-width:none; font-size:10.5pt; line-height:1.4 }
+}
+
+@media (max-width: 399px) {
+  .df-shortcuts { gap:.25rem .95rem }
+  .df-shortcuts a { line-height:1.8; padding-block:.52rem }
+}
+@media screen and (max-width: 365px) {
+  .df-shortcuts a span { display:none }
+  .df-shortcuts { gap:.25rem .72rem }
+}
