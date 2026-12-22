@@ -784,19 +784,27 @@ export default function CookiePolicyPage() {
             </div>
             <div className="akc-options">
               {[
-                { icon: Settings2, title: "Saved choices", id: "manage",
+                { icon: Settings2, title: "Saved choices", id: "manage", image: "choices",
                   text: "See what happens to your settings when you clear cookies." },
-                { icon: MonitorCog, title: "Browser settings", id: "browser-controls",
+                { icon: MonitorCog, title: "Browser settings", id: "browser-controls", image: "browser",
                   text: "Find cookie instructions for Chrome, Safari, Firefox or Edge." },
-                { icon: TimerReset, title: "Storage time", id: "retention",
+                { icon: TimerReset, title: "Storage time", id: "retention", image: "storage",
                   text: "Learn which data can stay on your device after you close your browser." },
-                { icon: Globe2, title: "Other providers", id: "third-parties",
+                { icon: Globe2, title: "Other providers", id: "third-parties", image: "providers",
                   text: "See how services such as maps and payments may use cookies." },
-              ].map(({icon: Icon, title, id, text}) => (
+              ].map(({icon: Icon, title, id, text, image}) => (
                 <a className="akc-control" key={id} href={"#" + id}>
-                  <span><Icon size={24} aria-hidden="true" /><ArrowUpRight size={20} aria-hidden="true" /></span>
-                  <h3 className="font-display">{title}</h3>
-                  <p>{text}</p>
+                  <div className="akc-control-art" aria-hidden="true">
+                    <img
+                      src={`/images/cookies/${image}.webp`} alt="" width={762} height={506}
+                      loading="lazy" decoding="async"
+                    />
+                    <Icon size={20} />
+                  </div>
+                  <div className="akc-control-info">
+                    <h3 className="font-display">{title}<ArrowUpRight size={22} aria-hidden="true" /></h3>
+                    <p>{text}</p>
+                  </div>
                 </a>
               ))}
             </div>
@@ -804,6 +812,18 @@ export default function CookiePolicyPage() {
         </section>
 
         <section aria-labelledby="request-title" id="privacy-questions" className="site-container akc-request">
+          <svg className="akc-help-illustration" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="58" fill="currentColor" fillOpacity=".055" stroke="currentColor" strokeOpacity=".22" />
+            <circle cx="60" cy="60" r="50" stroke="currentColor" strokeOpacity=".28" strokeDasharray="2 5" />
+            <g stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M29 66V57a31 31 0 0 1 62 0v13c0 14-9 21-24 21" />
+              <rect x="24" y="55" width="13" height="23" rx="5" fill="#17280d" />
+              <rect x="83" y="55" width="13" height="23" rx="5" fill="#17280d" />
+              <path d="M57 91h10" strokeWidth="7" />
+              <path d="M60 42c4 3 9 5 15 6v10c0 9-6 15-15 20-9-5-15-11-15-20V48c6-1 11-3 15-6Z" strokeWidth="3" fill="currentColor" />
+              <path d="m53 59 5 5 9-10" stroke="#11220a" strokeWidth="3.6" />
+            </g>
+          </svg>
           <div>
             <p className="akc-overline">Privacy questions</p>
             <h2 className="font-display" id="request-title">Need help with cookies or website data?</h2>
