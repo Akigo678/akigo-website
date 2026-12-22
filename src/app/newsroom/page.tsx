@@ -3,13 +3,35 @@ import Link from "next/link";
 import { ArrowRight, Mail, Newspaper } from "lucide-react";
 import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
 
+import "./newsroom-sections.css";
+
 const NEWSROOM_EMAIL = "akigo678@gmail.com";
 
 const updates = [
-  { category: "Platform development", title: "Connecting rides, delivery, and business tools", description: "AkiGO continues work on rider, driver, courier, and business experiences across one platform.", image: "/images/home/akigo-press-platform.png", alt: "Navigation interface with a green route" },
-  { category: "Local business", title: "Building tools for local partners", description: "Restaurant, merchant, and business workflows are part of AkiGO’s ongoing product development.", image: "/images/home/akigo-press-business.png", alt: "Business professionals meeting in an office" },
-  { category: "Technology", title: "Improving routing and dispatch visibility", description: "Routing, assignment, trip progress, and operational reliability remain important areas of work.", image: "/images/home/akigo-press-routing.png", alt: "City route visualization" },
-  { category: "Safety", title: "Strengthening account and service protections", description: "AkiGO is refining access controls, reporting, support processes, and platform safeguards.", image: "/images/home/akigo-press-safety.png", alt: "Security shield illustration" },
+  {
+    category: "Platform development",
+    title: "Connecting rides and deliveries",
+    description: "We’re bringing bookings, deliveries, and business orders together on one platform for riders, drivers, and couriers.",
+    image: "/images/newsroom/stories/platform.webp",
+  },
+  {
+    category: "Local business",
+    title: "Building tools for local partners",
+    description: "We’re developing ways for restaurants and shops to request a pickup and track an order through delivery.",
+    image: "/images/newsroom/stories/partners.webp",
+  },
+  {
+    category: "Technology",
+    title: "Improving routing and dispatch",
+    description: "We’re working on route planning and clearer updates from the moment a driver is assigned through the end of a trip.",
+    image: "/images/newsroom/stories/routing.webp",
+  },
+  {
+    category: "Safety",
+    title: "Protecting accounts and trips",
+    description: "We’re refining account access controls and making it easier to report a concern and follow up with support.",
+    image: "/images/newsroom/stories/safety.webp",
+  },
 ];
 
 export default function NewsroomPage() {
@@ -32,19 +54,26 @@ export default function NewsroomPage() {
           </div>
         </section>
 
-        <section id="updates" className="scroll-mt-28 border-t border-white/10 py-20 sm:py-24">
+        <section id="updates" className="ak-news ak-news-progress" aria-labelledby="progress-heading">
           <div className="site-container">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">Platform progress</p>
-            <h2 className="font-display mt-3 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">What we’re working on</h2>
-            <p className="mt-4 max-w-3xl leading-7 text-white/60">These are development areas, not dated press releases or announcements of public availability.</p>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {updates.map((update) => (
-                <article key={update.title} className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#101510]">
-                  <div className="relative aspect-[16/10] overflow-hidden"><Image src={update.image} alt={update.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover" /></div>
-                  <div className="p-6">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#96ed08]">{update.category}</p>
-                    <h3 className="font-display mt-3 text-xl font-bold leading-7">{update.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-white/60">{update.description}</p>
+            <div className="ak-news-heading">
+              <div>
+                <p className="ak-news-label">Platform progress</p>
+                <h2 id="progress-heading" className="font-display">What we’re working on</h2>
+              </div>
+              <p className="ak-news-copy">
+                These projects are in development. For official announcements and publication dates, see{" "}
+                <a href="#press-releases">press releases</a>.
+              </p>
+            </div>
+            <div className="ak-news-grid">
+              {updates.map(({ category, title, description, image }) => (
+                <article key={category} className="ak-news-story">
+                  <Image src={image} alt="" width={618} height={412} unoptimized />
+                  <div>
+                    <p className="ak-news-category">{category}</p>
+                    <h3 className="font-display">{title}</h3>
+                    <p className="ak-news-copy">{description}</p>
                   </div>
                 </article>
               ))}
@@ -52,20 +81,36 @@ export default function NewsroomPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/10 bg-[#0b1109] py-20 sm:py-24">
-          <div className="site-container grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">Official announcements</p>
-              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Press releases</h2>
-              <p className="mt-4 max-w-xl leading-7 text-white/60">No formal press releases have been published here yet. Confirmed announcements will appear with their publication dates.</p>
+        <section id="press-releases" aria-labelledby="releases-heading" className="ak-news ak-news-press">
+          <div className="site-container ak-news-pair">
+            <div className="ak-news-releases">
+              <p className="ak-news-label">Official announcements</p>
+              <h2 id="releases-heading" className="font-display">Press releases</h2>
+              <p className="ak-news-copy">
+                No formal press releases have been published here yet. Confirmed announcements will appear with their publication dates.
+              </p>
+              <Link href="/press" className="ak-news-link">
+                Visit the Press Center <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Image src="/images/newsroom/stories/press.webp" width={618} height={412} unoptimized alt="" />
             </div>
-            <div className="rounded-[1.5rem] border border-[#96ed08]/20 bg-[#14200f] p-7 sm:p-8">
-              <Mail className="text-[#96ed08]" size={29} />
-              <h3 className="mt-5 text-2xl font-bold">Media inquiries</h3>
-              <p className="mt-3 text-sm leading-6 text-white/65">For company information, interviews, image requests, fact checks, or corrections, contact the AkiGO team.</p>
-              <a href={`mailto:${NEWSROOM_EMAIL}?subject=AkiGO%20Media%20Inquiry`} className="mt-5 inline-block break-all font-bold text-[#96ed08] hover:underline">{NEWSROOM_EMAIL}</a>
-              <div className="mt-6"><Link href="/press" className="inline-flex items-center gap-2 font-bold text-white hover:text-[#96ed08]">Visit the Press Center <ArrowRight size={17} /></Link></div>
-            </div>
+            <aside className="ak-news-inquiries" id="media-inquiries" aria-labelledby="inquiries-heading">
+              <Image src="/images/newsroom/stories/media.webp" width={618} height={412} unoptimized alt="" />
+              <div>
+                <h3 id="inquiries-heading" className="font-display">Media inquiries</h3>
+                <p className="ak-news-copy">
+                  Contact the AkiGO team for company information, interviews, images, fact checks, or corrections. Please include your topic and deadline.
+                </p>
+                <div className="ak-news-actions">
+                  <Link href="/contact?inquiry=media#contact-form" className="ak-news-send">
+                    Send a media inquiry <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                  <a href={`mailto:${NEWSROOM_EMAIL}?subject=AkiGO%20Media%20Inquiry`} className="ak-news-email">
+                    <Mail size={17} aria-hidden="true" />{NEWSROOM_EMAIL}
+                  </a>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
       </main>
