@@ -133,8 +133,22 @@ export default function ContactPage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("inquiry") === "privacy") {
+    const inquiry = new URLSearchParams(window.location.search).get("inquiry");
+    if (inquiry === "privacy") {
       setForm((current) => ({ ...current, inquiryType: "Privacy Request" }));
+    } else if (inquiry === "safety") {
+      setForm((current) => ({ ...current, inquiryType: "Safety support" }));
+
+      // In the stacked layout the instructions precede the actual form.
+      if (window.location.hash === "#contact-form" && window.matchMedia("(max-width: 1023px)").matches) {
+        const frame = window.requestAnimationFrame(() => {
+          document.querySelector("#contact-form form")?.scrollIntoView({
+            behavior: "instant",
+            block: "start",
+          });
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }
     }
   }, []);
 
@@ -515,7 +529,7 @@ export default function ContactPage() {
               onSubmit={handleSubmit}
               aria-labelledby="contact-form-title"
               aria-busy={status === "submitting"}
-              className="relative min-w-0 overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0e100f] p-4 shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:p-7 lg:col-start-2 lg:row-span-3 lg:row-start-1 xl:p-8"
+              className="scroll-mt-28 relative min-w-0 overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0e100f] p-4 shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:p-7 lg:col-start-2 lg:row-span-3 lg:row-start-1 xl:p-8"
             >
               <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
                 <label htmlFor="contact-website">Website</label>

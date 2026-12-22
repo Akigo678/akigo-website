@@ -32,6 +32,8 @@ import {
   primaryButton,
 } from "@/components/marketing";
 
+const safetyContactUrl = "/contact?inquiry=safety#contact-form";
+
 const quickActions = [
   {
     icon: PhoneCall,
@@ -55,7 +57,7 @@ const quickActions = [
     icon: Headphones,
     title: "Contact support",
     text: "Reach AkiGO for non-emergency platform support and follow-up.",
-    href: "mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support",
+    href: safetyContactUrl,
   },
 ];
 
@@ -154,7 +156,7 @@ const faqItems = [
   {
     question: "How do I report a rider, driver, courier, or delivery concern?",
     answer:
-      "Use the available in-app report or support workflow and provide accurate journey details. Before active app support is available, contact AkiGO using the safety-support email on this page.",
+      "Use the available in-app report or support workflow and provide accurate journey details. For non-emergency concerns, use the contact form and select Safety support.",
   },
   {
     question: "Can I share my trip with another person?",
@@ -224,7 +226,7 @@ export default function SafetyCenterPage() {
                 </p>
                 <div className="mt-6 flex flex-col gap-3 min-[33rem]:flex-row min-[33rem]:flex-wrap lg:max-xl:mt-4">
                   <a
-                    href="mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support"
+                    href={safetyContactUrl}
                     className={`${primaryButton} lg:px-4 lg:text-sm xl:px-6 xl:text-base motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
                     Contact safety support
@@ -376,7 +378,7 @@ export default function SafetyCenterPage() {
                   ["emergency-assistance.webp", "View emergency guidance"],
                   ["share-journey.webp", "See how sharing works"],
                   ["report-concern.webp", "View reporting steps"],
-                  ["contact-support.webp", "Email support"],
+                  ["contact-support.webp", "Open contact form"],
                 ][index];
                 return (
                   <a
@@ -723,7 +725,7 @@ export default function SafetyCenterPage() {
                   payment-card information.
                 </p>
                 <a
-                  href="mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support"
+                  href={safetyContactUrl}
                   className={`${primaryButton} mt-6 max-w-full text-center text-sm sm:text-base`}
                 >
                   Contact safety support
