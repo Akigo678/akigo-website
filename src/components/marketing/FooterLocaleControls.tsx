@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { parseLocation, saveLanguage, saveLocation, usePreference } from "@/lib/website-preferences";
 
 type SupportedLanguage = {
   code: "en" | "es";
@@ -42,9 +43,6 @@ const languages: SupportedLanguage[] = [
   { code: "es", label: "Spanish", nativeLabel: "Español" },
 ];
 
-const LANGUAGE_KEY = "akigo-language";
-const LOCATION_KEY = "akigo-selected-location";
-
 const defaultLocation: LocationResult = {
   city: "Select city",
   state: "",
@@ -52,55 +50,18 @@ const defaultLocation: LocationResult = {
   country: "US",
 };
 
-function readStoredLanguage(): SupportedLanguage {
-  if (typeof window === "undefined") return languages[0];
-
-  const storedCode = window.localStorage.getItem(LANGUAGE_KEY);
-  return languages.find((language) => language.code === storedCode) ?? languages[0];
-}
-
-function readStoredLocation(): LocationResult {
-  if (typeof window === "undefined") return defaultLocation;
-
-  try {
-    const raw = window.localStorage.getItem(LOCATION_KEY);
-    if (!raw) return defaultLocation;
-
-    const parsed = JSON.parse(raw) as Partial<LocationResult>;
-
-    if (
-      typeof parsed.city !== "string" ||
-      typeof parsed.state !== "string" ||
-      typeof parsed.stateCode !== "string"
-    ) {
-      return defaultLocation;
-    }
-
-    return {
-      city: parsed.city,
-      state: parsed.state,
-      stateCode: parsed.stateCode,
-      country: "US",
-      latitude:
-        typeof parsed.latitude === "number" ? parsed.latitude : undefined,
-      longitude:
-        typeof parsed.longitude === "number" ? parsed.longitude : undefined,
-    };
-  } catch {
-    return defaultLocation;
-  }
-}
-
 export function FooterLocaleControls() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
-  const [language, setLanguage] = useState<SupportedLanguage>(languages[0]);
-  const [location, setLocation] = useState<LocationResult>(defaultLocation);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const code = usePreference("language");
+  const rawLocation = usePreference("location");
+  const language = languages.find((item) => item.code === code) ?? languages[0];
+  const location = parseLocation(rawLocation) ?? defaultLocation;
 
   useEffect(() => {
-    setLanguage(readStoredLanguage());
-    setLocation(readStoredLocation());
-  }, []);
+    document.documentElement.lang = language.code;
+  }, [language.code]);
 
   const locationLabel =
     location.stateCode && location.city !== "Select city"
@@ -109,7 +70,7 @@ export function FooterLocaleControls() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
+      <div id="website-preferences" className="flex scroll-mt-28 flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => setLanguageOpen(true)}
@@ -131,14 +92,18 @@ export function FooterLocaleControls() {
         </button>
       </div>
 
+      {saveFailed && (
+        <p role="status" className="mt-2 text-sm text-amber-200">
+          Your browser couldn’t save this choice. Check your site data settings and try again.
+        </p>
+      )}
+
       {languageOpen ? (
         <LanguageDialog
           selectedLanguage={language}
           onClose={() => setLanguageOpen(false)}
           onSelect={(nextLanguage) => {
-            setLanguage(nextLanguage);
-            window.localStorage.setItem(LANGUAGE_KEY, nextLanguage.code);
-            document.documentElement.lang = nextLanguage.code;
+            setSaveFailed(!saveLanguage(nextLanguage.code));
             setLanguageOpen(false);
           }}
         />
@@ -149,11 +114,7 @@ export function FooterLocaleControls() {
           selectedLocation={location}
           onClose={() => setLocationOpen(false)}
           onSelect={(nextLocation) => {
-            setLocation(nextLocation);
-            window.localStorage.setItem(
-              LOCATION_KEY,
-              JSON.stringify(nextLocation),
-            );
+            setSaveFailed(!saveLocation(nextLocation));
             setLocationOpen(false);
           }}
         />

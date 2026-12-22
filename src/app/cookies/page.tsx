@@ -6,17 +6,17 @@ import {
   SlidersHorizontal, TimerReset, X,
 } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing";
+import CookiePreferences from "./CookiePreferences";
 import CookieReader from "./CookieReader";
 import "./cookie-reader.css";
 
 export const metadata = {
   title: "Cookie Policy",
-  description: "Read the AkiGO Cookie Policy, explore cookie categories and find browser settings for managing website data.",
+  description: "See what AkiGO saves in your browser, reset your language or location, and find help with cookies and website data.",
 };
 
 const EFFECTIVE_DATE = "July 31, 2026";
-const LAST_UPDATED = "July 31, 2026";
-const CONTACT_EMAIL = "akigo678@gmail.com";
+const LAST_UPDATED = "December 22, 2026";
 
 const tableOfContents = [
   { id: "introduction", label: "1. Introduction" },
@@ -24,14 +24,14 @@ const tableOfContents = [
   { id: "technologies", label: "3. Similar Technologies" },
   { id: "categories", label: "4. Cookie Categories" },
   { id: "essential", label: "5. Essential Cookies" },
-  { id: "preferences", label: "6. Preference Cookies" },
+  { id: "preferences", label: "6. What AkiGO Saves" },
   { id: "performance", label: "7. Performance Cookies" },
   { id: "analytics", label: "8. Analytics Cookies" },
   { id: "advertising", label: "9. Advertising Cookies" },
   { id: "security", label: "10. Security Technologies" },
-  { id: "third-parties", label: "11. Third-Party Technologies" },
-  { id: "retention", label: "12. Cookie Retention" },
-  { id: "manage", label: "13. Managing Cookies" },
+  { id: "third-parties", label: "11. Other Providers" },
+  { id: "retention", label: "12. Storage Time" },
+  { id: "manage", label: "13. Manage Saved Choices" },
   { id: "browser-controls", label: "14. Browser Controls" },
   { id: "signals", label: "15. Privacy Signals" },
   { id: "children", label: "16. Children’s Privacy" },
@@ -41,40 +41,28 @@ const tableOfContents = [
 
 const cookieCategories = [
   {
-    icon: LockKeyhole,
-    title: "Essential",
-    status: "Required",
-    text: "Support core website functions, security, authentication, routing, and session management.",
+    icon: LockKeyhole, title: "Essential", status: "Site functions",
+    text: "Learn why the ride planner needs temporary storage to show ride options.",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Preferences",
-    status: "Optional where used",
-    text: "Remember choices such as language, display settings, accessibility options, and regional preferences.",
+    icon: SlidersHorizontal, title: "Preferences", status: "Your choice",
+    text: "See what AkiGO saves for your preferences and ride estimates.",
   },
   {
-    icon: Gauge,
-    title: "Performance",
-    status: "Optional where used",
-    text: "Help identify errors, performance problems, and opportunities to improve page speed and reliability.",
+    icon: Gauge, title: "Performance", status: "Site reliability",
+    text: "Learn how response times and errors help identify website problems.",
   },
   {
-    icon: BarChart3,
-    title: "Analytics",
-    status: "Only if enabled",
-    text: "Help understand website traffic, page usage, navigation patterns, and feature engagement.",
+    icon: BarChart3, title: "Analytics", status: "Visitor activity",
+    text: "See how analytics cookies can connect visits across pages.",
   },
   {
-    icon: Megaphone,
-    title: "Advertising",
-    status: "Not currently intended",
-    text: "May support advertising, attribution, remarketing, or cross-site measurement only if introduced later.",
+    icon: Megaphone, title: "Advertising", status: "Ad tracking",
+    text: "Read AkiGO’s approach to advertising and cross-site tracking.",
   },
   {
-    icon: ShieldCheck,
-    title: "Security",
-    status: "Required where used",
-    text: "Help detect abuse, prevent fraud, protect forms, and maintain website and account integrity.",
+    icon: ShieldCheck, title: "Security", status: "Form protection",
+    text: "Learn how AkiGO checks for repeated or suspicious requests.",
   },
 ];
 
@@ -110,22 +98,30 @@ const browserControls = [
   },
 ];
 
-const thirdPartyExamples = [
+const providers = [
   {
-    title: "Hosting and security",
-    text: "Infrastructure, hosting, content delivery, security, and fraud-prevention providers may use necessary technologies.",
+    title: "Google Firebase",
+    text: "Firebase App Hosting delivers this website and processes requests for its pages and files. Some support features also use Firebase services, which may store technical data in your browser.",
   },
   {
-    title: "Maps and location",
-    text: "Map and location providers may receive technical or location-related information when embedded services are used.",
+    title: "Address suggestions",
+    text: "When a form offers Google Places suggestions, AkiGO sends the text you enter and any selected city and state to Google to find matching addresses.",
   },
   {
-    title: "Payments",
-    text: "Payment providers may use their own cookies or similar technologies when payment features are presented.",
+    title: "Google Maps",
+    text: "When a ride estimate includes an interactive map, your browser can load Google Maps to show the route.",
   },
   {
-    title: "Analytics",
-    text: "Analytics providers may use identifiers or storage only if AkiGO enables those tools and provides required notice or choice.",
+    title: "Cloudflare Turnstile",
+    text: "AkiGO can use Turnstile to check for automated requests for ride estimates and address suggestions. It checks signals from your browser and device.",
+  },
+  {
+    title: "City lookup",
+    text: "If you choose to use your current location and allow access, AkiGO can send your coordinates to a location service to find your city. You can also select a city manually.",
+  },
+  {
+    title: "External links",
+    text: "Following a link to another website, such as an app store or a browser help page, opens a service with its own privacy and storage settings.",
   },
 ];
 
@@ -169,7 +165,7 @@ function PolicyItem({ children }: { children: React.ReactNode }) {
 export default function CookiePolicyPage() {
   return (
     <MarketingLayout>
-      <div className="akc-page">
+      <div className="akc-page" lang="en">
         <section className="akc-hero" aria-labelledby="cookie-heading">
           <div className="akc-scene">
             <img
@@ -182,9 +178,8 @@ export default function CookiePolicyPage() {
                 <div className="akc-tag"><Cookie size={17} aria-hidden="true" /> AkiGO legal</div>
                 <h1 id="cookie-heading" className="font-display">Cookie <span>Policy.</span></h1>
                 <p>
-                  This Policy explains how AkiGO may use cookies, browser storage,
-                  software development kits, pixels, and similar technologies on
-                  our website and related digital experiences.
+                  See what AkiGO saves in your browser, how long it stays
+                  there and how to reset your language or location.
                 </p>
                 <div className="akc-actions">
                   <a href="#policy" className="akc-button">Read the Policy <ArrowDown size={18} aria-hidden="true" /></a>
@@ -215,8 +210,8 @@ export default function CookiePolicyPage() {
           <div className="site-container">
             <div className="akc-heading">
               <p className="akc-overline">Cookie categories</p>
-              <h2 id="category-title" className="font-display">How AkiGO may use cookies.</h2>
-              <p>Choose a category to see what it does. Some categories may be inactive.</p>
+              <h2 id="category-title" className="font-display">Cookies and website data.</h2>
+              <p>Explore each category or go straight to <a href="#manage">your saved choices</a>.</p>
             </div>
             <div className="akc-grid">
               {cookieCategories.map(({icon: Icon, title, status, text}) => (
@@ -233,7 +228,7 @@ export default function CookiePolicyPage() {
             </div>
             <div className="akc-tip">
               <Info size={21} aria-hidden="true" />
-              <p>Blocking all cookies can prevent essential website features from functioning correctly.</p>
+              <p>You can clear a saved language or city without clearing other site data.</p>
               <a href="#browser-controls">Find browser settings <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
@@ -281,347 +276,183 @@ export default function CookiePolicyPage() {
                 <p>Cookie Policy</p>
                 <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
               </div>
-              <p className="akc-intro">A cookie is a small piece of information stored by a web
-                  browser or device. Cookies and similar technologies can help a
-                  website recognize a browser, remember settings, maintain
-                  security, understand usage, and provide requested features.</p>
+              <p className="akc-intro">
+                You can browse AkiGO without choosing a language or city. If you save either
+                one, you can <a href="#manage">reset it here</a> at any time.
+              </p>
               <PolicySection id="introduction" number="1" title="Introduction">
                 <p>
-                  This Cookie Policy explains how AkiGO Technologies LLC
-                  (“AkiGO,” “we,” “us,” or “our”) may use cookies and similar
-                  technologies when you visit our websites or interact with
-                  digital services that link to this Policy.
+                  This policy explains how AkiGO Technologies LLC (“AkiGO”) uses cookies and
+                  similar technologies on our website and digital services that link to this policy.
+                  The controls on this page apply to the website in this browser.
                 </p>
-
                 <p>
-                  This Policy should be read together with the <Link href="/privacy">AkiGO Privacy Policy</Link>, which describes how we collect, use, share, retain, and
-                  protect personal information more broadly.
+                  The <Link href="/privacy">AkiGO Privacy Policy</Link> explains how we collect,
+                  use, share and protect personal information, including information you send through forms.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="what-are-cookies"
-                number="2"
-                title="What Are Cookies?"
-              >
+              <PolicySection id="what-are-cookies" number="2" title="What Are Cookies?">
                 <p>
-                  Cookies are small text files or data records that a website
-                  can place on your browser or device. They may allow the website
-                  to recognize your browser, remember choices, maintain a
-                  session, protect a form, or understand how the website is used.
+                  A cookie is a small piece of data that a website asks your browser to store.
+                  Your browser can send it back with later requests, for example to keep you signed in.
                 </p>
-
                 <p>
-                  Cookies may be placed directly by AkiGO (“first-party
-                  cookies”) or by a provider whose technology appears on or
-                  supports the website (“third-party cookies”).
-                </p>
-
-                <p>
-                  Session cookies generally expire when the browser session
-                  ends. Persistent cookies may remain until they expire or are
-                  deleted through browser or device controls.
+                  A first-party cookie comes from the site you visit. A service embedded
+                  from another site can set a third-party cookie, depending on your browser settings.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="technologies"
-                number="3"
-                title="Similar Technologies"
-              >
+              <PolicySection id="technologies" number="3" title="Similar Technologies">
                 <p>
-                  This Policy also applies to similar technologies that can store
-                  information, identify a browser or device, or measure
-                  interactions, including:
+                  Local storage lets a website save information in your browser between visits.
+                  Unlike cookies, these values do not travel automatically with each request.
+                  AkiGO uses local storage for your language and city.
                 </p>
-
-                <PolicyList>
-                  <PolicyItem>Local storage and session storage.</PolicyItem>
-                  <PolicyItem>
-                    Software development kits used in mobile or web
-                    applications.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Pixels, tags, scripts, and event-measurement technologies.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Device identifiers, browser identifiers, and security
-                    tokens.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Cached data, embedded content, and similar storage
-                    mechanisms.
-                  </PolicyItem>
-                </PolicyList>
-              </PolicySection>
-
-              <PolicySection
-                id="categories"
-                number="4"
-                title="Cookie Categories"
-              >
                 <p>
-                  AkiGO may classify cookies and similar technologies according
-                  to their purpose. Categories may include essential,
-                  preference, performance, analytics, advertising, and security
-                  technologies.
-                </p>
-
-                <p>
-                  Not every category is necessarily active. AkiGO should maintain
-                  a current cookie inventory and update this Policy and any
-                  consent interface whenever vendors or technologies change.
+                  Session storage holds data for a browser tab, including your temporary ride draft.
+                  Reloading the page can leave that draft in place. Your browser can also cache
+                  files such as images. Clearing cookies alone may leave other site data in place.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="essential"
-                number="5"
-                title="Essential Cookies"
-              >
+              <PolicySection id="categories" number="4" title="Cookie Categories">
                 <p>
-                  Essential cookies support website functions that are necessary
-                  to provide a requested service, maintain security, or operate
-                  core features.
+                  The categories below explain common uses for cookies and related technologies.
+                  Some describe how a technology works in general. Listing a category here
+                  does not mean it runs on every page.
                 </p>
-
-                <PolicyList>
-                  <PolicyItem>Maintaining a session or authenticated state.</PolicyItem>
-                  <PolicyItem>
-                    Routing traffic and delivering website content.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Protecting forms against abuse or unauthorized requests.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Remembering privacy or cookie-consent choices.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Supporting security, fraud prevention, and load balancing.
-                  </PolicyItem>
-                </PolicyList>
-
                 <p>
-                  Essential cookies generally cannot be disabled through a
-                  cookie-preference tool because the website may not function
-                  correctly without them. They may still be blocked through
-                  browser settings, but doing so can break important features.
+                  See <a href="#preferences">what AkiGO saves in your browser</a> and
+                  which <a href="#third-parties">providers help deliver our services</a>.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="preferences"
-                number="6"
-                title="Preference Cookies"
-              >
+              <PolicySection id="essential" number="5" title="Essential Cookies">
                 <p>
-                  Preference cookies may remember choices that change how the
-                  website appears or behaves.
-                </p>
-
-                <PolicyList>
-                  <PolicyItem>Language or regional preferences.</PolicyItem>
-                  <PolicyItem>Display, theme, or interface preferences.</PolicyItem>
-                  <PolicyItem>Accessibility-related selections.</PolicyItem>
-                  <PolicyItem>
-                    Previously selected website or form options.
-                  </PolicyItem>
-                </PolicyList>
-
-                <p>
-                  If preference cookies are not enabled, some settings may need
-                  to be selected again during a later visit.
+                  Essential cookies can keep a session open or help route requests. Some
+                  features also depend on other browser storage. If you block session storage,
+                  the ride planner may be unable to open ride options with your addresses.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="performance"
-                number="7"
-                title="Performance Cookies"
-              >
+              <PolicySection id="preferences" number="6" title="What AkiGO Saves">
                 <p>
-                  Performance technologies may help identify technical problems,
-                  measure page speed, understand browser compatibility, diagnose
-                  errors, and improve reliability.
+                  When you select a language or city in the footer, AkiGO saves that choice in
+                  local storage. The ride planner uses separate session storage for a temporary draft.
                 </p>
-
+                <div className="akc-inventory">
+                  <div>
+                    <h3>Language</h3>
+                    <p><code>akigo-language</code></p>
+                    <p>Remembers your English or Spanish selection in local storage. There is no fixed expiration date.</p>
+                  </div>
+                  <div>
+                    <h3>Location</h3>
+                    <p><code>akigo-selected-location</code></p>
+                    <p>Remembers your city, state, state code and country in local storage for future visits. There is no fixed expiration date.</p>
+                  </div>
+                  <div>
+                    <h3>Temporary ride draft</h3>
+                    <p><code>akigo:web-ride-draft:v1</code></p>
+                    <p>When you open ride options, the planner saves your pickup and drop-off addresses and an expiration time in this tab’s session storage. It can reuse the draft for up to 10 minutes.</p>
+                  </div>
+                </div>
                 <p>
-                  Information may include page-load timing, error details,
-                  browser and device characteristics, application version,
-                  connection information, and interaction events.
+                  Older location records may also contain coordinates. To remove an old
+                  record, <a href="#manage">reset your location</a>. New city selections omit coordinates.
                 </p>
-
                 <p>
-                  AkiGO should configure performance tools to collect only what
-                  is reasonably necessary and should avoid sending sensitive
-                  information through diagnostic events.
-                </p>
-              </PolicySection>
-
-              <PolicySection
-                id="analytics"
-                number="8"
-                title="Analytics Cookies"
-              >
-                <p>
-                  Analytics cookies may help AkiGO understand how visitors find
-                  and use the website, including pages viewed, navigation paths,
-                  traffic sources, session duration, general location,
-                  interactions, and feature usage.
-                </p>
-
-                <p>
-                  AkiGO should not state that a particular analytics service is
-                  active unless it is actually enabled. Before enabling
-                  analytics, AkiGO should confirm whether consent, opt-out,
-                  vendor-contract, retention, or state privacy requirements
-                  apply.
-                </p>
-
-                <p>
-                  Where required, analytics technologies will be disabled until
-                  the visitor provides the necessary consent.
+                  Resetting your language or city leaves the ride draft alone.
+                  See <a href="#retention">how long the draft can stay in your browser</a>.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="advertising"
-                number="9"
-                title="Advertising Cookies"
-              >
+              <PolicySection id="performance" number="7" title="Performance Cookies">
                 <p>
-                  AkiGO does not currently intend to use cross-site advertising,
-                  remarketing, or behavioral advertising cookies on the
-                  marketing website.
-                </p>
-
-                <p>
-                  If advertising, attribution, social-media, or remarketing
-                  technologies are introduced, AkiGO will update this Policy and
-                  provide any legally required notice, consent, opt-out control,
-                  or “Do Not Sell or Share” mechanism before using them.
-                </p>
-
-                <p>
-                  Some privacy laws may define certain advertising or analytics
-                  disclosures as “sale,” “sharing,” or “targeted advertising”
-                  even when no money is exchanged.
+                  Performance cookies can help measure how quickly pages load. AkiGO’s hosting
+                  service also reports request counts, response times and errors. These reports
+                  are separate from the preferences saved in your browser.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="security"
-                number="10"
-                title="Security Technologies"
-              >
+              <PolicySection id="analytics" number="8" title="Analytics Cookies">
                 <p>
-                  Security technologies may help protect AkiGO, visitors, forms,
-                  accounts, and infrastructure from abuse and unauthorized
-                  activity.
+                  Analytics cookies can help a website recognize a returning browser, count
+                  visits or understand how people move between pages. AkiGO’s language and
+                  city settings remember your choices and do not record your browsing history.
                 </p>
-
-                <PolicyList>
-                  <PolicyItem>
-                    Detecting suspicious requests, bots, scraping, or automated
-                    abuse.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Protecting forms and preventing fraudulent submissions.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Maintaining session integrity and authentication.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Supporting rate limits, network security, and incident
-                    response.
-                  </PolicyItem>
-                </PolicyList>
+                <p>
+                  Where consent is required for analytics, AkiGO will ask before enabling
+                  those tools. You can <Link href={privacyForm}>ask about tracking on a specific page</Link>.
+                </p>
               </PolicySection>
 
-              <PolicySection
-                id="third-parties"
-                number="11"
-                title="Third-Party Technologies"
-              >
+              <PolicySection id="advertising" number="9" title="Advertising Cookies">
                 <p>
-                  Some website features may depend on third-party services. Those
-                  providers may use cookies or similar technologies under their
-                  own policies.
+                  Advertising cookies can connect activity across sites to select ads or
+                  measure their effect. AkiGO has no current plans to use cross-site
+                  advertising, remarketing or behavioral advertising cookies on our marketing website.
                 </p>
+                <p>
+                  If that changes, AkiGO will update this policy and provide any required
+                  notice, consent options and opt-out controls before using these technologies.
+                </p>
+              </PolicySection>
 
+              <PolicySection id="security" number="10" title="Security Technologies">
+                <p>
+                  AkiGO can check for repeated requests and limit submissions to protect
+                  forms from abuse. These checks can use information that accompanies a
+                  request, such as the network address and browser type. Resetting a
+                  language or city leaves these protections in place.
+                </p>
+              </PolicySection>
+
+              <PolicySection id="third-parties" number="11" title="Other Providers">
+                <p>
+                  The services involved depend on what you do on the website. A service can
+                  process a request without setting a cookie in your browser.
+                </p>
                 <div className="akc-examples">
-                  {thirdPartyExamples.map(({ title, text }) => (
+                  {providers.map(({ title, text }) => (
                     <div key={title}>
-                      <h3 className="font-bold text-white">{title}</h3>
-                      <p>
-                        {text}
-                      </p>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
                     </div>
                   ))}
                 </div>
-
                 <p>
-                  Before launch, AkiGO should publish an accurate cookie or
-                  vendor list identifying active providers, purposes, cookie
-                  names where practical, and typical retention periods.
+                  Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a> and
+                  the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Turnstile Privacy Addendum</a>.
+                  You can review stored site data in
+                  your <a href="#browser-controls">browser settings</a>.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="retention"
-                number="12"
-                title="Cookie Retention"
-              >
-                <p>
-                  Cookie retention depends on the technology and purpose.
-                </p>
-
+              <PolicySection id="retention" number="12" title="Storage Time">
                 <PolicyList>
-                  <PolicyItem>
-                    Session cookies may be removed when the browser closes.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Persistent cookies may remain until a stated expiration date
-                    or until deleted.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Local storage may remain until the website, application, or
-                    user removes it.
-                  </PolicyItem>
-                  <PolicyItem>
-                    Security records and consent records may be retained longer
-                    when reasonably necessary for compliance, fraud prevention,
-                    or dispute resolution.
-                  </PolicyItem>
+                  <PolicyItem><strong>Session cookies</strong> usually expire when the browser session ends.</PolicyItem>
+                  <PolicyItem><strong>Persistent cookies</strong> can stay until their expiration date or until you or your browser remove them.</PolicyItem>
+                  <PolicyItem><strong>Saved language and city</strong> stay in local storage until you change or reset them, clear site data or your browser removes them.</PolicyItem>
+                  <PolicyItem><strong>Ride drafts</strong> expire after 10 minutes. The addresses can remain in session storage after that until the draft is removed, a new draft replaces it or the tab’s session ends.</PolicyItem>
                 </PolicyList>
-
                 <p>
-                  AkiGO should configure retention periods to be no longer than
-                  reasonably necessary for the stated purpose.
+                  Clearing browser data leaves records already sent to AkiGO in place.
+                  See our <Link href="/privacy">Privacy Policy</Link> for information about record retention.
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="manage"
-                number="13"
-                title="Managing Cookies"
-              >
+              <PolicySection id="manage" number="13" title="Manage Saved Choices">
                 <p>
-                  Where a cookie-preference tool is available, you may be able to
-                  accept or reject nonessential categories and update your
-                  choices later.
+                  Reset either choice for this browser. Your other preferences, account and
+                  submitted requests stay the same.
                 </p>
-
+                <CookiePreferences />
                 <p>
-                  Essential cookies may remain active because they support
-                  requested website functions, security, and consent
-                  preferences.
-                </p>
-
-                <p>
-                  Deleting cookies can remove saved choices. You may need to set
-                  your preferences again on a later visit or on another browser
-                  or device.
+                  Choose another language or city in the <a href="#website-preferences">website footer</a>.
+                  If storage is unavailable, or you want to change location permissions,
+                  use your <a href="#browser-controls">browser settings</a>.
                 </p>
               </PolicySection>
 
@@ -687,23 +518,15 @@ export default function CookiePolicyPage() {
                 </p>
               </PolicySection>
 
-              <PolicySection
-                id="children"
-                number="16"
-                title="Children’s Privacy"
-              >
+              <PolicySection id="children" number="16" title="Children’s Privacy">
                 <p>
-                  AkiGO’s website is not directed to children under thirteen.
-                  Persistent identifiers and similar technologies can be treated
-                  as personal information under children’s privacy laws when
-                  used in services directed to children or when AkiGO has actual
-                  knowledge that a user is a child.
+                  AkiGO’s website is not directed to children under thirteen. We do not knowingly
+                  use tracking tools to profile children or target them with ads.
                 </p>
-
                 <p>
-                  AkiGO should not knowingly use nonessential tracking
-                  technologies to profile children or deliver targeted
-                  advertising to children.
+                  If you believe a child has shared personal information through the website or have a concern
+                  about tracking, <Link href={privacyForm}>contact our privacy team</Link>.
+                  Please leave sensitive details out of your initial message.
                 </p>
               </PolicySection>
 
@@ -728,45 +551,14 @@ export default function CookiePolicyPage() {
 
               <PolicySection id="contact" number="18" title="Contact Us">
                 <p>
-                  Questions about cookies, website storage, or privacy choices
-                  may be directed to:
+                  Use the <Link href={privacyForm} id="cookie-contact-path">privacy request form</Link> to
+                  ask AkiGO Technologies LLC about cookies, saved choices or a service you used.
+                  Include the page and what happened. Leave out passwords, verification codes
+                  and full payment card numbers.
                 </p>
-
-                <div className="rounded-2xl border border-white/[0.09] bg-black/45 p-5">
-                  <p className="font-bold text-white">
-                    AkiGO Technologies LLC
-                  </p>
-
-                  <p className="mt-2">
-                    Email:{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Cookie%20Policy`}
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </p>
-
-                  <p className="mt-2">
-                    Contact page:{" "}
-                    <Link
-                      href={privacyForm} id="cookie-contact-path"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /contact
-                    </Link>
-                  </p>
-
-                  <p className="mt-2">
-                    Privacy Policy:{" "}
-                    <Link
-                      href="/privacy" id="cookie-privacy-path"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /privacy
-                    </Link>
-                  </p>
-                </div>
+                <p>
+                  You can also read the <Link href="/privacy" id="cookie-privacy-path">AkiGO Privacy Policy</Link>.
+                </p>
               </PolicySection>
               <div className="akc-end">
                 <a href="#policy">Back to the beginning <ArrowRight aria-hidden="true" size={16} /></a>
@@ -785,13 +577,13 @@ export default function CookiePolicyPage() {
             <div className="akc-options">
               {[
                 { icon: Settings2, title: "Saved choices", id: "manage", image: "choices",
-                  text: "See what happens to your settings when you clear cookies." },
+                  text: "View or reset the language and city saved in this browser." },
                 { icon: MonitorCog, title: "Browser settings", id: "browser-controls", image: "browser",
                   text: "Find cookie instructions for Chrome, Safari, Firefox or Edge." },
                 { icon: TimerReset, title: "Storage time", id: "retention", image: "storage",
                   text: "Learn which data can stay on your device after you close your browser." },
                 { icon: Globe2, title: "Other providers", id: "third-parties", image: "providers",
-                  text: "See how services such as maps and payments may use cookies." },
+                  text: "See who helps deliver pages and find locations." },
               ].map(({icon: Icon, title, id, text, image}) => (
                 <a className="akc-control" key={id} href={"#" + id}>
                   <div className="akc-control-art" aria-hidden="true">
@@ -827,7 +619,7 @@ export default function CookiePolicyPage() {
           <div>
             <p className="akc-overline">Privacy questions</p>
             <h2 className="font-display" id="request-title">Need help with cookies or website data?</h2>
-            <p>Contact AkiGO for questions about cookies, browser storage, tracking technologies, or privacy controls.</p>
+            <p>Ask about cookies, browser storage or privacy settings. The contact form opens with Privacy Request selected.</p>
           </div>
           <Link href={privacyForm} className="akc-button">
             Contact AkiGO <ArrowRight size={18} aria-hidden="true" />

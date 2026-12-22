@@ -251,7 +251,6 @@ main:has(> .akc-page) { overflow: clip; }
 @media print {
   .akc-page { padding:0; }
   .akc-intro { color:black; font-size:10.5pt; margin:1em 0; line-height:1.45; }
-  .akc-body :is(#cookie-contact-path,#cookie-privacy-path)::before { content:"https://akigo.org"; }
 }
 
 .akc-page { font-family:Arial,Helvetica,sans-serif; }
@@ -389,4 +388,52 @@ main:has(> .akc-page) { overflow: clip; }
   .akc-page .akc-request h2,.akc-page .akc-request h2+p,
   .akc-page .akc-request .akc-button { grid-column:1/-1; margin:0; }
   .akc-page .akc-request .akc-button { width:100%; margin-top:.25rem; }
+}
+
+/* Inventory and controls for the two local website preferences */
+.akc-heading a, .akc-intro a, .akc-body > p a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.akc-heading a, .akc-intro a { color: var(--lime); font-weight: 650; }
+.akc-body > .akc-inventory, .akc-body > .akc-prefs {
+  padding: 0; background: #0f130f; border-radius: 18px; border-color: #2d372b;
+}
+.akc-inventory > div, .akc-pref { padding: 1.1rem 1.25rem; }
+.akc-inventory > div + div, .akc-pref + .akc-pref { border-top: 1px solid #2a3229; }
+.akc-inventory h3, .akc-pref h3 { color: white; font-size: 1.06rem; font-weight: 700; line-height: 1.4; }
+.akc-inventory p { line-height: 1.55; font-size: .98rem; }
+.akc-inventory code { color: #b6ed61; font-size: .89rem; overflow-wrap: anywhere; }
+.akc-pref { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1rem; }
+.akc-pref-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; background: #1b2912;
+  color: var(--lime); border-radius: 14px;
+}
+.akc-pref [role=status] { overflow-wrap: anywhere; display: block; color:#c4cec1; font-size: .94rem; line-height: 1.45; margin-top: .15rem; }
+.akc-pref button {
+  display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px;
+  min-width: 10.5rem; background: var(--lime); border: 1px solid transparent; color: #10150a;
+  border-radius: 100px; font-size: .9rem; font-weight: 700; line-height: 1.2; padding: .7rem 1rem;
+}
+.akc-pref button:not(:disabled):hover { background: #afff37; }
+.akc-pref button:disabled {
+  background: #191f18; border-color: #374134; color: #a8b1a5; cursor: default;
+}
+.akc-pref button svg { flex: none; }
+.akc-prefs noscript { display: block; padding: .8rem 1.25rem; }
+@media screen and (max-width: 530px) {
+  .akc-inventory > div, .akc-pref { padding: 1rem; }
+  .akc-pref { grid-template-columns: auto minmax(0,1fr); gap: .75rem; }
+  .akc-pref button { grid-column: 1 / -1; width: 100%; min-width: 0; }
+}
+@media (scripting: none) { .akc-prefs .akc-pref { display: none; } }
+@media print {
+  .akc-body > .akc-prefs { display: none !important; }
+  #manage .akc-body > p:first-child::after {
+    content: " Visit https://akigo.org/cookies#manage to reset a choice."; font-weight: 600;
+  }
+  .akc-body > .akc-inventory > div { padding: .45em 0; border: 0; break-inside: avoid; }
+  .akc-inventory h3, .akc-inventory code, .akc-intro a { color: black; font-size: 10.5pt; }
+  .akc-body :is(#cookie-contact-path,#cookie-privacy-path)::after {
+    content: " (https://akigo.org" attr(href) ")"; font-weight: 400; font-size: 9pt;
+  }
 }
