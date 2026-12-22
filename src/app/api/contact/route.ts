@@ -17,6 +17,7 @@ const ALLOWED_INQUIRY_TYPES = new Set([
   "Business partnership",
   "Safety support",
   "Privacy Request",
+  "Accessibility support",
   "Media or press",
   "Careers",
   "Other",

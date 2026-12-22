@@ -1,37 +1,18 @@
-import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Captions,
-  Check,
-  Contrast,
-  Ear,
-  Eye,
-  FileText,
-  Focus,
-  Hand,
-  Keyboard,
-  Languages,
-  MessageCircle,
-  MonitorSmartphone,
-  MousePointer2,
-  ScanText,
-  Settings2,
-  ShieldCheck,
-  Smartphone,
-  Type,
-  UserRoundCheck,
-  Volume2,
-} from "lucide-react";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Link2, List, Printer, Search, X } from "lucide-react";
+import { MarketingLayout } from "@/components/marketing";
+import AccessibilityReader from "./AccessibilityReader";
+import "./accessibility-reader.css";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+export const metadata: Metadata = {
+  title: "Accessibility Statement | AkiGO",
+  description: "Read about accessibility on AkiGO, find ways to get help, report a barrier or ask for information in another format.",
+};
 
 const EFFECTIVE_DATE = "July 31, 2026";
-const LAST_UPDATED = "July 31, 2026";
+const LAST_UPDATED = "December 22, 2026";
+const FEEDBACK = "/contact?inquiry=accessibility#contact-form";
 const CONTACT_EMAIL = "akigo678@gmail.com";
 
 const tableOfContents = [
@@ -54,836 +35,259 @@ const tableOfContents = [
   { id: "response", label: "17. How We Review Reports" },
   { id: "changes", label: "18. Updates to This Statement" },
   { id: "contact", label: "19. Contact Information" },
-];
+] as const;
 
-const accessibilityAreas = [
-  {
-    icon: Keyboard,
-    title: "Keyboard access",
-    text: "Navigation, links, controls, and forms should be usable without requiring a mouse.",
-  },
-  {
-    icon: Focus,
-    title: "Visible focus",
-    text: "Interactive elements should provide a clear visible focus indicator.",
-  },
-  {
-    icon: Contrast,
-    title: "Color and contrast",
-    text: "Text and controls should remain readable and should not rely on color alone.",
-  },
-  {
-    icon: ScanText,
-    title: "Clear structure",
-    text: "Headings, labels, landmarks, and content order should support understandable navigation.",
-  },
-  {
-    icon: Eye,
-    title: "Text alternatives",
-    text: "Meaningful images and icons should include appropriate text alternatives where needed.",
-  },
-  {
-    icon: Smartphone,
-    title: "Responsive access",
-    text: "Content should remain usable across desktop, tablet, mobile, and zoomed layouts.",
-  },
-];
+const areas = [
+  ["keyboard", "keyboard", "Keyboard access", "Move between links, buttons and form fields without a mouse."],
+  ["focus", "focus", "Visible focus", "See which button or field you’ve reached as you move through a page."],
+  ["contrast", "visual", "Color and contrast", "Read a trip update or spot an error without relying on color alone."],
+  ["structure", "features", "Clear structure", "Use headings and labels to find the next step in a task."],
+  ["alternatives", "screen-readers", "Text alternatives", "Hear what an icon does or get route information in words."],
+  ["responsive", "mobile", "Responsive access", "Use a smaller screen or larger text while keeping controls within reach."],
+] as const;
 
-const supportFeatures = [
-  "Semantic headings and page landmarks",
-  "Descriptive page titles and link text",
-  "Visible keyboard focus indicators",
-  "Form labels and required-field identification",
-  "Error messages that explain how to correct a problem",
-  "Text resizing and browser zoom support",
-  "Reduced reliance on color alone",
-  "Alternative text for meaningful visual content",
-  "Consistent navigation and help locations",
-  "Touch targets designed for practical interaction",
-];
+const questions = [
+  ["How can I get directions without a map?", "Tell us which route or part of the map is hard to use. You can ask for written directions, a pickup landmark or a description of the drop-off point."],
+  ["Can I get a transcript or captions?", "Share the title or link of the audio or video. Tell us whether captions, a transcript or a written summary would help."],
+  ["What if I can’t swipe or drag?", "Name the screen and what you want to do, such as moving a pickup pin. Ask whether there’s a button, keyboard command or another way to complete that step."],
+  ["What if the form itself is hard to use?", <>Email <strong>{CONTACT_EMAIL}</strong> with the page name and the step where you got stuck. You can ask for simpler instructions or another way to send your request.</>],
+] as const;
 
-const knownLimitations = [
-  {
-    title: "Third-party embedded services",
-    text: "Maps, payment interfaces, app-store content, and other embedded services may have accessibility behavior controlled by their providers.",
-  },
-  {
-    title: "New and developing features",
-    text: "Some AkiGO features remain under development and may not yet meet every intended accessibility requirement.",
-  },
-  {
-    title: "Generated or uploaded content",
-    text: "User, merchant, driver, or partner-submitted images, documents, descriptions, and attachments may not always include complete accessibility information.",
-  },
-  {
-    title: "Complex map interactions",
-    text: "Interactive maps and live route visualizations may require alternative text-based trip or delivery information.",
-  },
-];
-
-const feedbackDetails = [
-  "The page, feature, or screen where the issue occurred",
-  "A short description of the accessibility barrier",
-  "The device and browser or app version being used",
-  "The assistive technology being used, if applicable",
-  "The format or alternative that would be most helpful",
-];
-
-function StatementSection({
-  id,
-  number,
-  title,
-  children,
-}: {
-  id: string;
-  number: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      className="scroll-mt-28 border-b border-white/[0.07] py-10 first:pt-0 last:border-b-0"
-    >
-      <div className="flex items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.07] text-sm font-extrabold text-[#96ed08]">
-          {number}
-        </span>
-
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-white sm:text-3xl">
-            {title}
-          </h2>
-
-          <div className="mt-5 space-y-5 text-[15px] leading-7 text-white/58">
-            {children}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatementList({ children }: { children: React.ReactNode }) {
-  return <ul className="space-y-3 pl-1">{children}</ul>;
-}
-
-function StatementItem({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <Check
-        size={16}
-        strokeWidth={2.6}
-        className="mt-1.5 shrink-0 text-[#96ed08]"
-      />
-      <span>{children}</span>
-    </li>
-  );
-}
+const text: Record<(typeof tableOfContents)[number]["id"], ReactNode> = {
+  commitment: <>
+    <p>AkiGO Technologies LLC works to make our websites and apps easier to use for people with disabilities. That includes people with visual, hearing, mobility, speech, cognitive and neurological disabilities.</p>
+    <p>We consider how people use screen readers, keyboards, voice control, switches, magnification, captions and other assistive tools as we plan, design, build, test and update our products and support services.</p>
+  </>,
+  standard: <>
+    <p>Our goal is to meet Level AA of the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>. These guidelines describe how to make content easier to perceive, operate and understand, and how to make it work with assistive technology.</p>
+    <p>We are working toward that goal. Some pages, app screens, components and third-party services may fall short of the standard.</p>
+    <p>Disability, consumer protection, transportation, employment and public accommodation laws may also apply.</p>
+  </>,
+  scope: <>
+    <p>This statement covers AkiGO services that link here. They include our website, rider and driver apps, deliveries, business tools, account screens, help and safety information, and support forms.</p>
+    <p>Employment, business partnerships, transportation, healthcare services, physical locations and specialized programs may have separate accessibility requirements or accommodations.</p>
+  </>,
+  features: <>
+    <p>Here’s what we aim to provide. Features can vary by page, app, device and stage of development.</p>
+    <ul>
+      <li>Page titles, headings and landmarks that help you find your place.</li>
+      <li>Descriptive links, consistent menus and easy-to-find help.</li>
+      <li>Visible keyboard focus and buttons large enough to tap.</li>
+      <li>Labels for required fields and errors that explain how to make a correction.</li>
+      <li>Layouts that adjust when you enlarge text or zoom in.</li>
+      <li>Text descriptions for meaningful images and cues that work without color.</li>
+    </ul>
+  </>,
+  keyboard: <>
+    <p>You should be able to use a keyboard or equivalent input to move through links, buttons, menus, forms and dialogs in a logical order. On this page, use Tab to move forward and Shift + Tab to move back.</p>
+    <p id="focus" tabIndex={-1}><strong>Visible focus.</strong> A clear outline should show which control you’re on. Headers and pop-ups should leave that control visible. If a dialog keeps focus inside it, you should be able to close it and return to the page.</p>
+    <p>In the statement search, press Enter to jump to the first match. Press Escape to clear your search. On smaller screens, press Escape again to close the contents.</p>
+  </>,
+  visual: <>
+    <p>We aim for readable text, strong contrast and enough space between controls. You should be able to enlarge text or zoom in and read it without unnecessary side-to-side scrolling.</p>
+    <p>Trip updates, errors, warnings and confirmations should include words or icons. Their meaning should be clear without relying on color, position, shape or animation alone. Motion should avoid flashing and respect reduced-motion settings where supported.</p>
+  </>,
+  "screen-readers": <>
+    <p>We aim to use headings in reading order, page landmarks, form labels and descriptive control names. A screen reader should be able to announce important changes, such as a form error.</p>
+    <p>Images and icons that carry meaning should have a text equivalent. Screen readers should skip purely decorative images. Maps, charts and other complex visuals may need a separate description.</p>
+  </>,
+  forms: <>
+    <p>Forms should identify required fields, show clear instructions and explain which field needs attention and how to fix it. Wherever practical, we aim to keep valid entries so you don’t have to enter them again.</p>
+    <p>Signing in should avoid unnecessary memory tests, puzzles or steps that are difficult to complete with assistive technology.</p>
+  </>,
+  media: <>
+    <p>For recorded video with speech, we aim to provide captions or an equivalent alternative. Audio recordings should include a transcript where needed. Visual details that matter to the story may need audio description or an explanation in writing.</p>
+    <p>If sound plays automatically, you should be able to pause, stop or control it with accessible controls.</p>
+  </>,
+  mobile: <>
+    <p>Our rider and driver apps aim to support device text sizes, screen readers, changes in orientation and a logical focus order. Buttons should have clear labels and enough room to tap.</p>
+    <p>Where practical, we check maps, gestures, location controls, notifications, live trip updates and safety tools with iOS VoiceOver, Android TalkBack, keyboards, switch control, magnification and voice input.</p>
+  </>,
+  "continuous-improvement": <>
+    <p>We review feedback and evaluate accessibility as we plan and release updates. Our checks may include automated tests, keyboard and screen reader reviews, contrast checks and testing at different zoom levels and screen sizes.</p>
+    <p>We also review everyday tasks by hand where practical. Feedback from people who use AkiGO can reveal barriers that automated tools miss.</p>
+  </>,
+  compatibility: <>
+    <p>We design for current versions of Chrome, Safari, Firefox and Microsoft Edge, as well as modern iOS and Android devices.</p>
+    <p>Your experience can vary with your browser, operating system, device settings and assistive tools. Updating your software may help. If you still run into a barrier, you can <a href={FEEDBACK}>ask for help</a>.</p>
+  </>,
+  limitations: <>
+    <p>As we develop and test our services, you may encounter these barriers.</p>
+    <ul>
+      <li><strong>Embedded tools.</strong> Map providers, payment services and app stores control how parts of their products work.</li>
+      <li><strong>New features.</strong> A feature still in development may be missing some accessibility support.</li>
+      <li><strong>Uploads.</strong> Images, documents and attachments from users, drivers, merchants and partners may lack descriptions.</li>
+      <li><strong>Live routes.</strong> You may need written trip or delivery details to follow a route shown on a map.</li>
+    </ul>
+    <p>We update this section as we identify and fix barriers.</p>
+  </>,
+  "third-party": <>
+    <p>Other companies may provide maps, payments, app store pages, identity checks, messaging tools, documents and embedded content. We consider accessibility when choosing and setting up those services, but we have limited control over them.</p>
+    <p>If a provider’s tool blocks your progress, we’ll look for another way to help where reasonably possible.</p>
+  </>,
+  alternatives: <>
+    <p>If you can’t use a feature, map, form or document, tell us what you need. Where reasonably possible, we can describe an image, provide another format, guide you through a step or suggest another way to complete it.</p>
+    <p>Options depend on your request, the service, available technology, safety, identity checks and legal requirements.</p>
+    <p><a href={FEEDBACK}>Request another format or way to get help</a></p>
+  </>,
+  feedback: <>
+    <p>In the <a href={FEEDBACK}>accessibility support form</a>, tell us what you were trying to do, where you got stuck and what would help. If you know the page name, device, browser, app version or assistive tool, those details can help us reproduce the issue.</p>
+    <p>Leave out passwords, verification codes, full card numbers, medical details and any other sensitive information we don’t need.</p>
+  </>,
+  response: <>
+    <p>We consider how often the issue happens, how many people it affects, whether it creates a safety risk, which services it affects and whether there’s another way to finish the task.</p>
+    <p>We can’t promise a fixed resolution time. Some fixes require design or engineering work, coordination with a provider, legal review or a larger product update. When practical, we offer a temporary alternative while we work on a longer-term fix.</p>
+  </>,
+  changes: <p>We may revise this statement as our services, standards, testing methods, known limitations, contact options and legal obligations change. We’ll update the date at the top of the page and may share significant changes separately.</p>,
+  contact: <>
+    <p>Contact AkiGO Technologies LLC to report a barrier, ask a question or request an alternative format.</p>
+    <p><a href={FEEDBACK}>Open the accessibility support form</a></p>
+    <p>If you can’t use the form, email <strong>{CONTACT_EMAIL}</strong>. For general support, visit the <a href="/help">Help Center</a>.</p>
+  </>,
+};
 
 export default function AccessibilityPage() {
   return (
-    <MarketingLayout>
-      <main className="bg-[#050505]">
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="h-[1080px] w-full sm:h-[950px] lg:h-[880px]">
-            <img
-              src="/images/accessibility/akigo-accessibility-office.png"
-              alt="A wheelchair user and AkiGO team member working together in an accessible office"
-              className="h-full w-full object-cover object-[62%_center] lg:object-center"
-            />
-          </div>
-
-          <div className="site-container relative z-10 -mt-[1080px] grid min-h-[1080px] items-center py-12 sm:-mt-[950px] sm:min-h-[950px] lg:-mt-[880px] lg:min-h-[880px] lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="max-w-[760px] text-black [text-shadow:0_2px_14px_rgba(255,255,255,.75)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08] [text-shadow:none]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO accessibility
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.97] tracking-[-0.06em] sm:text-6xl lg:text-[4.6rem]">
-                Designed for more people to
-                <br />
-                <span className="text-[#518500]">move with confidence.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[650px] text-lg font-semibold leading-8 text-black/85">
-                AkiGO is committed to improving digital accessibility across our
-                website, mobile experiences, support tools, ride services,
-                delivery services, and business platform.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#commitment" className={primaryButton}>
-                  Read our commitment
-                  <ArrowRight size={18} />
-                </a>
-
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Accessibility%20Feedback`}
-                  className={secondaryButton}
-                >
-                  Report an accessibility issue
-                </a>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 [text-shadow:none]">
-                {[
-                  { icon: Keyboard, label: "Keyboard access" },
-                  { icon: Eye, label: "Screen readers" },
-                  { icon: Contrast, label: "Readable contrast" },
-                  { icon: Type, label: "Text resizing" },
-                  { icon: Captions, label: "Media access" },
-                  { icon: Smartphone, label: "Mobile access" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 rounded-2xl border border-white/20 bg-black/85 p-3 text-white shadow-lg">
-                    <Icon size={21} className="shrink-0 text-[#96ed08]" />
-                    <span className="text-sm font-bold">{label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7 flex flex-wrap gap-3 text-sm text-white [text-shadow:none]">
-                <span className="rounded-full border border-white/20 bg-black/85 px-4 py-2">
-                  Effective: {EFFECTIVE_DATE}
-                </span>
-                <span className="rounded-full border border-white/20 bg-black/85 px-4 py-2">
-                  Last updated: {LAST_UPDATED}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-[#96ed08]/15 bg-[#101710] py-6">
-          <div className="site-container flex items-start gap-4 rounded-2xl border border-[#96ed08]/25 bg-[#96ed08]/[0.05] p-5">
-            <AlertTriangle size={22} className="mt-1 shrink-0 text-[#96ed08]" />
-            <p className="text-sm leading-7 text-white/75">
-              AkiGO is committed to designing and improving its digital experiences in alignment with WCAG 2.2 Level AA. Accessibility is an ongoing process, and we continue to evaluate, test, and improve our products as the platform evolves.
-            </p>
-          </div>
-        </section>
-
-        {/* ACCESSIBILITY AREAS */}
-        <section className="border-t border-white/[0.06] bg-[#080b08] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Accessibility areas
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Practical access across the experience.
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                AkiGO’s accessibility work is intended to support people with a
-                wide range of visual, hearing, mobility, speech, cognitive, and
-                neurological disabilities.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {accessibilityAreas.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-[#96ed08]/15 bg-[linear-gradient(150deg,#151a13,#0b0d0b)] p-7 shadow-[0_18px_44px_rgba(0,0,0,.2)] transition hover:-translate-y-1 hover:border-[#96ed08]/45"
-                >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={24} />
-                    </div>
-
-                    <h3 className="font-display mt-7 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/65">{text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* STATEMENT CONTENT */}
-        <section className="border-t border-white/[0.06] bg-[#070807] py-16 sm:py-20">
-          <div className="site-container grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-[1.5rem] border border-[#96ed08]/15 bg-[#101410] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <FileText size={20} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                      Contents
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Accessibility Statement
-                    </p>
-                  </div>
+    <>
+      <a className="aka-skip" href="#statement">Skip to accessibility statement</a>
+      <MarketingLayout>
+      <div className="aka-page" lang="en">
+        <section className="aka-hero" aria-labelledby="accessibility-heading">
+          <div className="aka-scene">
+            <img src="/images/accessibility/akigo-accessibility-office.png" width={1672} height={941}
+                 fetchPriority="high" alt="A wheelchair user and an AkiGO team member working together at a laptop." />
+            <div className="site-container">
+              <div className="aka-lead">
+                <div className="aka-tag">AkiGO accessibility</div>
+                <h1 id="accessibility-heading">Accessibility <span>Statement.</span></h1>
+                <p>If a page, app or form gets in your way, tell us where you got stuck. You can also ask for information in a different format.</p>
+                <div className="aka-actions">
+                  <a className="aka-button" href={FEEDBACK}>Report a barrier <ArrowRight size={18} aria-hidden="true" /></a>
+                  <a className="aka-button aka-secondary" href="#statement">Read statement</a>
                 </div>
+                <div className="aka-dates">
+                  <span>Effective {EFFECTIVE_DATE}</span>
+                  <span>Last updated {LAST_UPDATED}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="aka-areas site-container" aria-labelledby="accessibility-areas">
+          <p className="aka-overline">Accessibility areas</p>
+          <h2 id="accessibility-areas">Ways to use AkiGO</h2>
+          <p className="aka-intro">We’re working toward <a href="#standard">WCAG 2.2 Level AA</a>. Choose a topic to read what we aim to support and where you may still run into barriers.</p>
+          <div className="aka-grid">
+            {areas.map(([image, target, title, caption]) => (
+              <a className="aka-card" key={image} href={"#" + target}>
+                <img src={"/images/accessibility/areas/" + image + ".webp"} width={618} height={412}
+                     alt="" loading="lazy" decoding="async" />
+                <div>
+                  <h3>{title} <ArrowUpRight size={21} aria-hidden="true" /></h3>
+                  <p>{caption}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
-                <nav
-                  aria-label="Accessibility Statement sections"
-                  className="mt-5 max-h-[62vh] space-y-1 overflow-y-auto pr-2"
-                >
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="block rounded-xl px-3 py-2 text-xs leading-5 text-white/42 transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      {item.label}
+        <section id="statement" tabIndex={-1} className="aka-reader" aria-label="Accessibility Statement">
+          <div className="site-container aka-shell">
+            <AccessibilityReader />
+            <aside className="aka-side">
+              <div className="aka-tools">
+                <div className="aka-name">
+                  <List aria-hidden="true" size={21} /> Contents
+                </div>
+                <button type="button" className="aka-toggle" aria-expanded="false" aria-controls="aka-menu">
+                  <List aria-hidden="true" size={20} /> Contents <ChevronDown aria-hidden="true" size={15} />
+                </button>
+                <span className="aka-place"><span>01</span> / {tableOfContents.length}</span>
+                <button type="button" className="aka-size" aria-pressed="false"
+                        aria-label="Larger statement text" title="Larger statement text">A+</button>
+                <button type="button" className="aka-print" aria-label="Print or save as PDF" title="Print or save as PDF">
+                  <Printer size={18} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="aka-menu" id="aka-menu">
+                <div role="search" className="aka-search">
+                  <Search size={17} aria-hidden="true" />
+                  <input aria-label="Search the statement" placeholder="Search the statement" type="search"
+                         maxLength={120} autoComplete="off" enterKeyHint="search" aria-controls="aka-index" />
+                  <button type="button" className="aka-clear" aria-label="Clear search" hidden>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                <div role="status" className="aka-results" aria-live="polite" />
+                <nav className="aka-index" id="aka-index" aria-label="Accessibility Statement sections">
+                  {tableOfContents.map(({id,label}, i) => (
+                    <a key={id} aria-label={label} href={"#" + id}>
+                      <span>{String(i+1).padStart(2,"0")}</span>
+                      {label.replace(/^\d+\. /,"")}
                     </a>
                   ))}
                 </nav>
               </div>
-
-              <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <div className="flex items-start gap-3">
-                  <MessageCircle
-                    size={18}
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                  />
-                  <p className="text-xs leading-5 text-white/42">
-                    Accessibility feedback helps AkiGO identify barriers that
-                    automated testing may not detect.
-                  </p>
-                </div>
-              </div>
             </aside>
-
-            <article className="rounded-[1.8rem] border border-white/[0.09] bg-[#111411] px-6 py-8 shadow-[0_24px_60px_rgba(0,0,0,.18)] sm:px-10 sm:py-10">
-              <div className="mb-10 rounded-2xl border border-[#96ed08]/18 bg-[#96ed08]/[0.05] p-5">
-                <p className="text-sm leading-7 text-white/62">
-                  AkiGO Technologies LLC (“AkiGO,” “we,” “us,” or “our”) is
-                  committed to improving access to our digital experiences for
-                  people with disabilities. Accessibility is an ongoing process
-                  involving design, engineering, content, testing, support, and
-                  user feedback.
-                </p>
+            <article className="aka-doc" aria-label="Accessibility Statement">
+              <div className="aka-print-heading">
+                <strong>AkiGO Technologies LLC</strong>
+                <p>Accessibility Statement</p>
+                <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
               </div>
-
-              <StatementSection
-                id="commitment"
-                number="1"
-                title="Our Accessibility Commitment"
-              >
-                <p>
-                  AkiGO seeks to provide digital experiences that are usable by
-                  as many people as reasonably possible, including people who
-                  use screen readers, keyboards, voice control, switch devices,
-                  magnification, captions, alternative input devices, and other
-                  assistive technologies.
-                </p>
-
-                <p>
-                  We intend to consider accessibility throughout planning,
-                  design, development, testing, content creation, support, and
-                  product updates rather than treating it as a one-time task.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="standard"
-                number="2"
-                title="Accessibility Standard"
-              >
-                <p>
-                  AkiGO is committed to designing and improving its websites and digital products in alignment with the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA.
-                </p>
-
-                <p>
-                  WCAG provides testable guidance for making digital content more perceivable, operable, understandable, and robust. Although AkiGO is working toward WCAG 2.2 Level AA alignment, we do not represent that every page, screen, component, or third-party integration has achieved full conformance.
-                </p>
-
-                <p>
-                  Accessibility obligations may also arise under applicable
-                  disability, consumer-protection, transportation, employment,
-                  and public-accommodation laws.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="scope"
-                number="3"
-                title="Scope of This Statement"
-              >
-                <p>
-                  This statement applies to AkiGO digital experiences that link
-                  to it, including the marketing website, rider application,
-                  driver application, delivery features, business tools, help
-                  content, safety content, account experiences, and support
-                  workflows.
-                </p>
-
-                <p>
-                  Separate accessibility requirements or accommodations may
-                  apply to employment, business partnerships, transportation
-                  services, healthcare-related services, physical facilities,
-                  or other specialized programs.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="features"
-                number="4"
-                title="Accessibility Features"
-              >
-                <p>
-                  Depending on the page, application, device, and stage of
-                  development, AkiGO seeks to support:
-                </p>
-
-                <StatementList>
-                  {supportFeatures.map((item) => (
-                    <StatementItem key={item}>{item}</StatementItem>
-                  ))}
-                </StatementList>
-              </StatementSection>
-
-              <StatementSection
-                id="keyboard"
-                number="5"
-                title="Keyboard and Focus Support"
-              >
-                <p>
-                  Interactive content should be operable using a keyboard or
-                  equivalent input method. Users should be able to move through
-                  links, buttons, menus, forms, dialogs, and other controls in a
-                  logical order.
-                </p>
-
-                <p>
-                  Focus indicators should remain visible and should not be
-                  obscured by sticky headers, overlays, or other content.
-                  Keyboard focus should not become trapped except where a
-                  properly managed modal experience requires it.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="visual"
-                number="6"
-                title="Visual Accessibility"
-              >
-                <p>
-                  AkiGO seeks to provide readable text, sufficient contrast,
-                  scalable layouts, understandable spacing, and controls that do
-                  not rely only on color, position, shape, or animation to
-                  communicate meaning.
-                </p>
-
-                <StatementList>
-                  <StatementItem>
-                    Text should remain usable when enlarged or zoomed.
-                  </StatementItem>
-                  <StatementItem>
-                    Content should reflow where reasonably possible without
-                    requiring unnecessary horizontal scrolling.
-                  </StatementItem>
-                  <StatementItem>
-                    Status, error, warning, and success information should use
-                    text or icons in addition to color.
-                  </StatementItem>
-                  <StatementItem>
-                    Motion and animation should avoid unnecessary flashing and
-                    should respect reduced-motion settings where supported.
-                  </StatementItem>
-                </StatementList>
-              </StatementSection>
-
-              <StatementSection
-                id="screen-readers"
-                number="7"
-                title="Screen Reader Support"
-              >
-                <p>
-                  AkiGO strives to support commonly used assistive technologies, including screen readers, screen magnifiers, voice-recognition software, keyboard-only navigation, switch devices, and mobile accessibility features. We use semantic HTML, meaningful heading order, page landmarks, form labels, accessible names, status announcements, and alternative text to support accessible navigation.
-                </p>
-
-                <p>
-                  Decorative images should generally be hidden from assistive
-                  technologies, while meaningful images should provide an
-                  equivalent text alternative. Complex maps, charts, and
-                  visualizations may require a text-based alternative.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="forms"
-                number="8"
-                title="Forms and Error Handling"
-              >
-                <p>
-                  Forms should provide visible labels, clear instructions,
-                  understandable required-field indicators, and error messages
-                  that identify the affected field and explain how to correct
-                  the problem.
-                </p>
-
-                <p>
-                  Where practical, forms should preserve valid information after
-                  an error and avoid requiring users to repeatedly enter the same
-                  information. Authentication should not unnecessarily depend on
-                  memory, puzzles, or inaccessible interactions.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="media"
-                number="9"
-                title="Audio and Video Content"
-              >
-                <p>
-                  When AkiGO publishes prerecorded video with meaningful spoken
-                  content, we seek to provide captions or an equivalent
-                  alternative. Audio-only content should include a transcript
-                  where reasonably necessary.
-                </p>
-
-                <p>
-                  Important visual information in video may require audio
-                  description or an equivalent text explanation. Media should
-                  not autoplay with sound without an accessible method to pause,
-                  stop, or control it.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="mobile"
-                number="10"
-                title="Mobile Accessibility"
-              >
-                <p>
-                  AkiGO’s rider and driver experiences are designed to support applicable mobile accessibility features, including screen readers, dynamic text where supported, logical focus order, accessible touch targets, device orientation, and clear labels for controls.
-                </p>
-
-                <p>
-                  Location, maps, gestures, notifications, live trip updates, and safety workflows are evaluated with assistive technologies such as iOS VoiceOver, Android TalkBack, keyboard access, switch control, magnification, and voice input whenever practical.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="continuous-improvement"
-                number="11"
-                title="Continuous Improvement and Testing"
-              >
-                <p>
-                  Accessibility is an ongoing process. AkiGO regularly evaluates
-                  digital experiences, reviews user feedback, and improves
-                  accessibility as new features are designed, developed, tested,
-                  and released.
-                </p>
-
-                <p>
-                  Accessibility considerations are incorporated into product
-                  planning, design reviews, engineering, content creation, and
-                  quality assurance whenever practical. Testing may include
-                  automated tools, keyboard review, screen-reader testing,
-                  contrast evaluation, zoom and reflow checks, and manual review
-                  of important user journeys.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="compatibility"
-                number="12"
-                title="Browser and Platform Compatibility"
-              >
-                <p>
-                  AkiGO designs its website to work with current versions of
-                  major browsers, including Google Chrome, Apple Safari, Mozilla
-                  Firefox, and Microsoft Edge, as well as modern iOS and Android
-                  devices.
-                </p>
-
-                <p>
-                  Accessibility behavior can vary by browser, operating system,
-                  assistive technology, device settings, and software version.
-                  Keeping browsers, operating systems, applications, and
-                  assistive technologies up to date may provide the best
-                  experience.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="limitations"
-                number="13"
-                title="Known Limitations"
-              >
-                <p>
-                  AkiGO is still developing and testing parts of the Platform.
-                  Known or reasonably anticipated limitations may include:
-                </p>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {knownLimitations.map(({ title, text }) => (
-                    <div
-                      key={title}
-                      className="rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <h3 className="font-bold text-white">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-white/44">
-                        {text}
-                      </p>
+              {tableOfContents.map(({ id, label }, i) => (
+                <section key={id} id={id} tabIndex={-1} aria-labelledby={id + "-title"} className="aka-section">
+                  <div className="aka-content">
+                    <div className="aka-head">
+                      <h2 id={id + "-title"}>
+                        <span>{String(i+1).padStart(2,"0")}</span>
+                        {label.replace(/^\d+\. /,"")}
+                      </h2>
+                      <a className="aka-link" href={"#" + id} title="Link to this section"
+                         aria-label={"Link to section " + label}>
+                        <Link2 size={19} aria-hidden="true" />
+                      </a>
                     </div>
-                  ))}
-                </div>
-
-                <p>
-                  We update this section as testing identifies specific barriers and as remediation work is completed.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="third-party"
-                number="14"
-                title="Third-Party Content and Services"
-              >
-                <p>
-                  AkiGO may use third-party maps, payment interfaces, app-store
-                  pages, identity services, communication tools, documents,
-                  embedded content, and other integrations.
-                </p>
-
-                <p>
-                  We do not fully control the accessibility of third-party services. We consider accessibility when selecting and configuring providers and seek to offer an alternative where reasonably possible when a third-party barrier prevents access.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="alternatives"
-                number="15"
-                title="Alternative Access"
-              >
-                <p>
-                  If a digital feature, document, form, map, or piece of content
-                  is not accessible to you, contact AkiGO and describe the
-                  information or service you need.
-                </p>
-
-                <p>
-                  Where reasonably possible, AkiGO provides information in an alternative format, assists with completing a process, explains a visual element, or offers another access method.
-                </p>
-
-                <p>
-                  Alternative access may depend on the request, available
-                  technology, safety, identity verification, legal requirements,
-                  and the nature of the service.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="feedback"
-                number="16"
-                title="Accessibility Feedback"
-              >
-                <p>
-                  Accessibility feedback is welcome. Helpful reports may include:
-                </p>
-
-                <StatementList>
-                  {feedbackDetails.map((item) => (
-                    <StatementItem key={item}>{item}</StatementItem>
-                  ))}
-                </StatementList>
-
-                <p>
-                  Do not include passwords, verification codes, complete payment
-                  card numbers, or unnecessary sensitive information in an
-                  accessibility report.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="response"
-                number="17"
-                title="How We Review Reports"
-              >
-                <p>
-                  AkiGO reviews accessibility reports based on severity, user impact, frequency, safety implications, technical complexity, available alternatives, and the scope of the affected service.
-                </p>
-
-                <p>
-                  We do not promise a fixed resolution time. Some issues may be
-                  addressed quickly, while others may require design changes,
-                  engineering work, vendor coordination, legal review, or a
-                  broader product update.
-                </p>
-
-                <p>
-                  When practical, we provide a temporary alternative while a longer-term correction is evaluated.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="changes"
-                number="18"
-                title="Updates to This Statement"
-              >
-                <p>
-                  AkiGO may update this Accessibility Statement as our products,
-                  standards, testing practices, known limitations, contact
-                  methods, and legal obligations change.
-                </p>
-
-                <p>
-                  The revised statement will display an updated “Last Updated”
-                  date. Significant accessibility changes may also be described
-                  through other appropriate communications.
-                </p>
-              </StatementSection>
-
-              <StatementSection
-                id="contact"
-                number="19"
-                title="Contact Information"
-              >
-                <p>
-                  To report an accessibility barrier, request an alternative
-                  format, or ask an accessibility question, contact:
-                </p>
-
-                <div className="rounded-2xl border border-white/[0.09] bg-black/45 p-5">
-                  <p className="font-bold text-white">
-                    AkiGO Technologies LLC
-                  </p>
-
-                  <p className="mt-2">
-                    Accessibility email:{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Accessibility%20Feedback`}
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </p>
-
-                  <p className="mt-2">
-                    Contact page:{" "}
-                    <Link
-                      href="/contact"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /contact
-                    </Link>
-                  </p>
-
-                  <p className="mt-2">
-                    Help Center:{" "}
-                    <Link
-                      href="/help"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /help
-                    </Link>
-                  </p>
-                </div>
-
-                <p>
-                  As AkiGO evolves, this Accessibility Statement may be updated to reflect improvements, new features, additional contact methods, and expanded accessibility support.
-                </p>
-              </StatementSection>
+                    <div className="aka-body">{text[id]}</div>
+                  </div>
+                </section>
+              ))}
+              <nav className="aka-end" aria-label="After the statement">
+                <a href="#statement"><ArrowRight size={17} aria-hidden="true" /> Back to contents</a>
+                <a href="#access-help">Common questions <ArrowRight size={17} aria-hidden="true" /></a>
+              </nav>
             </article>
           </div>
         </section>
 
-        {/* PRACTICAL FEATURES */}
-        <section className="border-t border-white/[0.06] bg-[#0b100b] py-20 sm:py-24">
+        <section className="aka-resources" id="access-help" aria-labelledby="help-heading">
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Designed for different needs
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Accessibility includes more than one technology.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {[
-                {
-                  icon: Eye,
-                  title: "Visual access",
-                  text: "Support contrast, zoom, magnification, alternative text, and screen-reader use.",
-                },
-                {
-                  icon: Ear,
-                  title: "Hearing access",
-                  text: "Provide captions, transcripts, visual status information, and text-based communication.",
-                },
-                {
-                  icon: Hand,
-                  title: "Motor access",
-                  text: "Support keyboard access, practical touch targets, voice input, and alternatives to complex gestures.",
-                },
-                {
-                  icon: ScanText,
-                  title: "Cognitive access",
-                  text: "Use clear language, consistent layouts, understandable errors, and predictable interactions.",
-                },
-              ].map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
-                  </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FINAL CTA */}
-        <section className="border-t border-white/[0.06] bg-[#070807] py-16 sm:py-20">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Accessibility feedback
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Found a barrier on AkiGO?
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Tell us what happened, what technology you were using, and
-                    what alternative would help.
-                  </p>
-                </div>
-
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Accessibility%20Feedback`}
-                  className={`${primaryButton} shrink-0`}
-                >
-                  Report an accessibility issue
-                  <ArrowRight size={18} />
-                </a>
+            <div className="aka-faq">
+              <div>
+                <p className="aka-overline">Alternative access</p>
+                <h2 id="help-heading">What would help you?</h2>
+              </div>
+              <div>
+                {questions.map(([question, answer]) => (
+                  <details key={question}>
+                    <summary>{question}<ChevronDown size={20} aria-hidden="true" /></summary>
+                    <p>{answer}</p>
+                  </details>
+                ))}
               </div>
             </div>
+            <div className="aka-request">
+              <div>
+                <p className="aka-overline">Accessibility feedback</p>
+                <h2>Found a barrier on AkiGO?</h2>
+                <p>Tell us which step was difficult and what would make it easier.</p>
+              </div>
+              <a className="aka-button" href={FEEDBACK}>Report an accessibility issue <ArrowRight size={18} aria-hidden="true" /></a>
+            </div>
           </div>
         </section>
-      </main>
-    </MarketingLayout>
+      </div>
+      </MarketingLayout>
+    </>
   );
 }

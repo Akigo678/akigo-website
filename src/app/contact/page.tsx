@@ -91,6 +91,7 @@ const inquiryOptions = [
   "Business partnership",
   "Safety support",
   "Privacy Request",
+  "Accessibility support",
   "Media or press",
   "Careers",
   "Other",
@@ -132,6 +133,7 @@ export default function ContactPage() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [reportId, setReportId] = useState("");
 
   useEffect(() => {
     const inquiry = new URLSearchParams(window.location.search).get("inquiry");
@@ -175,6 +177,33 @@ export default function ContactPage() {
       return () => window.cancelAnimationFrame(frame);
     }
   }, []);
+
+  // A fixed inquiry type is the only value supplied by this link.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("inquiry") !== "accessibility") return;
+    setForm((current) => ({ ...current, inquiryType: "Accessibility support" }));
+    if (window.location.hash !== "#contact-form") return;
+    // Let the browser finish following the fragment before positioning focus.
+    let frame = 0;
+    const showForm = () => {
+      frame = window.requestAnimationFrame(() => {
+        const heading = document.getElementById("accessibility-inquiry");
+        if (!heading || window.location.hash !== "#contact-form") return;
+        if (document.activeElement !== document.body &&
+            document.activeElement !== document.getElementById("contact-form")) return;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    };
+    if (document.readyState === "complete") showForm();
+    else window.addEventListener("load", showForm, { once: true });
+    return () => {
+      window.removeEventListener("load", showForm);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const accessibilityInquiry = form.inquiryType === "Accessibility support";
 
   function updateField<K extends keyof ContactFormState>(
     field: K,
@@ -227,8 +256,9 @@ export default function ContactPage() {
         );
       }
 
+      setReportId(accessibilityInquiry ? (result.referenceId ?? "") : "");
       setStatus("success");
-      setForm(initialForm);
+      setForm(accessibilityInquiry ? { ...initialForm, inquiryType: "Accessibility support" } : initialForm);
     } catch (error) {
       setStatus("error");
       setErrorMessage(
@@ -511,7 +541,7 @@ export default function ContactPage() {
 
         {/* CONTACT FORM */}
         <section
-          id="contact-form"
+          id={accessibilityInquiry ? undefined : "contact-form"}
           aria-labelledby="contact-form-title"
           className="scroll-mt-28 border-t border-white/[.08] bg-[#070807] py-12 sm:py-16 lg:py-20"
         >
@@ -554,12 +584,53 @@ export default function ContactPage() {
               ))}
             </ul>
 
-            <form
+            <div id={accessibilityInquiry ? "contact-form" : undefined}
+                 className={accessibilityInquiry ? "min-w-0 scroll-mt-24 lg:col-start-2 lg:row-span-3 lg:row-start-1" : "contents"}>
+            <form data-accessibility={accessibilityInquiry || undefined}
               onSubmit={handleSubmit}
-              aria-labelledby="contact-form-title"
+              aria-labelledby={accessibilityInquiry ? "accessibility-inquiry" : "contact-form-title"}
               aria-busy={status === "submitting"}
               className="scroll-mt-28 relative min-w-0 overflow-hidden rounded-[1.6rem] border border-white/[.14] bg-[#0e100f] p-4 shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:p-7 lg:col-start-2 lg:row-span-3 lg:row-start-1 xl:p-8"
             >
+              {accessibilityInquiry && (
+                <style>{`
+                  html:has(#contact-form form[data-accessibility]) { scroll-behavior:auto; }
+                  #contact-form form[data-accessibility] { overflow:clip; }
+                  #contact-form form[data-accessibility] :is(input,textarea,select,button,a) { scroll-margin-top:115px; }
+                  #contact-form form[data-accessibility] :is(input,textarea,select) { border-color:#7b887b; }
+                  #contact-form form[data-accessibility] :is(input,textarea)::placeholder { color:#abb6ac; }
+                  #contact-form form[data-accessibility] :focus-visible { outline:3px solid #96ed08; outline-offset:3px; }
+                  /* Keep the site's navigation button within reach on narrow phones. */
+                  @media screen and (max-width:385px) {
+                    main:has(#contact-form form[data-accessibility]) > header > .site-container { gap:.45rem; }
+                    main:has(#contact-form form[data-accessibility]) > header > div > div { gap:.5rem; }
+                    main:has(#contact-form form[data-accessibility]) > header > div > div > a[href^="https://apps.apple.com/"] {
+                      padding:.7rem .8rem; min-height:44px; font-size:.8rem; gap:.35rem;
+                    }
+                  }
+                  @media screen and (max-width:315px) {
+                    main:has(#contact-form form[data-accessibility]) > header > div > div > a[href^="https://apps.apple.com/"] { display:none; }
+                  }
+                  main:has(#contact-form form[data-accessibility]) > header nav[aria-label="Mobile navigation"] { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+                `}</style>
+              )}
+              {accessibilityInquiry && (
+                <div className="relative mb-6">
+                  <h2 id="accessibility-inquiry" tabIndex={-1}
+                      className="scroll-mt-28 rounded-md text-2xl font-bold text-white focus:outline-2 focus:outline-offset-4 focus:outline-[#96ed08]">
+                    Accessibility support
+                  </h2>
+                  <p className="mt-3 leading-7 text-white/85" id="accessibility-details">
+                    Tell us what you were trying to do and where you got stuck, or
+                    describe the format you need. Use at least 20 characters.
+                    Leave out medical details, passwords, verification codes and card numbers.
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-white/80">
+                    If you can’t use this form, email <strong className="break-words">akigo678@gmail.com</strong>.
+                  </p>
+                </div>
+              )}
+
               <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
                 <label htmlFor="contact-website">Website</label>
                 <input
@@ -678,7 +749,7 @@ export default function ContactPage() {
                 </legend>
                 <label className="block min-w-0">
                   <span className="mb-2 block text-sm font-bold text-white/90">
-                    {form.inquiryType === "Media or press" ? "Media topic or requested material" : "Trip, delivery, driver, or business reference"}
+                    {accessibilityInquiry ? "Page or app screen (optional)" : (form.inquiryType === "Media or press" ? "Media topic or requested material" : "Trip, delivery, driver, or business reference")}
                   </span>
                   <input
                     type="text"
@@ -687,7 +758,7 @@ export default function ContactPage() {
                       updateField("reference", event.target.value)
                     }
                     maxLength={160}
-                    placeholder={form.inquiryType === "Media or press" ? "Optional topic or material" : "Optional reference"}
+                    placeholder={accessibilityInquiry ? "For example, the pickup screen" : (form.inquiryType === "Media or press" ? "Optional topic or material" : "Optional reference")}
                     className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
@@ -700,12 +771,12 @@ export default function ContactPage() {
                     rows={4}
                     minLength={20}
                     maxLength={5000}
-                    aria-describedby="contact-message-length"
+                    aria-describedby={accessibilityInquiry ? "accessibility-details contact-message-length" : "contact-message-length"}
                     value={form.message}
                     onChange={(event) =>
                       updateField("message", event.target.value)
                     }
-                    placeholder={form.inquiryType === "Media or press" ? "Include your organization, topic, intended use, and deadline." : "Describe your question, concern, or partnership request"}
+                    placeholder={accessibilityInquiry ? "Describe the barrier or the alternative format you need." : (form.inquiryType === "Media or press" ? "Include your organization, topic, intended use, and deadline." : "Describe your question, concern, or partnership request")}
                     className="block min-h-32 resize-y w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-3 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
@@ -757,7 +828,12 @@ export default function ContactPage() {
                     role="status"
                   >
                     <Check aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#96ed08]" />
-                    Your message was submitted successfully.
+                    <span>
+                      Your message was submitted successfully.
+                      {accessibilityInquiry
+                        ? reportId && <> Save this reference for follow-up. <strong className="break-words">{reportId}</strong></>
+                        : null}
+                    </span>
                   </p>
                 ) : null}
                 {status === "error" ? (
@@ -771,6 +847,7 @@ export default function ContactPage() {
                 ) : null}
               </div>
             </form>
+            </div>
 
             <div className="rounded-2xl border border-white/[.12] bg-white/[.028] p-5 lg:col-start-1 lg:row-start-3">
               <h3 className="flex items-center gap-2.5 text-base font-bold text-white">
