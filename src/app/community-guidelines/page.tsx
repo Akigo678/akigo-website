@@ -1,32 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
-  AlertTriangle,
-  ArrowRight,
-  Ban,
-  Building2,
-  CarFront,
-  Check,
-  ChevronRight,
-  CircleHelp,
-  FileWarning,
-  Handshake,
-  HeartHandshake,
-  LockKeyhole,
-  MessageCircle,
-  PackageCheck,
-  Scale,
-  ShieldAlert,
-  ShieldCheck,
-  Store,
-  UserCheck,
-  Users,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Ban, BookOpen, CalendarDays,
+  CarFront, Check, ChevronDown, List, PackageCheck, ShieldCheck, Store, UserCheck,
 } from "lucide-react";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
+
+const safetyContact = "/contact?inquiry=safety#contact-form";
+const eyebrow = "flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]";
+const heading = "font-display mt-3 text-balance text-3xl font-extrabold leading-[1.07] tracking-[-.045em] text-white sm:text-4xl lg:text-[2.8rem]";
+const focus = " focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08]";
+const grid = "mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4";
+const cardTitle = "font-display text-[1.275rem] leading-tight font-bold tracking-[-.025em] text-white";
+const cardCopy = "mt-2 text-[.975rem] leading-6 text-[#c3cac7]";
 
 const EFFECTIVE_DATE = "July 31, 2026";
 const LAST_UPDATED = "July 31, 2026";
@@ -61,56 +48,64 @@ const tableOfContents = [
 
 const corePrinciples = [
   {
-    icon: HeartHandshake,
+    image: "respect.webp",
+    topic: "respect",
     title: "Treat people with respect",
     text: "Harassment, discrimination, intimidation, retaliation, and abusive behavior are not acceptable.",
   },
   {
-    icon: ShieldCheck,
+    image: "protect.webp",
+    topic: "safety",
     title: "Protect safety",
     text: "Follow the law, avoid dangerous conduct, and use safety tools when a journey needs attention.",
   },
   {
-    icon: Handshake,
+    image: "honesty.webp",
+    topic: "fraud",
     title: "Act honestly",
     text: "Use accurate information and do not manipulate accounts, payments, ratings, location, or dispatch.",
   },
   {
-    icon: LockKeyhole,
+    image: "privacy.webp",
+    topic: "privacy",
     title: "Respect privacy",
     text: "Use personal, trip, delivery, and business information only for authorized purposes.",
   },
 ];
 
 const prohibitedConduct = [
-  "Violence, threats, intimidation, stalking, or retaliation",
-  "Harassment, bullying, hate speech, or discriminatory conduct",
-  "Sexual comments, unwanted contact, exposure, or sexual activity",
-  "Driving or providing services while impaired or dangerously fatigued",
-  "Fraud, identity misuse, false documents, payment abuse, or account sharing",
-  "Location spoofing, dispatch manipulation, or incentive abuse",
-  "Unauthorized recording, surveillance, or disclosure of private information",
-  "Transporting or delivering illegal, dangerous, or prohibited items",
+  { text: "Violence, threats, intimidation, stalking, or retaliation", topic: "violence" },
+  { text: "Harassment, bullying, hate speech, or discriminatory conduct", topic: "discrimination" },
+  { text: "Sexual comments, unwanted contact, exposure, or sexual activity", topic: "sexual-misconduct" },
+  { text: "Driving or providing services while impaired or dangerously fatigued", topic: "substances" },
+  { text: "Fraud, identity misuse, false documents, payment abuse, or account sharing", topic: "fraud" },
+  { text: "Location spoofing, dispatch manipulation, or incentive abuse", topic: "fraud" },
+  { text: "Unauthorized recording, surveillance, or disclosure of private information", topic: "privacy" },
+  { text: "Transporting or delivering illegal, dangerous, or prohibited items", topic: "prohibited-items" },
 ];
 
 const enforcementLevels = [
   {
     number: "01",
+    image: "warning.webp",
     title: "Education or warning",
     text: "Minor or first-time concerns may be addressed with guidance, reminders, or a formal warning.",
   },
   {
     number: "02",
+    image: "restriction.webp",
     title: "Temporary restriction",
     text: "AkiGO may limit features, pause access, or require updated information while a concern is reviewed.",
   },
   {
     number: "03",
+    image: "review.webp",
     title: "Suspension or investigation",
     text: "Serious, repeated, safety-related, fraud-related, or legally significant concerns may result in suspension.",
   },
   {
     number: "04",
+    image: "removal.webp",
     title: "Permanent removal",
     text: "Severe misconduct, violence, fraud, identity misuse, or repeated violations may lead to permanent deactivation.",
   },
@@ -118,32 +113,61 @@ const enforcementLevels = [
 
 const reportingSteps = [
   {
-    icon: AlertTriangle,
+    image: "emergency.webp",
     title: "Address immediate danger",
     text: "Contact the appropriate local emergency service when immediate help is required.",
   },
   {
-    icon: FileWarning,
+    image: "document.webp",
     title: "Document the concern",
     text: "Record accurate trip, delivery, account, location, message, and incident details.",
   },
   {
-    icon: MessageCircle,
+    image: "report.webp",
     title: "Report through AkiGO",
     text: "Use the available in-app safety, support, or reporting workflow.",
   },
   {
-    icon: Scale,
+    image: "follow-up.webp",
     title: "Cooperate with review",
     text: "Provide requested information and preserve relevant evidence during follow-up.",
   },
 ];
 
+function Illustration({ file, className }: { file: string; className: string }) {
+  return (
+    <Image
+      src={"/images/community/guide/" + file}
+      width={756}
+      height={504}
+      unoptimized
+      alt=""
+      className={className}
+    />
+  );
+}
+
+function Contents() {
+  return (
+    <nav aria-label="Community Guidelines sections" className="space-y-0.5 py-2">
+      {tableOfContents.map(({ id, label }) => (
+        <a
+          key={id}
+          href={"#" + id}
+          className="group flex min-h-11 items-baseline gap-2.5 rounded-lg px-3 py-2.5 text-sm leading-5 text-[#d2d7d4] hover:bg-[#96ed08]/10 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#96ed08] lg:min-h-10"
+        >
+          <span className="w-5 shrink-0 text-right text-[.8rem] font-bold tabular-nums text-[#96ed08]">
+            {label.split(" ")[0]}
+          </span>
+          <span>{label.slice(label.indexOf(" ") + 1)}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 function GuidelineSection({
-  id,
-  number,
-  title,
-  children,
+  id, number, title, children,
 }: {
   id: string;
   number: string;
@@ -153,39 +177,44 @@ function GuidelineSection({
   return (
     <section
       id={id}
-      className="scroll-mt-28 border-b border-white/[0.07] py-10 first:pt-0 last:border-b-0"
+      aria-labelledby={"chapter-" + id + "-title"}
+      className="group/chapter scroll-mt-[100px] border-b border-white/10 py-8 last:border-0 last:pb-0 sm:py-10"
     >
-      <div className="flex items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.07] text-sm font-extrabold text-[#96ed08]">
+      <div className="flex items-start gap-3 sm:gap-4">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[.6rem] bg-[#96ed08]/10 text-sm font-extrabold tabular-nums text-[#96ed08] group-target/chapter:bg-[#96ed08] group-target/chapter:text-black sm:size-10">
           {number}
         </span>
-
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-white sm:text-3xl">
-            {title}
-          </h2>
-
-          <div className="mt-5 space-y-5 text-[15px] leading-7 text-white/58">
-            {children}
-          </div>
-        </div>
+        <h2
+          id={"chapter-" + id + "-title"}
+          className="font-display flex-1 self-center text-[1.35rem] leading-tight font-bold tracking-[-.035em] text-white sm:text-[1.75rem]"
+        >
+          {title}
+        </h2>
+        <a
+          className={"inline-flex size-11 shrink-0 items-center justify-center gap-1.5 self-center rounded-full border border-white/20 text-xs font-semibold text-[#d3dad6] hover:border-[#96ed08] hover:text-[#96ed08] sm:w-auto sm:px-3 lg:hidden" + focus}
+          aria-label="Back to contents"
+          title="Back to contents"
+          href="#contents"
+        >
+          <ArrowUp aria-hidden="true" size={16} />
+          <span className="hidden sm:inline">Contents</span>
+        </a>
+      </div>
+      <div className="mt-4 space-y-4 text-base leading-7 text-[#ced3d0] sm:ml-14 sm:mt-5 sm:leading-[1.8]">
+        {children}
       </div>
     </section>
   );
 }
 
 function GuidelineList({ children }: { children: React.ReactNode }) {
-  return <ul className="space-y-3 pl-1">{children}</ul>;
+  return <ul className="space-y-3">{children}</ul>;
 }
 
 function GuidelineItem({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <Check
-        size={16}
-        strokeWidth={2.6}
-        className="mt-1.5 shrink-0 text-[#96ed08]"
-      />
+      <Check size={17} aria-hidden="true" strokeWidth={2.5} className="mt-1.5 shrink-0 text-[#96ed08]" />
       <span>{children}</span>
     </li>
   );
@@ -193,230 +222,165 @@ function GuidelineItem({ children }: { children: React.ReactNode }) {
 
 export default function CommunityGuidelinesPage() {
   return (
-    <MarketingLayout>
-      <main className="bg-[#050505]">
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="relative h-[980px] w-full overflow-hidden sm:h-[900px] lg:h-[860px]">
-            <img
-              src="/images/community/akigo-community-respect.png"
-              alt="AkiGO driver greeting a passenger respectfully while a courier completes a courteous package handoff with a local business"
-              className="h-full w-full object-cover object-[65%_center] lg:object-center"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_22%,rgba(150,237,8,0.10),transparent_34%)]" />
-          <div className="pointer-events-none absolute left-[-15rem] top-16 h-[34rem] w-[34rem] rounded-full bg-[#96ed08]/[0.04] blur-[145px]" />
-
-          <div className="site-container relative z-10 -mt-[980px] grid min-h-[980px] items-center gap-14 py-12 sm:-mt-[900px] sm:min-h-[900px] lg:-mt-[860px] lg:min-h-[860px] lg:grid-cols-[1.02fr_0.98fr]">
-            <div className="max-w-[690px] [text-shadow:0_2px_9px_rgba(0,0,0,.85)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO Community Guidelines
+    // Clip overflow without creating a scroll container around the sticky contents.
+    <div className="[&>main]:overflow-clip">
+      <MarketingLayout>
+        <div id="community-guidelines" className="bg-[#050505]">
+          {/* HERO */}
+          <section aria-labelledby="community-title" className="bg-[#070a08] pt-[88px]">
+            <div className="relative isolate mx-auto max-w-[2200px]">
+              <div className="relative aspect-[1672/941] w-full overflow-hidden sm:aspect-[2.2] lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%] lg:aspect-auto">
+                <Image
+                  src="/images/community/akigo-community-respect.png"
+                  alt="An AkiGO driver greets a rider while a courier collects a delivery beside an Orlando lake."
+                  width={1672}
+                  height={941}
+                  preload
+                  sizes="(min-width: 2200px) 1276px, (min-width: 1024px) 65vw, 100vw"
+                  className="block h-full w-full object-cover object-[center_48%] lg:object-[73%_center]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#070a08,transparent_18%)] lg:bg-[linear-gradient(90deg,#070a08_0%,rgba(7,10,8,.9)_6%,transparent_24%)]"
+                />
               </div>
-
-              <h1 className="font-display mt-6 max-w-[780px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.05rem]">
-                Respect and safety for
-                <br />
-                <span className="text-[#96ed08]">every interaction.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[640px] text-lg font-semibold leading-8 text-white [text-shadow:0_2px_7px_rgba(0,0,0,1)]">
-                These Guidelines explain the conduct expected from riders,
-                drivers, couriers, customers, businesses, merchants, and anyone
-                using the AkiGO platform.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#purpose" className={primaryButton}>
-                  Read the Guidelines
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/safety-center" className={secondaryButton}>
-                  Safety Center
-                </Link>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { icon: CarFront, label: "Riders" },
-                  { icon: UserCheck, label: "Drivers" },
-                  { icon: PackageCheck, label: "Couriers" },
-                  { icon: Store, label: "Businesses" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="rounded-2xl border border-white/20 bg-black/85 p-4 shadow-lg">
-                    <Icon className="text-[#96ed08]" size={22} />
-                    <p className="mt-3 text-sm font-bold text-white">{label}</p>
+              <div className="site-container relative lg:flex lg:min-h-[min(34vw,44rem)] lg:items-center">
+                <div className="min-w-0 pt-4 pb-8 sm:pb-10 lg:w-[43.5%] lg:py-7 xl:py-10">
+                  <p className={eyebrow + " tracking-[.12em]"}>
+                    <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-current" />
+                    AkiGO Community Guidelines
+                  </p>
+                  <h1
+                    id="community-title"
+                    className="font-display mt-5 text-[clamp(2rem,10.95vw,4rem)] leading-[1.01] font-extrabold tracking-[-.055em] lg:text-[min(5.2vw,4rem)]"
+                  >
+                    Respect and{" "}
+                    <span className="block">safety for</span>{" "}
+                    <span className="block text-[#96ed08]">every interaction.</span>
+                  </h1>
+                  <p className="mt-5 max-w-[39rem] text-pretty text-base leading-[1.6] text-[#d1d7d2] lg:max-w-[98%] xl:text-[1.0625rem]">
+                    These Guidelines explain the conduct expected from riders,
+                    drivers, couriers, customers, businesses, merchants, and anyone
+                    using the AkiGO platform.
+                  </p>
+                  <div className="mt-6 flex flex-col flex-wrap gap-3 min-[32rem]:flex-row">
+                    <a href="#purpose" className={primaryButton + " lg:px-4 lg:text-sm xl:px-6 xl:text-base motion-reduce:transition-none motion-reduce:hover:translate-y-0"}>
+                      Read the Guidelines
+                      <ArrowDown aria-hidden="true" size={18} />
+                    </a>
+                    <Link href="/safety-center" className={secondaryButton + " border-white/35 lg:px-4 lg:text-sm xl:px-6 xl:text-base motion-reduce:transition-none motion-reduce:hover:translate-y-0"}>
+                      <ShieldCheck aria-hidden="true" size={18} className="text-[#96ed08]" />
+                      Safety Center
+                    </Link>
                   </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.8125rem] leading-5 text-[#bdc6c1]">
+                    <span className="inline-flex items-center gap-2">
+                      <CalendarDays aria-hidden="true" size={15} className="text-[#96ed08]" />
+                      Effective: {EFFECTIVE_DATE}
+                    </span>
+                    <span className="pl-[23px] min-[26rem]:border-l min-[26rem]:border-white/25 min-[26rem]:pl-4">
+                      Last updated: {LAST_UPDATED}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="border-y border-white/10 bg-[#0c100d]">
+              <nav aria-label="Guidelines by role" className="site-container grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+                {[
+                  { icon: CarFront, label: "Riders", href: "#rider-rules" },
+                  { icon: UserCheck, label: "Drivers", href: "#driver-rules" },
+                  { icon: PackageCheck, label: "Couriers", href: "#delivery-rules" },
+                  { icon: Store, label: "Businesses", href: "#business-rules" },
+                ].map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="group relative flex min-w-0 items-center gap-2 bg-[#0c100d] px-2 py-5 text-sm font-bold hover:bg-[#171f12] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#96ed08] sm:gap-3 sm:px-5 sm:py-6 sm:text-base"
+                  >
+                    <Icon aria-hidden="true" className="size-5 shrink-0 text-[#96ed08] sm:size-6" />
+                    {label}
+                    <ArrowDown aria-hidden="true" className="ml-auto size-4 shrink-0 text-[#9ba29e] group-hover:text-[#96ed08] motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </section>
+
+          {/* CORE PRINCIPLES */}
+          <section aria-labelledby="principles-title" className="py-14 sm:py-20">
+            <div className="site-container">
+              <div className="mx-auto max-w-[48rem] text-center">
+                <p className={eyebrow + " justify-center"}>
+                  <span aria-hidden="true" className="h-px w-7 bg-current" />
+                  Core principles
+                  <span aria-hidden="true" className="h-px w-7 bg-current" />
+                </p>
+                <h2 id="principles-title" className={heading}>The standard for every AkiGO interaction.</h2>
+              </div>
+              <div className={grid}>
+                {corePrinciples.map(({ image, title, text, topic }) => (
+                  <a
+                    key={title}
+                    href={"#" + topic}
+                    className={"group flex flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0e110f] hover:border-[#96ed08]/70 motion-safe:transition-colors" + focus}
+                  >
+                    <Illustration file={image} className="aspect-[3/2] w-full object-cover" />
+                    <div className="flex flex-1 flex-col p-5 lg:max-xl:p-4">
+                      <h3 className={cardTitle}>{title}</h3>
+                      <p className={cardCopy + " flex-1"}>{text}</p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
+                        Read the rule
+                        <ArrowDown aria-hidden="true" size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
+                      </span>
+                    </div>
+                  </a>
                 ))}
               </div>
-
-              <div className="mt-10 flex flex-wrap gap-3 text-sm text-white/48">
-                <span className="rounded-full border border-white/[0.09] bg-white/[0.025] px-4 py-2">
-                  Effective: {EFFECTIVE_DATE}
-                </span>
-                <span className="rounded-full border border-white/[0.09] bg-white/[0.025] px-4 py-2">
-                  Last updated: {LAST_UPDATED}
-                </span>
-              </div>
             </div>
+          </section>
 
-            {/* OVERVIEW */}
-            <div className="hidden">
-              <div className="pointer-events-none absolute inset-12 rounded-full bg-[#96ed08]/10 blur-[120px]" />
-
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0d0f0c_0%,#070707_68%)] p-7 shadow-[0_30px_100px_rgba(0,0,0,.58)]">
-                <div className="pointer-events-none absolute right-[-6rem] top-[-6rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[100px]" />
-
-                <div className="relative">
-                  <div className="flex items-start justify-between gap-4">
+          {/* GUIDELINES CONTENT */}
+          <div id="guidelines" className="scroll-mt-28 border-y border-white/10 bg-[#0a0c0b] py-10 sm:py-16">
+            <div className="site-container grid items-start gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-9 xl:gap-14">
+              <aside id="contents" className="min-w-0 scroll-mt-28 rounded-2xl border border-white/10 bg-[#111512] lg:sticky lg:top-[104px]">
+                <details className="group lg:hidden">
+                  <summary className={"flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 font-bold [&::-webkit-details-marker]:hidden" + focus}>
+                    <List aria-hidden="true" size={20} className="shrink-0 text-[#96ed08]" />
+                    Contents
+                    <span className="text-sm font-normal text-[#c0c9c1]">{tableOfContents.length} sections</span>
+                    <ChevronDown aria-hidden="true" size={18} className="ml-auto text-[#96ed08] group-open:rotate-180" />
+                  </summary>
+                  <Contents />
+                </details>
+                <div className="hidden lg:flex lg:max-h-[calc(100dvh-7.5rem)] lg:flex-col">
+                  <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-4">
+                    <BookOpen size={21} className="text-[#96ed08]" aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                        Community promise
-                      </p>
-                      <h2 className="font-display mt-2 text-3xl font-bold">
-                        Everyone shares responsibility.
-                      </h2>
-                    </div>
-
-                    <div className="grid size-13 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                      <Users size={25} />
+                      <p className="text-xs font-bold uppercase tracking-[.15em] text-[#96ed08]">Contents</p>
+                      <p className="mt-1 text-base font-bold">Community Guidelines</p>
                     </div>
                   </div>
-
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {[
-                      { icon: CarFront, label: "Riders" },
-                      { icon: UserCheck, label: "Drivers" },
-                      { icon: PackageCheck, label: "Couriers" },
-                      { icon: Store, label: "Businesses" },
-                    ].map(({ icon: Icon, label }) => (
-                      <div
-                        key={label}
-                        className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-black/50 p-4"
-                      >
-                        <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                          <Icon size={20} />
-                        </div>
-                        <span className="font-semibold text-white/68">
-                          {label}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 rounded-2xl border border-[#96ed08]/18 bg-[#96ed08]/[0.05] p-4">
-                    <div className="flex items-start gap-3">
-                      <ShieldAlert
-                        className="mt-0.5 shrink-0 text-[#96ed08]"
-                        size={19}
-                      />
-                      <p className="text-sm leading-6 text-white/55">
-                        Serious safety, violence, harassment, discrimination,
-                        fraud, identity, or illegal-conduct concerns may result
-                        in immediate suspension while AkiGO reviews the matter.
-                      </p>
-                    </div>
+                  <div className="min-h-0 overflow-y-auto p-1 [scrollbar-color:#698554_#111512] [scrollbar-width:thin]">
+                    <Contents />
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CORE PRINCIPLES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Core principles
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                The standard for every AkiGO interaction.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {corePrinciples.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
-                  </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* GUIDELINES CONTENT */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-[1.5rem] border border-white/[0.09] bg-[#0b0b0b] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <FileWarning size={20} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                      Contents
+              </aside>
+              <article className="min-w-0">
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111512] min-[34rem]:grid min-[34rem]:grid-cols-[27%_1fr]">
+                  <Illustration file="handbook.webp" className="aspect-[2.6] h-full w-full object-cover min-[34rem]:aspect-auto" />
+                  <div className="space-y-3 p-5 text-[.9375rem] leading-6 text-[#e6eae7] sm:p-6">
+                    <p>
+                      These Guidelines supplement the <Link href="/terms" className="font-semibold text-[#96ed08] underline-offset-4 hover:underline">Terms of Service</Link> and other
+                      role-specific or market-specific policies.
                     </p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Community Guidelines
+                    <p>
+                      By using AkiGO, you agree to follow these Guidelines, the Terms
+                      of Service, applicable law, safety instructions, and any
+                      additional rules that apply to your role or service.
                     </p>
                   </div>
                 </div>
-
-                <nav
-                  aria-label="Community Guidelines sections"
-                  className="mt-5 max-h-[62vh] space-y-1 overflow-y-auto pr-2"
-                >
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="block rounded-xl px-3 py-2 text-xs leading-5 text-white/42 transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <div className="flex items-start gap-3">
-                  <CircleHelp
-                    size={18}
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                  />
-
-                  <p className="text-xs leading-5 text-white/42">
-                    These Guidelines supplement the Terms of Service and other
-                    role-specific or market-specific policies.
-                  </p>
-                </div>
-              </div>
-            </aside>
-
-            <article className="rounded-[1.8rem] border border-white/[0.09] bg-[#090909] px-6 py-8 sm:px-10 sm:py-10">
-              <div className="mb-10 rounded-2xl border border-[#96ed08]/18 bg-[#96ed08]/[0.05] p-5">
-                <p className="text-sm leading-7 text-white/62">
-                  By using AkiGO, you agree to follow these Guidelines, the Terms
-                  of Service, applicable law, safety instructions, and any
-                  additional rules that apply to your role or service.
-                </p>
-              </div>
 
               <GuidelineSection id="purpose" number="1" title="Purpose and Scope">
                 <p>
@@ -1043,202 +1007,183 @@ export default function CommunityGuidelinesPage() {
                   be directed to:
                 </p>
 
-                <div className="rounded-2xl border border-white/[0.09] bg-black/45 p-5">
-                  <p className="font-bold text-white">
-                    AkiGO Technologies LLC
-                  </p>
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101411] sm:grid sm:grid-cols-[minmax(0,1fr)_32%]">
+                  <div className="min-w-0 p-4 text-[.9375rem] break-words [overflow-wrap:anywhere] sm:p-5">
+                    <p className="font-bold text-white">
+                      AkiGO Technologies LLC
+                    </p>
 
-                  <p className="mt-2">
-                    Email:{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Community%20Guidelines`}
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </p>
+                    <p className="mt-2">
+                      Email:{" "}
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Community%20Guidelines`}
+                        className="font-semibold text-[#96ed08] hover:underline"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
+                    </p>
 
-                  <p className="mt-2">
-                    Contact page:{" "}
-                    <Link
-                      href="/contact"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /contact
-                    </Link>
-                  </p>
+                    <p className="mt-2">
+                      Contact page:{" "}
+                      <Link
+                        href="/contact#contact-form"
+                        className="font-semibold text-[#96ed08] hover:underline"
+                      >
+                        /contact
+                      </Link>
+                    </p>
 
-                  <p className="mt-2">
-                    Safety Center:{" "}
-                    <Link
-                      href="/safety-center"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /safety-center
-                    </Link>
-                  </p>
+                    <p className="mt-2">
+                      Safety Center:{" "}
+                      <Link
+                        href="/safety-center"
+                        className="font-semibold text-[#96ed08] hover:underline"
+                      >
+                        /safety-center
+                      </Link>
+                    </p>
+                  </div>
+                  <Illustration file="orlando.webp" className="aspect-[2.25] h-full w-full object-cover sm:aspect-auto" />
                 </div>
               </GuidelineSection>
-            </article>
-          </div>
-        </section>
-
-        {/* PROHIBITED CONDUCT */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid items-center gap-14 lg:grid-cols-[0.92fr_1.08fr]">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Never acceptable
-              </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Conduct that can result in immediate action.
-              </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
-                AkiGO may suspend access while investigating serious safety,
-                identity, fraud, violence, harassment, or illegal-conduct
-                reports.
-              </p>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {prohibitedConduct.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-[#0b0b0b] p-4"
-                >
-                  <div className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[#96ed08]/10 text-[#96ed08]">
-                    <Ban size={16} />
-                  </div>
-
-                  <p className="font-semibold leading-6 text-white/68">
-                    {item}
-                  </p>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm font-bold">
+                  <a href="#guidelines" className={"inline-flex min-h-11 items-center gap-2 text-[#d4ded7] hover:text-white" + focus}>
+                    <ArrowUp aria-hidden="true" size={15} /> Back to contents
+                  </a>
+                  <a href="#reporting" className={"inline-flex min-h-11 items-center gap-2 text-[#96ed08]" + focus}>
+                    Reporting concerns <ArrowDown aria-hidden="true" size={15} />
+                  </a>
                 </div>
-              ))}
+              </article>
             </div>
           </div>
-        </section>
 
-        {/* REPORTING */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Reporting concerns
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Report accurately and act quickly.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {reportingSteps.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                    <Icon size={22} />
-                  </div>
-
-                  <h3 className="font-display mt-7 text-xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-6 text-white/50">
-                    {text}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ENFORCEMENT */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+          {/* PROHIBITED CONDUCT */}
+          <section id="never-acceptable" aria-labelledby="conduct-title" className="scroll-mt-28 py-14 sm:py-20">
+            <div className="site-container grid items-center gap-8 lg:grid-cols-[.86fr_1.14fr] lg:gap-14 xl:gap-20">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  Account enforcement
+                <p className={eyebrow}>
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-current" />
+                  Never acceptable
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Responses should match the seriousness of the concern.
-                </h2>
+                <h2 id="conduct-title" className={heading}>Conduct that can result in immediate action.</h2>
+                <p className="mt-5 max-w-xl leading-7 text-[#c3cac7]">
+                  AkiGO may suspend access while investigating serious safety,
+                  identity, fraud, violence, harassment, or illegal-conduct
+                  reports.
+                </p>
+                <Illustration file="prohibited.webp" className="mt-6 aspect-[3/2] w-full max-w-[32rem] rounded-[1.25rem] object-cover" />
               </div>
-
-              <p className="max-w-2xl text-base leading-7 text-white/55 lg:justify-self-end">
-                AkiGO may take immediate action when necessary for safety, fraud
-                prevention, legal compliance, or protection of the Platform.
-              </p>
-            </div>
-
-            <div className="relative mt-12">
-              <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-[#96ed08] via-[#96ed08]/45 to-white/10 xl:block" />
-
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                {enforcementLevels.map(({ number, title, text }) => (
-                  <article
-                    key={number}
-                    className="relative rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6"
-                  >
-                    <div className="relative z-10 grid size-12 place-items-center rounded-2xl bg-[#96ed08] font-extrabold text-black">
-                      {number}
-                    </div>
-
-                    <h3 className="font-display mt-7 text-xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
-                      {text}
-                    </p>
-                  </article>
+              <ul className="divide-y divide-white/10 border-y border-white/10">
+                {prohibitedConduct.map(({ text, topic }) => (
+                  <li key={text}>
+                    <a
+                      href={"#" + topic}
+                      className={"group flex min-h-14 items-center gap-3 py-4 text-[.975rem] leading-6 font-semibold text-[#e7ebe9] hover:text-white sm:gap-4 sm:text-base" + focus}
+                    >
+                      <Ban size={18} aria-hidden="true" className="shrink-0 text-[#96ed08]" />
+                      <span>{text}</span>
+                      <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-[#96a49b] group-hover:text-[#96ed08]" />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* FINAL CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Need to report a concern?
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Contact AkiGO safety support.
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    For immediate danger, contact local emergency services
-                    first. Use AkiGO for non-emergency Platform reporting and
-                    follow-up.
-                  </p>
-                </div>
-
-                <Link
-                  href="/safety-center"
-                  className={`${primaryButton} shrink-0`}
-                >
-                  Open Safety Center
-                  <ArrowRight size={18} />
+          {/* REPORTING */}
+          <section id="reporting" aria-labelledby="report-title" className="scroll-mt-[88px] border-y border-white/10 bg-[#0b100d] py-14 sm:py-20">
+            <div className="site-container">
+              <div className="mx-auto max-w-4xl text-center">
+                <p className={eyebrow + " justify-center"}>
+                  <span aria-hidden="true" className="h-px w-7 bg-current" />
+                  Reporting concerns
+                  <span aria-hidden="true" className="h-px w-7 bg-current" />
+                </p>
+                <h2 id="report-title" className={heading}>Report accurately and act quickly.</h2>
+              </div>
+              <ol className={grid}>
+                {reportingSteps.map(({ image, title, text }, index) => (
+                  <li key={title} className="min-w-0 pb-3">
+                    <Illustration file={image} className="aspect-[3/2] w-full rounded-[1.2rem] object-cover" />
+                    <div className="relative -mt-5 ml-4 grid size-11 place-items-center rounded-full border-4 border-[#0b100d] bg-[#96ed08] text-sm font-extrabold text-black" aria-hidden="true">
+                      {index + 1}
+                    </div>
+                    <h3 className={cardTitle + " mt-3"}>{title}</h3>
+                    <p className={cardCopy}>{text}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex justify-center">
+                <Link href={safetyContact} className={"inline-flex min-h-11 items-center gap-2 rounded-full border border-[#96ed08]/40 px-5 py-3 text-sm font-bold text-[#96ed08] hover:bg-[#96ed08]/10 sm:text-base" + focus}>
+                  Contact safety support <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
-    </MarketingLayout>
+          </section>
+
+          {/* ENFORCEMENT */}
+          <section id="account-enforcement" aria-labelledby="enforcement-title" className="scroll-mt-24 py-14 sm:py-20">
+            <div className="site-container">
+              <div className="grid items-end gap-5 lg:grid-cols-[1.36fr_1fr] lg:gap-12">
+                <div>
+                  <p className={eyebrow}>
+                    <span aria-hidden="true" className="h-0.5 w-7 bg-current" />
+                    Account enforcement
+                  </p>
+                  <h2 id="enforcement-title" className={heading}>
+                    Responses should match the seriousness of the concern.
+                  </h2>
+                </div>
+                <p className="max-w-xl text-base leading-7 text-[#c3cac7]">
+                  AkiGO may take immediate action when necessary for safety, fraud
+                  prevention, legal compliance, or protection of the Platform.
+                </p>
+              </div>
+              <div className={grid}>
+                {enforcementLevels.map(({ image, number, title, text }) => (
+                  <article key={number} className="grid min-w-0 grid-cols-[27%_1fr] items-start gap-4 overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#0e110f] p-3.5 sm:block sm:p-0">
+                    <Illustration file={image} className="aspect-square w-full rounded-xl object-cover sm:aspect-[3/2] sm:rounded-none" />
+                    <div className="min-w-0 sm:p-5 lg:max-xl:p-4">
+                      <span className="block text-sm font-extrabold tracking-widest text-[#96ed08]">{number}</span>
+                      <h3 className={cardTitle + " mt-2"}>{title}</h3>
+                      <p className={cardCopy}>{text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <a href="#appeals" className={"mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-[#96ed08] hover:underline" + focus}>
+                Reviews and appeals <ArrowUp size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+
+          {/* FINAL CTA */}
+          <section aria-labelledby="support-title" className="site-container pb-14 sm:pb-20">
+            <div className="grid overflow-hidden rounded-3xl border border-[#96ed08]/25 bg-[#0e160b] md:grid-cols-[1.45fr_1fr]">
+              <div className="self-center p-6 sm:p-9 lg:p-11">
+                <p className={eyebrow}>Need to report a concern?</p>
+                <h2 id="support-title" className="font-display mt-3 text-balance text-3xl font-bold tracking-[-.035em] sm:text-[2.25rem]">
+                  Contact AkiGO safety support.
+                </h2>
+                <p className="mt-4 max-w-xl leading-7 text-[#d4dbd5]">
+                  <strong className="text-white">For immediate danger, contact local emergency services first.</strong>{" "}
+                  Use AkiGO for non-emergency Platform reporting and follow-up.
+                </p>
+                <div className="mt-6 flex flex-col flex-wrap gap-4 min-[34rem]:flex-row min-[34rem]:items-center sm:gap-x-6">
+                  <Link href={safetyContact} className={primaryButton + " px-4 text-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:px-6 lg:text-base"}>
+                    Contact safety support <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                  <Link href="/safety-center" className={"inline-flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:text-[#96ed08] lg:text-base" + focus}>
+                    Open Safety Center <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <Illustration file="support.webp" className="order-first h-full w-full object-cover object-[45%_center] md:order-last" />
+            </div>
+          </section>
+        </div>
+      </MarketingLayout>
+    </div>
   );
 }
