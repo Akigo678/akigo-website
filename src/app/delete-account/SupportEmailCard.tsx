@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type SupportEmailCardProps = {
@@ -7,74 +8,76 @@ type SupportEmailCardProps = {
   subject?: string;
 };
 
+export async function copySupportEmail(address: HTMLAnchorElement) {
+  const email = address.textContent?.trim();
+  if (!email) return false;
+  try {
+    await navigator.clipboard.writeText(email);
+    return true;
+  } catch {
+    // Leave the address selected if the browser also blocks the fallback.
+    try {
+      const selection = window.getSelection();
+      if (!selection) return false;
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (!document.execCommand("copy")) return false;
+      selection.removeAllRanges();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export function SupportEmailCard({
   email,
   subject = "AkiGO Account Deletion Request",
 }: SupportEmailCardProps) {
-  const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  const link = useRef<HTMLAnchorElement>(null);
+  const [state, setState] = useState<"ready" | "copied" | "manual">("ready");
   useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
+    if (state !== "copied") return;
+    const timer = setTimeout(() => setState("ready"), 2500);
+    return () => clearTimeout(timer);
+  }, [state]);
 
-  async function copyEmail() {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
-
-      setCopied(true);
-
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-
-      timeoutRef.current = setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
-
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+  const encoded = encodeURIComponent(subject);
+  const mailto = `mailto:${email}?subject=${encoded}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encoded}`;
 
   return (
-    <div className="emailBox">
-      <a
-        href={mailto}
-        className="emailAddressLink"
-        aria-label={`Email AkiGO Support at ${email}`}
-        title="Open your email app"
-      >
-        {email}
-      </a>
-
-      <button
-        type="button"
-        className="copyEmailButton"
-        onClick={copyEmail}
-        data-copied={copied ? "true" : "false"}
-        aria-label={copied ? "Support email copied" : "Copy AkiGO support email"}
-      >
-        {copied ? "Copied ✓" : "Copy Email"}
-      </button>
+    <div className="akd-email">
+      <div className="akd-label">Or email AkiGO Support</div>
+      <div className="akd-address">
+        <a href={mailto} ref={link} title="Open your email app">{email}</a>
+        <button
+          type="button"
+          data-copy=""
+          onClick={async () => {
+            if (!link.current) return;
+            setState(await copySupportEmail(link.current) ? "copied" : "manual");
+          }}
+        >
+          <Copy size={15} aria-hidden="true" style={{display: state === "copied" ? "none" : "block"}} />
+          <Check size={16} aria-hidden="true" style={{display: state !== "copied" ? "none" : "block"}} />
+          <span>{state === "copied" ? "Copied" : "Copy Email"}</span>
+        </button>
+      </div>
+      <p data-copy-status="" role="status" aria-live="polite" className={state === "manual" ? "akd-manual" : "sr-only"}>
+        {state === "copied" ? "Support email copied." : state === "manual" ? "Please copy the email address manually." : ""}
+      </p>
+      <div className="akd-email-actions">
+        <a href={mailto}><Mail size={17} aria-hidden="true" /> Open email app</a>
+        <a href={gmail} target="_blank" rel="noopener noreferrer">
+          Open in Gmail <ExternalLink size={15} aria-hidden="true" />
+        </a>
+      </div>
+      <p className="akd-note">
+        If the email button does not open on your device, copy the support email above and send your request manually.
+      </p>
     </div>
   );
 }
