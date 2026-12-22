@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -29,7 +30,6 @@ import {
 import {
   MarketingLayout,
   primaryButton,
-  secondaryButton,
 } from "@/components/marketing";
 
 const quickActions = [
@@ -178,69 +178,96 @@ export default function SafetyCenterPage() {
     <MarketingLayout>
       <main className="bg-[#050505]">
         {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="relative h-[960px] w-full overflow-hidden sm:h-[900px] lg:h-[900px]">
-            <img
-              src="/images/safety-center/akigo-safety-verification.png"
-              alt="AkiGO rider verifying vehicle details beside a branded car, with a courier confirming a delivery and a safety support representative nearby"
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_73%_23%,rgba(150,237,8,0.11),transparent_34%)]" />
-          <div className="pointer-events-none absolute left-[-15rem] top-16 h-[34rem] w-[34rem] rounded-full bg-[#96ed08]/[0.04] blur-[145px]" />
+        <section
+          aria-labelledby="safety-center-title"
+          className="bg-[#060806] pt-[88px]"
+        >
+          <div className="relative isolate mx-auto max-w-[2200px]">
+            <div className="relative aspect-[1672/941] w-full overflow-hidden sm:aspect-[2.15] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">
+              <Image
+                src="/images/safety-center/akigo-safety-verification.png"
+                alt="A rider checks the AkiGO car’s plate while a driver shows his ID. A courier confirms a nearby delivery."
+                width={1672}
+                height={941}
+                sizes="(min-width: 2200px) 1364px, (min-width: 1024px) 72vw, 100vw"
+                preload
+                className="block h-full w-full object-cover object-[right_35%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#060806_0%,rgba(6,8,6,.66)_8%,transparent_25%)] lg:bg-[linear-gradient(90deg,#060806_0%,rgba(6,8,6,.94)_5%,rgba(6,8,6,.68)_11%,transparent_19%)]"
+              />
+            </div>
 
-          <div className="site-container relative z-10 -mt-[960px] grid min-h-[960px] items-center gap-14 py-12 sm:-mt-[900px] sm:min-h-[900px] lg:-mt-[900px] lg:min-h-[900px] lg:grid-cols-[1.02fr_0.98fr] lg:py-16">
-            <div className="max-w-[720px] [text-shadow:0_2px_14px_rgba(0,0,0,.8)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO Safety Center
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.1rem]">
-                Your safety. Our priority.
-                <br />
-                <span className="text-[#96ed08]">Every journey.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[620px] text-lg leading-8 text-white/60">
-                Find emergency guidance, journey-sharing tools, reporting
-                workflows, platform protections, and support information for
-                riders, drivers, couriers, and businesses.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a
-                  href="mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support"
-                  className={primaryButton}
+            <div className="site-container relative lg:flex lg:min-h-[clamp(24rem,38vw,46rem)] lg:items-center">
+              <div className="min-w-0 pt-3 pb-8 sm:pb-10 lg:w-[43%] lg:py-5 xl:py-8 2xl:py-10">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.18em] text-[#96ed08]">
+                  <span aria-hidden="true" className="h-0.5 w-7 bg-[#96ed08]" />
+                  AkiGO Safety Center
+                </p>
+                <h1
+                  id="safety-center-title"
+                  className="font-display mt-4 text-[clamp(2.25rem,10.6vw,3.875rem)] font-extrabold leading-[1.01] tracking-[-.055em] text-white lg:max-xl:mt-3 lg:max-xl:text-[4.5vw] xl:text-[min(4.8vw,4.5rem)]"
                 >
-                  Contact safety support
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/help" className={secondaryButton}>
-                  Visit Help Center
-                </Link>
-              </div>
-
-              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {[
-                  { icon: PhoneCall, label: "Emergency guidance" },
-                  { icon: Route, label: "Journey sharing" },
-                  { icon: FileWarning, label: "Incident reporting" },
-                  { icon: Headphones, label: "Safety support" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-white/20 bg-black/80 p-4 shadow-[0_10px_24px_rgba(0,0,0,.24)] transition hover:border-[#96ed08]/50 hover:bg-black/90"
+                  Your safety.{" "}
+                  <span className="block">Our priority.</span>{" "}
+                  <span className="block text-[#96ed08]">Every journey.</span>
+                </h1>
+                <p className="mt-4 max-w-[36rem] text-pretty text-base leading-[1.55] text-[#d4d8d3] lg:max-w-[98%] lg:max-xl:mt-3 lg:max-xl:leading-[1.45] xl:mt-5 xl:text-[1.0625rem]">
+                  Find emergency guidance, journey-sharing tools, reporting
+                  workflows, platform protections, and support information for
+                  riders, drivers, couriers, and businesses.
+                </p>
+                <p className="mt-4 flex max-w-[34rem] items-start gap-2.5 text-pretty text-sm font-semibold leading-[1.5] text-white lg:max-xl:mt-3">
+                  <AlertTriangle size={18} aria-hidden="true" className="mt-px shrink-0 text-[#96ed08]" />
+                  In immediate danger, contact local emergency services.
+                </p>
+                <div className="mt-6 flex flex-col gap-3 min-[33rem]:flex-row min-[33rem]:flex-wrap lg:max-xl:mt-4">
+                  <a
+                    href="mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support"
+                    className={`${primaryButton} lg:px-4 lg:text-sm xl:px-6 xl:text-base motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
                   >
-                    <Icon className="text-[#96ed08]" size={21} />
-                    <p className="mt-3 text-sm font-semibold text-white/72">
-                      {label}
-                    </p>
-                  </div>
-                ))}
+                    Contact safety support
+                    <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                  </a>
+                  <Link
+                    href="/help"
+                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/45 bg-[#111511] px-6 py-3 font-bold text-white hover:border-[#96ed08] hover:bg-[#192115] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] motion-safe:transition-colors lg:px-4 lg:text-sm xl:px-6 xl:text-base"
+                  >
+                    <CircleHelp size={18} aria-hidden="true" className="shrink-0" />
+                    Visit Help Center
+                  </Link>
+                </div>
               </div>
             </div>
+          </div>
+
+          <div className="border-t border-white/[.12] bg-[#0b0e0b]">
+            <nav
+              aria-label="Safety Center topics"
+              className="site-container grid grid-cols-2 gap-px bg-white/[.12] lg:grid-cols-4"
+            >
+              {[
+                { icon: PhoneCall, label: "Emergency guidance", href: "#emergency-guidance" },
+                { icon: Route, label: "Journey sharing", href: "#journey-sharing" },
+                { icon: FileWarning, label: "Incident reporting", href: "#incident-reporting" },
+                { icon: Headphones, label: "Safety support", href: "#safety-support" },
+              ].map(({ icon: Icon, label, href }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="group relative flex min-w-0 flex-col items-start gap-2 bg-[#0b0e0b] px-3 py-4 text-sm font-bold leading-snug text-white hover:bg-[#141b10] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#96ed08] min-[35rem]:flex-row min-[35rem]:items-center min-[35rem]:gap-3 min-[35rem]:px-4 min-[35rem]:py-6 min-[35rem]:text-base lg:py-7 lg:text-[.9375rem] xl:px-5 xl:text-base"
+                >
+                  <Icon className="size-[1.375rem] shrink-0 text-[#96ed08] sm:size-6" aria-hidden="true" />
+                  <span>{label}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={17}
+                    className="absolute top-4 right-3 shrink-0 rotate-90 text-white/60 group-hover:text-[#96ed08] motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5 min-[35rem]:static min-[35rem]:ml-auto"
+                  />
+                </a>
+              ))}
+            </nav>
 
             {/* SAFETY DASHBOARD */}
             <div className="hidden">
@@ -790,7 +817,10 @@ export default function SafetyCenterPage() {
         </section>
 
         {/* CONTACT */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
+        <section
+          id="safety-support"
+          className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
+        >
           <div className="site-container">
             <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
