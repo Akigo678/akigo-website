@@ -1,0 +1,197 @@
+/* Careers content only. The shared navigation, application pages and footer keep their own styles. */
+.ak-band {
+  --lime: #96ed08;
+  --line: #ffffff20;
+  --copy: #b9c0b8;
+  color: #f9fbf8;
+  background: #050605;
+  border-top: 1px solid #ffffff14;
+  padding: clamp(3.5rem, 6vw, 5.75rem) 0;
+  scroll-margin-top: 88px;
+  overflow-wrap: anywhere;
+}
+.ak-band :where(h2,h3,p,ul,li,fieldset) { margin: 0; padding: 0; }
+.ak-band ul { list-style: none; }
+.ak-band :where(a,button,summary,input,select,textarea):focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+.ak-band svg { flex: none; }
+.ak-band h2 {
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.ak-band .ak-label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--lime);
+  font-size: .73rem;
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .155em;
+  margin-bottom: 1rem;
+}
+.ak-label::before { content: ""; width: 1.65rem; height: 2px; background: currentColor; }
+.ak-band .ak-copy { margin-top: 1.2rem; line-height: 1.75; color: var(--copy); }
+.ak-band p a, .ak-consent a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+.ak-band p a:hover, .ak-consent a:hover { color: #ceff80; }
+.ak-band .ak-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 52px;
+  padding: .85rem 1.6rem;
+  border-radius: 100px;
+  background: var(--lime);
+  color: #080b05;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.ak-band .ak-cta:hover { background: #b1fe34; transform: translateY(-2px); }
+.ak-band .ak-cta:disabled { opacity: .65; cursor: progress; }
+.ak-jobs { padding-block: clamp(2.75rem, 5vw, 4.75rem); }
+.ak-jobs-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.65rem; }
+.ak-jobs-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+.ak-count {
+  font-size: .84rem; font-weight: 700; line-height: 1.45; color: #b5f950;
+  background: #96ed0810; padding: .25rem .78rem; border-radius: 2rem; white-space: nowrap;
+  border: 1px solid #96ed083b;
+}
+.ak-empty { line-height: 1.7; color: var(--copy); }
+.ak-job-list { display: grid; gap: 1rem; grid-template-columns: minmax(0,1fr); }
+.ak-role {
+  background: linear-gradient(110deg, #11170f, #0e100e 68%);
+  border: 1px solid #96ed0840; border-radius: 1.45rem;
+  padding: clamp(1.45rem, 2.7vw, 2.25rem) clamp(1.45rem, 3vw, 2.5rem) .7rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; column-gap: 1.5rem;
+}
+.ak-role h3 { font-size: clamp(1.42rem, 2.65vw, 1.9rem); font-weight: 750; line-height: 1.2; letter-spacing: -.035em; }
+.ak-role .ak-meta { margin-top: .95rem; display: flex; gap: .6rem 1.55rem; flex-wrap: wrap; color: #d4dbd1; font-size: .94rem; }
+.ak-meta li { display: flex; align-items: center; gap: .5rem; max-width: 100%; }
+.ak-meta svg { color: var(--lime); }
+.ak-role .ak-pay { margin-top: .75rem; color: #c8d1c6; }
+.ak-role details { grid-column: 1/-1; border-top: 1px solid var(--line); margin-top: 1.35rem; }
+.ak-role summary {
+  display: flex; width: fit-content; list-style: none; gap: .55rem; align-items: center;
+  min-height: 46px; color: var(--lime); cursor: pointer; font-size: .93rem; font-weight: 700;
+}
+.ak-role summary::-webkit-details-marker { display: none; }
+.ak-role details:not([open]) summary span+span, .ak-role details[open] summary span:first-child { display: none; }
+.ak-role details[open] svg { transform: rotate(180deg); }
+.ak-role details p { max-width: 80ch; font-size: 1rem; line-height: 1.75; color: #d2d7d0; white-space: pre-wrap; padding: .35rem 0 1.35rem; }
+.ak-section-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 2.5rem; margin-bottom: 2.45rem; }
+.ak-section-head .ak-copy { justify-self: end; margin: 0; max-width: 54ch; }
+.ak-areas { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.85rem,1.45vw,1.3rem); }
+.ak-area {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 1.3rem; background: #101410; color: inherit;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.ak-area img { display: block; width: 100%; aspect-ratio: 1.79; object-fit: cover; object-position: center; }
+.ak-area-body { padding: 1.3rem clamp(1rem,1.55vw,1.3rem) .1rem; display: flex; flex-direction: column; flex: 1; }
+.ak-area h3 { font-weight: 750; font-size: clamp(1.1rem,1.5vw,1.23rem); line-height: 1.25; letter-spacing: -.032em; }
+.ak-area p { margin: .65rem 0 1.3rem; color: var(--copy); font-size: .93rem; line-height: 1.6; }
+.ak-area-body > span {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: auto;
+  padding: 1rem 0; border-top: 1px solid var(--line); font-size: .91rem; color: var(--lime); font-weight: 700;
+}
+.ak-area:hover { border-color: #96ed0899; transform: translateY(-4px); }
+.ak-values { background: #0b100a; }
+.ak-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(2.2rem,5vw,5rem); }
+.ak-illustration { border-radius: 1.45rem; width: 100%; object-fit: cover; display: block; }
+.ak-values .ak-illustration { aspect-ratio: 1.62; }
+.ak-values h2 { max-width: 17ch; }
+.ak-values .ak-principles {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.05rem 1.5rem;
+  border-top: 1px solid var(--line); margin-top: 1.55rem; padding-top: 1.5rem;
+}
+.ak-principles li { display: flex; gap: .65rem; align-items: flex-start; font-weight: 650; font-size: .95rem; line-height: 1.55; }
+.ak-principles svg, .ak-access svg { color: var(--lime); margin-top: .15rem; }
+.ak-interest .ak-split { grid-template-columns: minmax(0,.91fr) minmax(0,1.09fr); align-items: start; }
+.ak-interest h2 { max-width: 17ch; }
+.ak-interest .ak-illustration { margin-block: 2rem; aspect-ratio: 1.9; }
+.ak-access { display: flex; align-items: flex-start; gap: .8rem; }
+.ak-access h3 { font-size: 1.07rem; font-weight: 700; letter-spacing: -.02em; }
+.ak-access p { color: var(--copy); margin-top: .45rem; line-height: 1.7; font-size: .95rem; }
+.ak-form {
+  position: relative; padding: clamp(1.4rem, 3vw, 2.35rem); border-radius: 1.6rem; border: 1px solid #96ed083d;
+  background: linear-gradient(140deg,#131911 0%,#0d100d 40%,#0b0e0b); scroll-margin-top: 110px;
+}
+.ak-form:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.ak-form h3 { font-size: 1.8rem; font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
+.ak-form .ak-form-note { margin: .6rem 0 1.65rem; font-size: .92rem; line-height: 1.6; color: var(--copy); }
+.ak-fields { border: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; }
+.ak-fields label { font-weight: 650; font-size: .91rem; line-height: 1.5; }
+.ak-fields label:not(.ak-consent)>span { color: var(--lime); }
+.ak-fields em, .ak-fields small { font-style: normal; font-weight: 400; color: #b0b8ac; }
+.ak-fields small { display: block; font-size: .8rem; margin-top: .35rem; }
+.ak-fields :is(input:not([type=checkbox]),select,textarea) {
+  width: 100%; display: block; min-width: 0; min-height: 48px; border: 1px solid #ffffff32; color: #f9fbf8;
+  background: #070907; padding: .68rem .9rem; border-radius: .75rem; margin-top: .45rem;
+  font-weight: 400; font-size: 1rem; line-height: 1.5; scroll-margin-block: 120px;
+}
+.ak-fields :is(input,textarea)::placeholder { color: #98a293; opacity: 1; }
+.ak-fields textarea { resize: vertical; }
+.ak-fields select { cursor: pointer; color-scheme: dark; }
+.ak-wide { grid-column: 1/-1; }
+.ak-website { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.ak-fields .ak-consent { display: flex; align-items: flex-start; gap: .7rem; font-weight: 400; color: #d3d9d0; line-height: 1.6; cursor: pointer; }
+.ak-consent input { width: 18px; height: 18px; flex: none; margin-top: .16rem; accent-color: var(--lime); cursor: pointer; }
+.ak-form .ak-cta { width: 100%; margin-top: 1.45rem; }
+.ak-form .ak-safe, .ak-form .ak-success, .ak-form .ak-error {
+  display: flex; align-items: flex-start; gap: .55rem; color: #aeb7aa; margin-top: 1.2rem; font-size: .83rem; line-height: 1.6;
+}
+.ak-form .ak-safe svg { margin-top: .15rem; }
+.ak-form .ak-success, .ak-form .ak-error { color: #c6fb94; font-size: .97rem; }
+.ak-form .ak-error { color: #ffc3b9; }
+.ak-form strong { display: block; }
+@media (max-width: 1099px) {
+  .ak-areas { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+  .ak-area img { aspect-ratio: 2; }
+  .ak-area h3 { font-size: 1.3rem; }
+  .ak-area-body { padding: 1.25rem 1.35rem .2rem; }
+  .ak-values .ak-principles { grid-template-columns: 1fr; gap: .8rem; }
+}
+@media (max-width: 920px) {
+  .ak-split, .ak-interest .ak-split, .ak-section-head { grid-template-columns: minmax(0,1fr); }
+  .ak-split { max-width: 700px; gap: 2rem; }
+  .ak-values .ak-illustration { aspect-ratio: 2; }
+  .ak-values .ak-principles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ak-values h2, .ak-interest h2 { max-width: 22ch; }
+  .ak-section-head { gap: 1rem; margin-bottom: 1.65rem; }
+  .ak-section-head .ak-copy { max-width: 65ch; justify-self: start; }
+}
+@media (max-width: 650px) {
+  .ak-role { grid-template-columns: minmax(0,1fr); padding: 1.3rem 1.15rem .6rem; }
+  .ak-role .ak-cta { margin-top: 1.25rem; }
+  .ak-role .ak-meta { gap: .6rem 1rem; font-size: .9rem; }
+  .ak-role details { margin-top: 1.05rem; }
+  .ak-role summary { justify-content: center; width: 100%; }
+  .ak-area-body { padding: 1.2rem 1.1rem .1rem; }
+  .ak-area h3 { font-size: 1.16rem; }
+  .ak-jobs-head { gap: .62rem; }
+}
+@media (max-width: 570px) {
+  .ak-areas, .ak-values .ak-principles, .ak-fields { grid-template-columns: minmax(0,1fr); }
+  .ak-area h3 { font-size: 1.3rem; }
+  .ak-form { padding: 1.35rem 1rem; border-radius: 1.25rem; }
+  .ak-band .ak-cta { padding-inline: .75rem; }
+  .ak-interest .ak-illustration { margin-block: 1.5rem; }
+  .ak-count { font-size: .78rem; padding: .18rem .54rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.ak-band) { scroll-behavior: auto; }
+  .ak-band .ak-cta, .ak-area { transition: none; }
+  .ak-band .ak-cta:hover, .ak-area:hover { transform: none; }
+}

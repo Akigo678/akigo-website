@@ -1,86 +1,135 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
 
-const inputClass = "mt-2 min-h-12 w-full rounded-xl border border-white/15 bg-black/40 px-4 text-white outline-none focus:border-[#96ed08]";
 const areas = ["Technology & product", "Operations & support", "Safety & trust", "Growth & partnerships", "Other"];
+
+export function CareerAreaLink({ area, children }: { area: string; children: ReactNode }) {
+  return (
+    <a href="#interest-form" className="ak-area" aria-label={`Share your interest in ${area}`}
+      onClick={(event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const select = document.querySelector<HTMLSelectElement>('#interest-form select[name="area"]');
+        if (select && areas.includes(area) && !select.matches(":disabled")) {
+          select.value = area;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }}>
+      {children}
+    </a>
+  );
+}
 
 export default function CareerInterestForm() {
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [referenceId, setReferenceId] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [received, setReceived] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    setBusy(true);
-    setFeedback("");
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
+    setFeedback("");
+    setReferenceId("");
+    setReceived(false);
+    if (!privacyConsent) {
+      setFeedback("Please agree to the privacy notice before sending.");
+      return;
+    }
+    if (String(payload.name || "").trim().length < 2 || String(payload.experience || "").trim().length < 20) {
+      setFeedback("Enter your name and at least 20 characters about your experience.");
+      return;
+    }
+    if (payload.workLink) {
+      try {
+        const link = new URL(String(payload.workLink).trim());
+        if (link.protocol !== "https:" || link.username || link.password) throw new Error();
+      } catch {
+        setFeedback("Use a full https:// link without a username or password.");
+        return;
+      }
+    }
+    setBusy(true);
     try {
       const response = await fetch("/api/career-interest", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, privacyConsent }),
       });
-      const result = await response.json() as { ok?: boolean; message?: string; referenceId?: string };
-      if (!response.ok || !result.ok) throw new Error(result.message || "Submission failed.");
+      const result = await response.json().catch(() => null) as { ok?: boolean; message?: string; referenceId?: string } | null;
+      if (!response.ok || !result?.ok) {
+        setFeedback(result?.message || "We couldn’t send your interest. Please try again.");
+        return;
+      }
+      setReceived(true);
       setReferenceId(result.referenceId || "");
-      setFeedback(result.message || "Interest received.");
+      setFeedback(result.message || "Your career interest has been received.");
       form.reset();
       setPrivacyConsent(false);
-    } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Please try again.");
+    } catch {
+      setFeedback("We couldn’t confirm your submission. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form onSubmit={submit} className="rounded-[1.75rem] border border-[#96ed08]/25 bg-[#10130d] p-7 sm:p-9">
-      <h3 className="text-2xl font-bold">Introduce yourself</h3>
-      <p className="mt-3 text-sm leading-6 text-white/65">This is an expression of interest, not an application for a posted job.</p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <label className="text-sm font-semibold">Full name *
-          <input name="name" required maxLength={120} autoComplete="name" className={inputClass} />
+    <form id="interest-form" method="post" tabIndex={-1} aria-labelledby="interest-heading" onSubmit={submit}
+      aria-busy={busy} className="ak-form">
+      <h3 id="interest-heading">Introduce yourself</h3>
+      <p className="ak-form-note">For future opportunities. To apply for a posted job, use <a href="#open-positions">Apply now</a> on the listing.</p>
+      <fieldset className="ak-fields" disabled={busy}>
+        <label>Full name <span>*</span>
+          <input name="name" required minLength={2} maxLength={120} autoComplete="name" />
         </label>
-        <label className="text-sm font-semibold">Email *
-          <input type="email" name="email" required maxLength={254} autoComplete="email" className={inputClass} />
+        <label>Email <span>*</span>
+          <input type="email" name="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
         </label>
-        <label className="text-sm font-semibold">City
-          <input name="city" maxLength={100} autoComplete="address-level2" className={inputClass} />
+        <label>City
+          <input name="city" maxLength={100} autoComplete="address-level2" />
         </label>
-        <label className="text-sm font-semibold">State
-          <input name="state" maxLength={100} autoComplete="address-level1" className={inputClass} />
+        <label>State
+          <input name="state" maxLength={100} autoComplete="address-level1" />
         </label>
-      </div>
-      <label className="mt-4 block text-sm font-semibold">Area of interest *
-        <select name="area" required defaultValue="" className={inputClass}>
-          <option value="" disabled>Choose an area</option>
-          {areas.map((area) => <option key={area} value={area}>{area}</option>)}
-        </select>
-      </label>
-      <label className="mt-4 block text-sm font-semibold">Relevant experience and interests *
-        <textarea name="experience" required minLength={20} maxLength={2000} rows={4} className={`${inputClass} py-3`} placeholder="Tell us what you do and what you would like to contribute." />
-      </label>
-      <label className="mt-4 block text-sm font-semibold">Portfolio or résumé link (optional)
-        <input name="workLink" type="url" maxLength={500} placeholder="https://" className={inputClass} />
-      </label>
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      </div>
-      <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-white/65">
-        <input type="checkbox" checked={privacyConsent} onChange={(event) => setPrivacyConsent(event.target.checked)} required className="mt-1 accent-[#96ed08]" />
-        <span>I agree to AkiGO using this information to review and respond to my career interest as described in the <Link href="/privacy" className="text-[#96ed08] underline">Privacy Policy</Link>.</span>
-      </label>
-      <button type="submit" disabled={busy} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#96ed08] px-7 font-bold text-black transition hover:bg-[#b6ff42] disabled:opacity-50">
-        {busy ? "Sending…" : "Submit career interest"} <ArrowRight size={18} />
+        <label className="ak-wide">Area of interest <span>*</span>
+          <select name="area" required defaultValue="" onChange={() => { setFeedback(""); setReferenceId(""); }}>
+            <option value="" disabled>Choose an area</option>
+            {areas.map((area) => <option key={area} value={area}>{area}</option>)}
+          </select>
+        </label>
+        <label className="ak-wide">Relevant experience and interests <span>*</span>
+          <textarea name="experience" required minLength={20} maxLength={2000} rows={4}
+            aria-describedby="ak-experience-hint" placeholder="Tell us what you do and how you’d like to contribute." />
+          <small id="ak-experience-hint">20 to 2,000 characters</small>
+        </label>
+        <label className="ak-wide">Portfolio or résumé link <em>(optional)</em>
+          <input name="workLink" type="url" maxLength={500} autoComplete="url" placeholder="https://" />
+        </label>
+        <div className="ak-website" aria-hidden="true">
+          <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        </div>
+        <label className="ak-wide ak-consent">
+          <input type="checkbox" checked={privacyConsent} onChange={(event) => setPrivacyConsent(event.target.checked)} required />
+          <span>I agree to AkiGO using this information to review and respond to my career interest as described in the <Link href="/privacy">Privacy Policy</Link>.</span>
+        </label>
+      </fieldset>
+      <button type="submit" disabled={busy} className="ak-cta">
+        {busy ? "Sending…" : "Submit career interest"} <ArrowRight aria-hidden="true" size={18} />
       </button>
-      {feedback && <p role="status" aria-live="polite" className="mt-4 text-sm text-white">{feedback}{referenceId && <span className="block text-[#96ed08]">Reference: {referenceId}</span>}</p>}
-      <p className="mt-5 text-xs leading-6 text-white/45">Do not submit Social Security numbers, identity documents, passwords, or banking details. There is no fee to express interest.</p>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        {feedback && <p className={received ? "ak-success" : "ak-error"}>
+          {received && <CheckCircle2 aria-hidden="true" size={19} />}
+          <span>{feedback}{referenceId && <strong>Reference {referenceId}</strong>}</span>
+        </p>}
+      </div>
+      <p className="ak-safe"><LockKeyhole aria-hidden="true" size={16} />
+        <span>Do not submit Social Security numbers, identity documents, passwords, or banking details. There is no fee to express interest.</span>
+      </p>
     </form>
   );
 }

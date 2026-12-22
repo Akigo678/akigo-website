@@ -2,36 +2,33 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BriefcaseBusiness,
   CheckCircle2,
-  Code2,
-  Handshake,
   HeartHandshake,
-  ShieldCheck,
 } from "lucide-react";
 
 import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
-import CareerInterestForm from "./CareerInterestForm";
+import CareerInterestForm, { CareerAreaLink } from "./CareerInterestForm";
+import "./careers-content.css";
 import AkiGoOpenPositions from "./open-positions";
 
 const fields = [
   {
-    icon: Code2,
+    image: "/images/careers/teams/product.webp",
     title: "Technology & product",
     description: "Engineering, design, mobile experiences, and dependable platform tools.",
   },
   {
-    icon: BriefcaseBusiness,
+    image: "/images/careers/teams/operations.webp",
     title: "Operations & support",
     description: "Local operations, customer care, and the everyday details that make service work.",
   },
   {
-    icon: ShieldCheck,
+    image: "/images/careers/teams/safety.webp",
     title: "Safety & trust",
     description: "Thoughtful practices that help protect riders, drivers, couriers, and partners.",
   },
   {
-    icon: Handshake,
+    image: "/images/careers/teams/growth.webp",
     title: "Growth & partnerships",
     description: "Building lasting relationships with communities and local businesses.",
   },
@@ -84,89 +81,61 @@ export default function CareersPage() {
         </section>
         <AkiGoOpenPositions />
 
-        <section className="border-t border-white/10 py-20 sm:py-24">
+        <section className="ak-band ak-ways" aria-labelledby="ak-ways-title">
           <div className="site-container">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-              Ways to contribute
-            </p>
-            <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_1fr] lg:items-end">
-              <h2 className="font-display max-w-2xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Different talents. Shared purpose.
-              </h2>
-              <p className="max-w-xl leading-7 text-white/60 lg:justify-self-end">
-                As AkiGO grows, these are some of the areas that may need
-                support. They describe possible future opportunities, not
-                currently advertised vacancies.
-              </p>
+            <div className="ak-section-head">
+              <div>
+                <p className="ak-label">Ways to contribute</p>
+                <h2 id="ak-ways-title">Different talents.<br />Shared purpose.</h2>
+              </div>
+              <p className="ak-copy">Choose an area to share your interest in future opportunities. For roles accepting applications now, see <a href="#open-positions">Open positions</a>.</p>
             </div>
-            <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {fields.map(({ icon: Icon, title, description }) => (
-                <article
-                  key={title}
-                  className="rounded-2xl border border-white/10 bg-[#10110e] p-6"
-                >
-                  <Icon size={26} className="text-[#96ed08]" />
-                  <h3 className="mt-6 text-xl font-bold">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-white/60">{description}</p>
+            <div className="ak-areas">
+              {fields.map(({ title, description, image }) => (
+                <article key={title}>
+                  <CareerAreaLink area={title}>
+                    <Image src={image} alt="" width={718} height={358} unoptimized />
+                    <div className="ak-area-body">
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                      <span>Share interest <ArrowRight size={17} aria-hidden="true" /></span>
+                    </div>
+                  </CareerAreaLink>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-t border-white/10 bg-[#090b08] py-20 sm:py-24">
-          <div className="site-container grid gap-10 lg:grid-cols-2 lg:items-center">
+        <section className="ak-band ak-values" aria-labelledby="ak-values-title">
+          <div className="site-container ak-split">
+            <Image src="/images/careers/teams/team.webp" width={718} height={358} unoptimized alt="" className="ak-illustration" />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Our approach
-              </p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Good work starts with respect.
-              </h2>
-              <p className="mt-5 max-w-xl leading-8 text-white/65">
-                We value clear communication, meaningful collaboration,
-                ownership, and responsible decisions. Safety, privacy,
-                accessibility, and trust matter in the work we do.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                "Focus on real customer needs",
-                "Work with integrity and respect",
-                "Take ownership and keep learning",
-                "Build with safety in mind",
-              ].map((principle) => (
-                <div key={principle} className="flex items-start gap-3 rounded-xl border border-white/10 bg-black/35 p-5">
-                  <CheckCircle2 size={21} className="mt-0.5 shrink-0 text-[#96ed08]" />
-                  <p className="font-semibold leading-6">{principle}</p>
-                </div>
-              ))}
+              <p className="ak-label">Our approach</p>
+              <h2 id="ak-values-title">Good work starts with respect.</h2>
+              <p className="ak-copy">We value clear communication, meaningful collaboration, ownership, and responsible decisions. Safety, privacy, accessibility, and trust matter in the work we do.</p>
+              <ul className="ak-principles">
+                {["Focus on real customer needs", "Work with integrity and respect", "Take ownership and keep learning", "Build with safety in mind"].map((item) => (
+                  <li key={item}><CheckCircle2 aria-hidden="true" size={19} />{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <section id="career-interest" className="scroll-mt-28 border-t border-white/10 py-20 sm:py-24">
-          <div className="site-container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <section id="career-interest" className="ak-band ak-interest" aria-labelledby="ak-interest-title">
+          <div className="site-container ak-split">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                Career interest
-              </p>
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Want to be part of AkiGO&apos;s journey?
-              </h2>
-              <p className="mt-5 max-w-xl leading-8 text-white/65">
-                We welcome introductions from people interested in contributing
-                to AkiGO. Sharing your interest is not an application for a
-                specific open position, and a response is not guaranteed.
-              </p>
-              <div className="mt-7 flex items-start gap-3 text-sm leading-6 text-white/60">
-                <HeartHandshake size={21} className="shrink-0 text-[#96ed08]" />
-                <p>
-                  AkiGO aims to consider candidates fairly based on
-                  qualifications and role requirements. If you need an
-                  accommodation for a future application or interview, you can
-                  request support by email.
-                </p>
+              <p className="ak-label">Career interest</p>
+              <h2 id="ak-interest-title">Want to be part of AkiGO’s journey?</h2>
+              <p className="ak-copy">Tell us what you’d like to contribute as AkiGO grows. This form is for future opportunities only. We can’t guarantee a response.</p>
+              <Image src="/images/careers/teams/interest.webp" width={718} height={358} unoptimized alt="" className="ak-illustration" />
+              <div className="ak-access">
+                <HeartHandshake size={22} aria-hidden="true" />
+                <div>
+                  <h3>Application and interview support</h3>
+                  <p>AkiGO aims to consider candidates fairly based on qualifications and role requirements. If you need an accommodation for an application or interview, <a href="mailto:akigo678@gmail.com?subject=AkiGO%20Careers%20Accommodation%20Request">request support by email</a>.</p>
+                </div>
               </div>
             </div>
             <CareerInterestForm />

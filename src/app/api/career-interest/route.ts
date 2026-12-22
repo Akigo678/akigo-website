@@ -1,3 +1,4 @@
+import * as FirebaseFirestore from "firebase-admin/firestore";
 import { createHash, randomUUID } from "node:crypto";
 
 import { NextRequest, NextResponse } from "next/server";
@@ -91,7 +92,8 @@ export async function POST(request: NextRequest) {
 
     const referenceId = `AKG-CAREER-${now.toISOString().slice(0, 10).replaceAll("-", "")}-${randomUUID().slice(0, 8).toUpperCase()}`;
     const submission = db.collection("websiteCareerInterest").doc();
-    await submission.set({
+    const batch = db.batch();
+    batch.set(submission, {
       referenceId, name, email, city: city || null, state: state || null,
       area, experience, workLink: workLink || null, privacyConsent: true,
       status: "new", reviewStatus: "unreviewed", source: "careers_page",
@@ -99,13 +101,14 @@ export async function POST(request: NextRequest) {
       createdAt: FirebaseFirestore.FieldValue.serverTimestamp(),
       updatedAt: FirebaseFirestore.FieldValue.serverTimestamp(),
     });
-    await db.collection("adminNotifications").add({
+    batch.set(db.collection("adminNotifications").doc(), {
       type: "website_career_interest", title: "New career-interest inquiry",
       message: `${name} expressed interest in ${area}.`,
       referenceId, submissionId: submission.id, status: "unread",
       createdAt: FirebaseFirestore.FieldValue.serverTimestamp(),
     });
 
+    await batch.commit();
     const resendKey = process.env.RESEND_API_KEY;
     const from = process.env.CONTACT_FROM_EMAIL;
     const adminEmail = process.env.CAREERS_ADMIN_EMAIL ?? process.env.CONTACT_ADMIN_EMAIL;
