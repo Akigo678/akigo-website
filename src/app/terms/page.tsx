@@ -1,12 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, List, Printer, Search, Link2, X } from "lucide-react";
-import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
+import {
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Building2, CarFront,
+  ChevronDown, Cookie, CreditCard, FileText, Link2, List, LockKeyhole,
+  PackageCheck, Printer, RotateCcw, Search, ShieldCheck, UserRound,
+  UserRoundMinus, X,
+} from "lucide-react";
+import { MarketingLayout } from "@/components/marketing";
 import TermsReader from "./TermsReader";
 import "./terms-reader.css";
 
 const EFFECTIVE_DATE = "July 31, 2026";
-const LAST_UPDATED = "July 31, 2026";
-const CONTACT_EMAIL = "akigo678@gmail.com";
+const LAST_UPDATED = "December 22, 2026";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "Read AkiGO’s Terms of Service for riders, drivers, couriers and businesses. Find terms about payments, refunds, safety and account access.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "Terms of Service | AkiGO",
+    description: "Find the terms that apply when you ride, drive, send a delivery or use AkiGO for business.",
+    type: "website",
+    url: "/terms",
+  },
+};
 
 const tableOfContents = [
   { id: "acceptance", label: "1. Acceptance of These Terms" },
@@ -101,64 +118,50 @@ function LegalItem({ children }: { children: React.ReactNode }) {
 export default function TermsPage() {
   return (
     <MarketingLayout>
-      <div className="akt-page">
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="relative h-[690px] w-full overflow-hidden sm:h-[650px] lg:h-[660px]">
+      <div className="akt-page" lang="en">
+        <section className="akt-hero" aria-labelledby="terms-heading">
+          <div className="akt-scene">
             <img
               src="/images/terms/akigo-terms-agreement-v2.png"
-              alt="AkiGO team member explaining a digital service agreement to a driver and business partner in a bright office"
-              className="h-full w-full object-cover object-[65%_center] lg:object-center"
+              width="1672" height="941" fetchPriority="high"
+              alt="An AkiGO team member reviewing a service agreement with a driver and a business partner"
             />
-          </div>
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_22%,rgba(150,237,8,0.10),transparent_34%)]" />
-          <div className="pointer-events-none absolute left-[-15rem] top-16 h-[34rem] w-[34rem] rounded-full bg-[#96ed08]/[0.04] blur-[145px]" />
-
-          <div className="site-container relative z-10 -mt-[690px] grid min-h-[690px] items-center py-12 sm:-mt-[650px] sm:min-h-[650px] lg:-mt-[660px] lg:min-h-[660px]">
-            <div className="max-w-[690px] text-black [text-shadow:0_2px_14px_rgba(255,255,255,.6)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO legal
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.05rem]">
-                Terms of
-                <br />
-                <span className="text-[#518500]">Service.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[620px] text-lg font-semibold leading-8 text-black/85">
-                These Terms govern access to and use of AkiGO websites, mobile
-                applications, ride services, delivery services, driver tools,
-                business services, and related platform features.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#acceptance" className={primaryButton}>
-                  Read the Terms
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/privacy" className={secondaryButton}>
-                  Privacy Policy
-                </Link>
-              </div>
-
-              <div className="mt-7 flex flex-wrap gap-3 text-sm text-white/70">
-                <span className="rounded-full border border-white/20 bg-black/80 px-4 py-2">
-                  Effective: {EFFECTIVE_DATE}
-                </span>
-                <span className="rounded-full border border-white/20 bg-black/80 px-4 py-2">
-                  Last updated: {LAST_UPDATED}
-                </span>
+            <div className="site-container">
+              <div className="akt-lead">
+                <div className="akt-tag"><FileText size={16} aria-hidden="true" /> AkiGO legal</div>
+                <h1 id="terms-heading" className="font-display">Terms of <span>Service.</span></h1>
+                <p>
+                  Find the terms that apply when you book a ride, drive with AkiGO,
+                  send a delivery or use AkiGO for business.
+                </p>
+                <div className="akt-actions">
+                  <a href="#acceptance" className="akt-button">Read the Terms <ArrowDown size={18} aria-hidden="true" /></a>
+                  <Link href="/privacy" className="akt-button akt-secondary">Privacy Policy <ArrowRight size={18} aria-hidden="true" /></Link>
+                </div>
+                <div className="akt-dates">
+                  <span>Effective: {EFFECTIVE_DATE}</span>
+                  <span>Last updated: {LAST_UPDATED}</span>
+                </div>
               </div>
             </div>
-
           </div>
+          <nav className="site-container akt-topics" aria-label="Popular sections of the terms">
+            {[
+              { icon: UserRound, label: "Riders", id: "rider-terms" },
+              { icon: CarFront, label: "Drivers & couriers", id: "driver-terms" },
+              { icon: PackageCheck, label: "Deliveries", id: "delivery-terms" },
+              { icon: Building2, label: "Businesses", id: "business-terms" },
+              { icon: CreditCard, label: "Payments", id: "payments" },
+              { icon: RotateCcw, label: "Refunds", id: "cancellations" },
+            ].map(({ icon: Icon, label, id }) => (
+              <a key={id} href={"#" + id}>
+                <Icon aria-hidden="true" size={21} /> {label} <ArrowDownRight aria-hidden="true" size={15} />
+              </a>
+            ))}
+          </nav>
         </section>
 
-        {/* LEGAL CONTENT */}
-        <section className="akt-reader" aria-label="Terms of Service">
+        <section id="terms" tabIndex={-1} className="akt-reader" aria-label="Terms of Service">
           <div className="site-container akt-shell">
             <TermsReader />
             <aside className="akt-side">
@@ -200,6 +203,16 @@ export default function TermsPage() {
                 <p>Terms of Service</p>
                 <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
               </div>
+              <nav className="akt-shortcuts" aria-label="More terms by topic">
+                {[
+                  ["accounts", "Account security"],
+                  ["safety", "Safety"],
+                  ["disputes", "Disputes"],
+                  ["contact", "Contact"],
+                ].map(([id, label]) => (
+                  <a key={id} href={"#" + id}>{label} <ArrowDownRight aria-hidden="true" size={16} /></a>
+                ))}
+              </nav>
               <LegalSection
                 id="acceptance"
                 number="1"
@@ -1088,38 +1101,62 @@ export default function TermsPage() {
                 title="Contact Information"
               >
                 <p>
-                  Questions about these Terms may be sent to:
+                  For questions about these Terms, use the{" "}
+                  <Link href="/contact#contact-form">AkiGO contact form</Link>{" "}
+                  to reach AkiGO Technologies LLC. Choose “General support” and
+                  mention the section number and the service your question is about.
                 </p>
-
-                <div className="rounded-2xl border border-white/[0.09] bg-black/45 p-5">
-                  <p className="font-bold text-white">
-                    AkiGO Technologies LLC
-                  </p>
-                  <p className="mt-2">
-                    Email:{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Terms%20of%20Service`}
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </p>
-                  <p className="mt-2">
-                    Contact page:{" "}
-                    <Link
-                      href="/contact"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /contact
-                    </Link>
-                  </p>
-                </div>
+                <p>
+                  For questions about your personal information,{" "}
+                  <Link href="/contact?inquiry=privacy#contact-form">submit a privacy request</Link>.
+                  Please leave out passwords, verification codes and full payment card numbers.
+                </p>
               </LegalSection>
               <div className="akt-end">
                 <a href="#acceptance">Back to the beginning <ArrowRight aria-hidden="true" size={16} /></a>
-                <Link href="/contact#contact-form">Contact AkiGO <ArrowRight aria-hidden="true" size={16} /></Link>
+                <Link href="/safety-center">Safety Center <ArrowRight aria-hidden="true" size={16} /></Link>
               </div>
             </article>
+          </div>
+        </section>
+
+        <section className="akt-resources" aria-labelledby="terms-resources">
+          <div className="site-container">
+            <p className="akt-overline">Related resources</p>
+            <h2 id="terms-resources">Your account and privacy</h2>
+            <div className="akt-cards">
+              {[
+                { icon: ShieldCheck, label: "Community Guidelines", href: "/community-guidelines",
+                  detail: "See what’s expected during rides, deliveries and pickups." },
+                { icon: LockKeyhole, label: "Privacy Policy", href: "/privacy",
+                  detail: "Learn how AkiGO uses your information and how to ask about it." },
+                { icon: Cookie, label: "Cookie choices", href: "/cookies#manage",
+                  detail: "Review your options for data saved in your browser." },
+                { icon: UserRoundMinus, label: "Account deletion", href: "/delete-account",
+                  detail: "Find the steps to request deletion with or without the Rider app." },
+              ].map(({ icon: Icon, label, href, detail }) => (
+                <Link className="akt-card" key={href} href={href}>
+                  <div>
+                    <div className="akt-symbol">
+                      <Icon aria-hidden="true" size={24} />
+                      <ArrowUpRight aria-hidden="true" size={20} />
+                    </div>
+                    <h3>{label}</h3>
+                    <p>{detail}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="akt-request">
+              <div>
+                <p className="akt-overline">General support</p>
+                <h2>Have a question about these Terms?</h2>
+                <p>Include the section number and tell us what you’d like to understand.</p>
+              </div>
+              <Link className="akt-button" href="/contact#contact-form">
+                Contact AkiGO <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
           </div>
         </section>
       </div>
