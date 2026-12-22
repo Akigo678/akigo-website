@@ -1,0 +1,237 @@
+/* Rider help. Restrict layout overrides to this route. */
+main:has(> .rf-page) { overflow:clip }
+.rf-page {
+  --lime:#96ed08; --muted:#b8bcb6; --edge:#2c302b;
+  padding-top:88px; background:#070807; color:#fbfcf9;
+  font-family:Arial,Helvetica,sans-serif; overflow-wrap:anywhere;
+}
+.rf-page :is(h1,h2,h3,p) { margin:0 }
+.rf-page :is(h1,h2,h3) { text-wrap:balance; font-weight:750; line-height:1.12; letter-spacing:-.042em }
+.rf-page h2 { font-size:clamp(1.9rem,3vw,2.55rem) }
+.rf-page p { color:var(--muted); line-height:1.62 }
+.rf-page svg { flex:none }
+.rf-page :is(button,summary) { cursor:pointer }
+.rf-page :is(a,button,summary,input,[id]) { scroll-margin-top:112px }
+.rf-page :is(a,button,summary):focus-visible, .rf-search:focus-within { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 4px #192311 }
+.rf-page :is(h2,.rf-section)[tabindex="-1"]:focus { outline:none }
+.rf-page :is(h2,.rf-section)[tabindex="-1"]:focus-visible { outline:2px solid var(--lime); outline-offset:7px; border-radius:5px }
+.rf-sr,.rf-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.rf-skip:focus { position:fixed; top:1rem; left:1rem; z-index:100; padding:.8rem 1.25rem; background:#111; color:white }
+.rf-page:not(.rf-ready) .rf-js { display:none }
+.rf-page:not(.rf-ready) details:target > summary { outline:2px solid var(--lime); outline-offset:-2px }
+@media screen { .rf-page [hidden] { display:none!important } }
+
+/* A single search and shortcut row on the existing Orlando photo. */
+.rf-hero { position:relative; isolation:isolate; background:#090c08 }
+.rf-scene,.rf-scene::after { position:absolute; inset:0; z-index:-1 }
+.rf-scene img { width:100%; height:100%; object-fit:cover; object-position:57% 34% }
+.rf-scene::after { content:""; z-index:0; background:linear-gradient(90deg,rgba(3,6,5,.96) 0%,rgba(4,7,5,.82) 31%,rgba(4,7,4,.52) 48%,rgba(4,7,5,.04) 69%),linear-gradient(0deg,rgba(5,7,5,.32),transparent 32%) }
+.rf-hero > .site-container { position:relative; display:flex; align-items:center; min-height:clamp(460px,37vw,595px); padding-block:4rem }
+.rf-intro { width:min(58%,630px) }
+.rf-path,.rf-fast,.rf-shortcuts,.rf-view,.rf-guide-title a,.rf-tools,.rf-tools button,.rf-head,.rf-links a,.rf-button,.rf-help-links,.rf-mobile-up { display:flex; align-items:center; gap:.5rem }
+.rf-path { font-size:.93rem; font-weight:650; color:#e5e8e1; margin-bottom:1.25rem }
+.rf-path svg { color:#b3b7ae }
+.rf-path span,.rf-hero h1 span,.rf-guide-title a,.rf-view,.rf-mobile-up { color:var(--lime) }
+.rf-hero h1 { font-size:clamp(2.85rem,5.25vw,4.75rem); letter-spacing:-.057em; line-height:1.01 }
+.rf-search { display:flex; gap:.65rem; align-items:center; background:white; border-radius:1rem; padding:.45rem .45rem .45rem 1.2rem; margin-top:2.1rem; width:min(100%,35rem); box-shadow:0 8px 25px #0002; color:#252a21; color-scheme:light }
+.rf-search input { min-width:0; flex:auto; font:inherit; font-size:1.06rem; color:#10110e; height:3rem; background:white; outline:none }
+.rf-search input::placeholder { color:#595e54; opacity:1 }
+.rf-search input::-webkit-search-cancel-button { display:none }
+.rf-search .rf-clear { display:grid; place-items:center; min-height:42px; width:36px; flex:none; border-radius:.65rem }
+.rf-clear:hover { background:#eee }
+.rf-search button:focus-visible { outline:2px solid #161914; outline-offset:1px; box-shadow:none }
+.rf-submit,.rf-button { display:inline-flex; justify-content:center; align-items:center; flex:none; color:#070904; font-weight:750; min-height:3.1rem; gap:.7rem; line-height:1.25; padding:.78rem 1.45rem; border-radius:100px; background:var(--lime); text-align:center }
+.rf-submit { border-radius:.7rem; padding-inline:1.15rem }
+.rf-fast { margin-top:1rem; min-height:36px; font-weight:650; font-size:.93rem }
+.rf-shortcuts { flex-wrap:wrap; gap:.5rem 1.25rem }
+.rf-shortcuts span { color:#d1d5ce; font-weight:400 }
+.rf-shortcuts a,.rf-view { text-underline-offset:.26em; text-decoration:underline; text-decoration-color:#fff9; padding-block:.4rem }
+.rf-shortcuts a:hover,.rf-path a:hover,.rf-links a:hover { color:var(--lime); text-decoration:underline; text-underline-offset:.23em }
+.rf-guide-title a:hover,.rf-view:hover,.rf-mobile-up:hover { text-decoration:underline; text-underline-offset:.23em; color:white }
+
+/* Illustrated topic directory */
+.rf-guide { padding-block:clamp(2.5rem,4vw,4.25rem) clamp(3rem,5vw,5rem) }
+.rf-guide-title,.rf-toolbar,.rf-quote,.rf-help { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.rf-guide-title,.rf-toolbar { margin-bottom:1.75rem; flex-wrap:wrap }
+.rf-guide-title a { font-weight:650; padding-block:.55rem }
+.rf-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2rem }
+.rf-topic { overflow:hidden; border-radius:1.1rem; background:#121411; border:1px solid var(--edge); transition:border-color .16s,background-color .16s }
+.rf-topic:hover,.rf-topic:focus-visible { border-color:#86c32c; background:#181e13 }
+.rf-photo { aspect-ratio:2; background:#22281d; overflow:hidden }
+.rf-photo img { width:100%; height:100%; object-fit:cover; transition:transform .28s }
+.rf-topic:hover img { transform:scale(1.035) }
+.rf-topic-body { padding:1.2rem 1.22rem 1.35rem }
+.rf-topic h3 { display:flex; justify-content:space-between; align-items:center; gap:.35rem; font-size:clamp(1.17rem,1.69vw,1.39rem); letter-spacing:-.033em }
+.rf-topic svg { color:var(--lime) }
+.rf-topic p { margin-top:.48rem; font-size:.97rem; line-height:1.47; text-wrap:pretty }
+.rf-guide .rf-note { margin-top:1rem; font-size:.935rem; color:#afb3ac }
+.rf-quote,.rf-help { padding:clamp(1.6rem,3.2vw,3rem); background:radial-gradient(ellipse at 92% 150%,#243a10,transparent 65%),#10160e; border:1px solid #37462a; border-radius:1.35rem; gap:1.65rem }
+.rf-quote { margin-top:2rem; padding-block:2rem }
+.rf-quote > svg,.rf-head > svg { box-sizing:content-box; color:var(--lime); padding:.85rem; border-radius:1rem; background:#96ed0817 }
+.rf-quote div { flex:auto }
+.rf-quote h3 { font-size:clamp(1.55rem,2.2vw,1.95rem) }
+.rf-quote p,.rf-help p { max-width:38rem; margin-top:.45rem; color:#cbd1c6 }
+.rf-button:hover,.rf-submit:hover { background:#b1ff3c }
+
+/* Native question disclosures and sticky topic list */
+.rf-rule { border-block:1px solid #242722; background:#0a0b0a }
+.rf-reader { padding-block:clamp(3rem,5vw,5.5rem) }
+.rf-toolbar { margin-bottom:2.45rem }
+.rf-tools { flex-wrap:wrap; gap:.65rem }
+.rf-tools button { min-height:44px; border-radius:50px; padding:.6rem 1.05rem; font-weight:650; font-size:.93rem; border:1px solid #41453d; background:#141613 }
+.rf-tools button:hover,.rf-secondary:hover { border-color:var(--lime); color:var(--lime); background:#192313 }
+.rf-tools .rf-showall { color:var(--lime) }
+.rf-columns { display:grid; grid-template-columns:minmax(16rem,25%) minmax(0,1fr); align-items:start; gap:clamp(2.25rem,5vw,5rem) }
+.rf-index { display:grid; gap:.2rem; position:sticky; top:110px; max-height:calc(100dvh - 128px); overflow:auto; padding:.75rem; background:#121411; border:1px solid var(--edge); border-radius:1.2rem; scroll-padding-block:1rem }
+.rf-index a { display:flex; align-items:center; min-height:49px; gap:.75rem; padding:.66rem .85rem; font-weight:600; letter-spacing:-.01em; color:#d7dbd5; border-radius:.65rem; scroll-margin-top:10px }
+.rf-index span { margin-left:auto; color:#aeb4aa; font-size:.9rem; font-variant-numeric:tabular-nums }
+.rf-index a:hover { background:#22261e }
+.rf-index [aria-current] { color:var(--lime); background:#233218 }
+.rf-index [aria-current] span { color:inherit }
+.rf-index .rf-back { color:var(--muted); margin-top:.45rem; font-size:.95rem; border-top:1px solid var(--edge); border-radius:0 }
+.rf-results { display:grid; gap:3.4rem }
+.rf-head { gap:.9rem; margin:0 0 1.1rem }
+.rf-head > svg { padding:.64rem; border-radius:.75rem }
+.rf-head h3 { font-size:clamp(1.55rem,2.3vw,2.05rem) }
+.rf-answers { border-radius:1.1rem; border:1px solid var(--edge); background:#121411 }
+.rf-answers details { border-bottom:1px solid var(--edge) }
+.rf-answers details:first-child { border-radius:1.1rem 1.1rem 0 0 }
+.rf-answers details:last-child { border:0; border-radius:0 0 1.1rem 1.1rem }
+.rf-answers summary { padding:1.18rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; color:#f5f7f3; line-height:1.42; font-size:1.12rem; font-weight:650; letter-spacing:-.013em }
+.rf-answers summary::-webkit-details-marker { display:none }
+.rf-answers summary svg { color:var(--lime); padding:.27rem; box-sizing:content-box; border-radius:100%; border:1px solid #3b4236 }
+.rf-answers summary:hover,.rf-answers details[open] summary { color:var(--lime) }
+.rf-answers .rf-minus,.rf-answers details[open] .rf-plus { display:none }
+.rf-answers details[open] .rf-minus { display:block; background:#243418 }
+.rf-answer { padding:0 1.5rem 1.35rem }
+.rf-answer p { max-width:70ch; font-size:1.05rem; color:#d1d5ce; line-height:1.68 }
+.rf-links { display:flex; align-items:center; gap:.2rem 1.35rem; flex-wrap:wrap; margin-top:.75rem }
+.rf-links a,.rf-mobile-up { font-size:.95rem; font-weight:650; color:var(--lime); min-height:40px }
+.rf-links .rf-permalink { color:var(--muted); font-size:.88rem; font-weight:500 }
+.rf-mobile-up { display:none }
+.rf-empty { padding:2rem 1.25rem; text-align:center; background:#131512; border-radius:1rem; border:1px solid var(--edge) }
+.rf-empty h3 { font-size:1.6rem }
+.rf-empty p { margin:.65rem auto 1.35rem }
+.rf-help { margin-block:clamp(2.5rem,5vw,5rem) }
+.rf-help strong { color:white }
+.rf-help-links { gap:.8rem; flex-wrap:wrap; flex:none }
+.rf-secondary { background:#10130f; border:1px solid #51584d; color:white }
+
+@media screen and (max-width:1080px) {
+  .rf-topics { gap:1rem }
+  .rf-topic-body { padding:1rem }
+  .rf-help,.rf-quote { gap:1.2rem }
+  .rf-help-links { flex-direction:column; align-items:stretch }
+  .rf-search { gap:.45rem }
+}
+@media screen and (max-width:960px) {
+  .rf-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .rf-topic h3 { font-size:1.3rem }
+  .rf-shortcuts { gap:.35rem 1rem }
+  .rf-shortcuts span { display:none }
+  .rf-submit { padding-inline:.95rem }
+  .rf-columns { display:block }
+  .rf-index { display:none }
+  .rf-mobile-up { display:inline-flex; margin-top:.6rem }
+  .rf-results { gap:2rem }
+}
+@media screen and (max-width:760px) {
+  .rf-hero > .site-container { padding-block:clamp(13rem,50vw,21rem) 1.75rem; min-height:auto }
+  .rf-intro { width:100% }
+  .rf-scene { height:clamp(18rem,66vw,30rem) }
+  .rf-scene img { object-position:90% 28% }
+  .rf-scene::after { background:linear-gradient(0deg,#090c08 1%,#090c08ce 17%,transparent 55%) }
+  .rf-path { margin-bottom:.95rem; font-size:.9rem }
+  .rf-hero h1 { font-size:clamp(2rem,10vw,3.6rem) }
+  .rf-search { margin-top:1.45rem; padding:.35rem .35rem .35rem .9rem; border-radius:.85rem }
+  .rf-search input { height:2.75rem; font-size:1rem }
+  .rf-fast { margin-top:.7rem; font-size:.89rem }
+  .rf-guide-title,.rf-toolbar { gap:.75rem; margin-bottom:1.3rem }
+  .rf-guide-title a { font-size:.89rem }
+  .rf-guide { padding-top:1.85rem }
+  .rf-quote,.rf-help { padding:1.6rem; align-items:flex-start; flex-direction:column }
+  .rf-quote > svg { padding:.6rem; width:1.5rem; height:1.5rem }
+  .rf-help-links { flex-direction:row }
+  .rf-answers summary { font-size:1.045rem; padding:1.08rem 1rem; gap:.75rem }
+  .rf-answer { padding:0 1rem 1.15rem }
+  .rf-answer p { font-size:1rem }
+  .rf-head { gap:.7rem }
+  .rf-head h3 { font-size:1.48rem }
+  .rf-toolbar { margin-bottom:1.85rem }
+  .rf-tools { gap:.45rem }
+  .rf-tools button { font-size:.875rem; padding:.55rem .85rem }
+}
+@media screen and (max-width:540px) {
+  .rf-submit span { display:none }
+  .rf-submit { min-height:44px; width:44px; padding:0 }
+  .rf-search > svg { width:19px }
+  .rf-guide-title { gap:.4rem; align-items:center }
+  .rf-guide-title h2 { font-size:clamp(1.32rem,5.7vw,1.8rem) }
+  .rf-guide-title a { font-size:.83rem; gap:.24rem }
+  .rf-topics { gap:.78rem }
+  .rf-topic { border-radius:.85rem }
+  .rf-topic-body { padding:.85rem .72rem .95rem }
+  .rf-topic h3 { font-size:clamp(1rem,4.35vw,1.22rem); line-height:1.2 }
+  .rf-topic p { font-size:.88rem; margin-top:.35rem }
+  .rf-topic svg { width:15px }
+  .rf-guide .rf-note { font-size:.88rem }
+  .rf-help-links,.rf-quote .rf-button,.rf-help-links a { width:100% }
+  .rf-help,.rf-quote { padding:1.25rem }
+  .rf-help h2,.rf-toolbar h2 { font-size:1.75rem }
+  .rf-toolbar { flex-direction:column; align-items:flex-start }
+  .rf-tools button { padding:.55rem .72rem }
+}
+@media screen and (max-width:375px) {
+  .rf-topic svg,.rf-search > svg { display:none }
+  .rf-shortcuts { gap:.2rem .72rem; font-size:.85rem }
+  .rf-topic-body { padding:.75rem .55rem }
+  .rf-topic h3 { font-size:1rem }
+}
+@media screen and (max-width:310px) {
+  .rf-topics { grid-template-columns:1fr }
+  .rf-button { padding:.6rem .8rem; flex:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.rf-page) { scroll-behavior:auto }
+  .rf-topic,.rf-topic img { transition:none; transform:none!important }
+}
+@media (forced-colors:active) {
+  .rf-index [aria-current],.rf-button,.rf-search,.rf-submit { outline:2px solid LinkText }
+  .rf-index [aria-current] { text-decoration:underline }
+}
+/* Keep the site's navigation button within reach on narrow phones. */
+@media screen and (max-width:430px) {
+  main:has(> .rf-page) > header > .site-container { gap:.45rem; }
+  main:has(> .rf-page) > header > div > div { gap:.5rem; }
+  main:has(> .rf-page) > header > div > div > a[href^="https://apps.apple.com/"] {
+    padding:.7rem .8rem; min-height:44px; font-size:.8rem; gap:.35rem;
+  }
+}
+@media screen and (max-width:350px) {
+  main:has(> .rf-page) > header > div > div > a[href^="https://apps.apple.com/"] svg { display:none }
+  main:has(> .rf-page) > header > div > div > a[href^="https://apps.apple.com/"] { padding-inline:.55rem }
+}
+@media screen and (max-width:315px) {
+  main:has(> .rf-page) > header > div > div > a[href^="https://apps.apple.com/"] { display:none; }
+}
+main:has(> .rf-page) > header nav[aria-label="Mobile navigation"] { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+
+@media print {
+  @page { margin:15mm }
+  :root,html:has(.rf-page) body,main:has(> .rf-page),.rf-page,.rf-page * { color-scheme:light; background:white!important; color:black!important; border-color:#ccc!important; box-shadow:none!important; overflow:visible!important; outline:0!important }
+  main:has(> .rf-page) > :not(.rf-page),.rf-page :is(svg,.rf-scene,.rf-path,.rf-search,.rf-fast,.rf-index,.rf-tools,.rf-help,.rf-links,.rf-empty,.rf-toolbar,.rf-guide,.rf-mobile-up,.rf-skip) { display:none!important }
+  .rf-page,.rf-page .site-container,.rf-reader,.rf-intro { width:100%; padding:0; min-height:0 }
+  .rf-hero { margin-bottom:1.5rem }
+  .rf-hero h1 { font-size:22pt }
+  .rf-hero h1::before { content:"AkiGO Rider FAQ"; display:block; font-size:12pt; letter-spacing:0; margin-bottom:6pt }
+  .rf-hero h1 br { display:none }
+  .rf-hero h1 span { white-space:normal }
+  .rf-page .rf-columns,.rf-page .rf-results,.rf-page .rf-section,.rf-page details,.rf-page details::details-content { display:block!important; content-visibility:visible!important }
+  .rf-head { break-after:avoid; margin:14pt 0 4pt }
+  .rf-head h3 { font-size:15pt }
+  .rf-answers,.rf-rule { border:0 }
+  .rf-answers details { break-inside:avoid; padding:8pt 0 }
+  .rf-answers summary { display:block; padding:0 0 3pt; font-size:11pt }
+  .rf-answer { padding:0 }
+  .rf-answer p { max-width:none; font-size:10.5pt; line-height:1.4 }
+}

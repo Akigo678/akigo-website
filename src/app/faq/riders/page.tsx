@@ -1,587 +1,439 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
-  Accessibility,
-  ArrowRight,
-  CalendarClock,
-  CircleHelp,
-  CreditCard,
-  LifeBuoy,
-  CarFront,
-  MapPinned,
-  ReceiptText,
-  Route,
-  ShieldCheck,
-  Smartphone,
-  WalletCards,
-  XCircle,
+  Accessibility, ArrowDown, ArrowRight, ArrowUp, ChevronRight, CircleX, Headphones, Link2,
+  Minus, Plus, Printer, ReceiptText, Route, Search, ShieldCheck, Smartphone, WalletCards, X,
 } from "lucide-react";
+import { MarketingLayout } from "@/components/marketing";
+import RiderFaq from "./RiderFaq";
+import "./rider-faq.css";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+const hero = "/images/faq/akigo-rider-faq-hero.png";
+const title = "Rider FAQ";
+const description = "Find answers about booking an AkiGO ride, fares, payments, cancellations, safety, accessibility, long-distance quotes and rider support.";
 
 export const metadata: Metadata = {
-  title: "Rider FAQ | AkiGO Help",
-  description:
-    "Find answers about booking rides, pricing, payments, cancellations, safety, accessibility, and rider support with AkiGO.",
-  alternates: {
-    canonical: "/faq/riders",
-  },
+  title, description,
+  alternates: { canonical: "/faq/riders" },
   openGraph: {
-    title: "AkiGO Rider FAQ",
-    description:
-      "Answers for riders about booking, pricing, payments, cancellations, safety, accessibility, and support.",
-    url: "/faq/riders",
-    siteName: "AkiGO",
-    type: "website",
-    images: [
-      {
-        url: "/images/home/ride.jpg",
-        alt: "AkiGO rider frequently asked questions",
-      },
-    ],
+    title: "AkiGO Rider FAQ", description, url: "/faq/riders", siteName: "AkiGO", type: "website",
+    images: [{ url: hero, alt: "An AkiGO driver helping a rider in Orlando" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "AkiGO Rider FAQ",
-    description:
-      "Answers for riders about booking, pricing, payments, cancellations, safety, accessibility, and support.",
-    images: ["/images/home/ride.jpg"],
-  },
+  twitter: { card: "summary_large_image", title: "AkiGO Rider FAQ", description, images: [hero] },
 };
 
-const categories = [
+const actions = {
+  app: { text: "Get AkiGO Rider", url: "/download#rider" },
+  guide: { text: "Explore rides", url: "/ride" },
+  plan: { text: "Check a fare estimate", url: "/" },
+  terms: { text: "Read the cancellation terms", url: "/terms#cancellations" },
+  payments: { text: "Get payment help", url: "/help#payments-help" },
+  safety: { text: "Open Safety Center", url: "/safety-center" },
+  report: { text: "Report a non-emergency concern", url: "/contact?inquiry=safety#contact-form" },
+  access: { text: "Contact accessibility support", url: "/contact?inquiry=accessibility#contact-form" },
+  accesspage: { text: "Read the Accessibility Statement", url: "/accessibility" },
+  quote: { text: "Request a quote", url: "/long-distance-quote#quote-form" },
+  contact: { text: "Open the contact form", url: "/contact#contact-form" },
+};
+
+type Topic = {
+  id: string;
+  name: string;
+  icon: typeof Smartphone;
+  summary: string;
+  title: string;
+  items: { slug: string; question: string; answer: string; action?: { text: string; url: string } }[];
+};
+
+const topics: Topic[] = [
   {
-    id: "booking",
-    icon: Smartphone,
-    title: "Booking",
-    text: "Requesting, scheduling, pickup details, and ride progress.",
+    id: "booking", name: "Booking", icon: Smartphone,
+    summary: "Pickup, scheduling and ride status", title: "Book and manage a ride",
+    items: [
+      {
+        slug: "request", question: "How do I request a ride?",
+        answer: "Open the AkiGO Rider app and enter your pickup and destination. Choose an available ride, check the fare and payment method, then confirm your request.",
+        action: actions.app,
+      },
+      {
+        slug: "website", question: "Can I book a ride from the website?",
+        answer: "Use the website to plan a trip and check estimates where available. To request a ride, open the AkiGO Rider app.",
+        action: actions.guide,
+      },
+      {
+        slug: "schedule", question: "Can I schedule a ride in advance?",
+        answer: "Enter your pickup and destination in the app. If scheduling is available for that route, choose a date and time before confirming. Options depend on the pickup area, ride type and driver availability.",
+      },
+      {
+        slug: "change", question: "Can I change my pickup or destination after booking?",
+        answer: "Open your trip and look for an edit option. If you can’t change the address at this stage, you may need to cancel and request another ride. Check for a cancellation fee first.",
+        action: actions.terms,
+      },
+      {
+        slug: "driver", question: "How will I know when a driver is assigned?",
+        answer: "Watch your trip screen. When a driver accepts, check the driver and vehicle details there. You can also follow pickup progress and see the estimated arrival time when available.",
+      },
+      {
+        slug: "wait", question: "Why might a ride request take longer than expected?",
+        answer: "A driver may need to travel farther to reach you if few nearby drivers are available. Traffic, weather, service coverage and the ride type you chose can also affect pickup times.",
+      },
+    ],
   },
   {
-    id: "pricing",
-    icon: ReceiptText,
-    title: "Pricing",
-    text: "Fare estimates, ride options, and market-dependent pricing.",
+    id: "pricing", name: "Pricing", icon: ReceiptText,
+    summary: "Fare estimates, fees and ride options", title: "Fares and extra charges",
+    items: [
+      {
+        slug: "estimate", question: "Will I see the price before confirming?",
+        answer: "When the app has enough trip details, you’ll see an estimated or upfront fare. Review it and the ride type before you confirm.",
+      },
+      {
+        slug: "changes", question: "Why can prices change?",
+        answer: "Distance, travel time, demand and ride type can affect the estimate. Traffic, weather, airport pickups, events and scheduled rides can also change the price.",
+      },
+      {
+        slug: "website", question: "Does the website show live ride prices?",
+        answer: "The website can show a fare estimate when you enter a pickup and destination. Check the current price in the Rider app before confirming your ride.",
+        action: actions.plan,
+      },
+      {
+        slug: "fees", question: "Are tolls, airport fees, or other charges included?",
+        answer: "Review the fare details before you confirm. Tolls, airport fees, taxes and other charges may already be included or may be added separately. Waiting time can also affect the final charge.",
+      },
+      {
+        slug: "options", question: "What ride options may be available?",
+        answer: "Enter your route in the Rider app to see which ride types you can request. Options depend on your pickup area and the vehicles available nearby.",
+        action: actions.guide,
+      },
+    ],
   },
   {
-    id: "payments",
-    icon: CreditCard,
-    title: "Payments",
-    text: "Cards, wallet balance, payment authorization, and refunds.",
+    id: "payments", name: "Payments", icon: WalletCards,
+    summary: "Cards, wallet balance and refunds", title: "Payments and refunds",
+    items: [
+      {
+        slug: "methods", question: "What payment methods can I use?",
+        answer: "Check the payment options shown before you confirm. Depending on your location and account, you may be able to use an eligible card, your AkiGO wallet or a payment method saved on your device.",
+      },
+      {
+        slug: "charge", question: "When is my payment method charged?",
+        answer: "You may see a temporary authorization before a driver is sent. The final charge can be completed or adjusted after the trip. Timing depends on your payment method and trip details.",
+      },
+      {
+        slug: "wallet", question: "Can I use wallet balance?",
+        answer: "If the wallet appears as a payment option and the available balance covers your ride, select it before you confirm.",
+      },
+      {
+        slug: "failed", question: "What happens if my payment fails?",
+        answer: "Check your payment details and try another available method. If the payment still fails, you may need to resolve it before requesting another ride.",
+        action: actions.payments,
+      },
+      {
+        slug: "refunds", question: "How are refunds handled?",
+        answer: "AkiGO reviews the trip status, cancellation time, payment method and final charge under the applicable policy. If a refund is approved, your payment provider may need more time to post it. For a review, choose Rider support and include your trip reference.",
+        action: actions.contact,
+      },
+      {
+        slug: "activity", question: "Where can I review payment activity?",
+        answer: "Check your trip details and the payment or wallet activity in your account. If a charge or refund is missing, include the trip date and reference when you contact support.",
+        action: actions.payments,
+      },
+    ],
   },
   {
-    id: "cancellations",
-    icon: XCircle,
-    title: "Cancellations",
-    text: "Trip cancellation timing, fees, and refund review.",
+    id: "cancellations", name: "Cancellations", icon: CircleX,
+    summary: "Cancel a ride or check a fee", title: "When plans change",
+    items: [
+      {
+        slug: "cancel", question: "Can I cancel a ride?",
+        answer: "Open the trip in the app. If cancellation is available, choose it and review any warning or fee before confirming.",
+      },
+      {
+        slug: "fee", question: "Will I be charged a cancellation fee?",
+        answer: "A fee may apply. It depends on when you cancel, whether a driver has accepted, how far the driver has traveled toward you and how long they have waited.",
+        action: actions.terms,
+      },
+      {
+        slug: "before", question: "What if I cancel before a driver is assigned?",
+        answer: "If you cancel before a driver accepts, a payment hold may be released or a charge may qualify for a refund. This depends on the payment status and cancellation policy.",
+      },
+      {
+        slug: "en-route", question: "What if the driver is already on the way?",
+        answer: "A fee may apply once the driver is traveling to you. Check the cancellation details in the app before you decide.",
+      },
+      {
+        slug: "driver", question: "What if the driver cancels?",
+        answer: "Check the trip status in the app. AkiGO may look for another driver or end the request, depending on nearby availability. Check whether the request is still active before requesting another ride.",
+      },
+    ],
   },
   {
-    id: "safety",
-    icon: ShieldCheck,
-    title: "Safety",
-    text: "Trip sharing, emergency guidance, and incident reporting.",
+    id: "safety", name: "Safety", icon: ShieldCheck,
+    summary: "Trip sharing and reporting a concern", title: "Staying safe on a ride",
+    items: [
+      {
+        slug: "emergency", question: "What should I do in an emergency?",
+        answer: "If you’re in immediate danger, call local emergency services now. In the United States, call 911. Contact AkiGO for follow-up only when it’s safe to do so.",
+      },
+      {
+        slug: "sharing", question: "Can I share my trip?",
+        answer: "Open your active trip and look for the sharing option. Where available, you can choose someone you trust to receive trip details.",
+      },
+      {
+        slug: "report", question: "How do I report a safety concern?",
+        answer: "For a non-emergency concern, use the in-app safety tools or choose Safety support on the contact form. Include the trip reference, when it happened and a description of the incident. Keep any relevant messages for follow-up.",
+        action: actions.report,
+      },
+      {
+        slug: "review", question: "Are drivers reviewed before approval?",
+        answer: "Driver review may cover identity, license, insurance, vehicle details, driving history and background checks. Requirements vary by market.",
+        action: actions.safety,
+      },
+      {
+        slug: "verify", question: "What information should I verify before entering the vehicle?",
+        answer: "Before getting in, compare the license plate, vehicle and driver with the details in your app. If they don’t match, stay outside the vehicle and report the concern when safe.",
+        action: actions.safety,
+      },
+    ],
   },
   {
-    id: "accessibility",
-    icon: Accessibility,
-    title: "Accessibility",
-    text: "Ride needs, service animals, mobility devices, and feedback.",
+    id: "accessibility", name: "Accessibility", icon: Accessibility,
+    summary: "Mobility devices and assistance", title: "Accessibility and assistance",
+    items: [
+      {
+        slug: "assistance", question: "Can I request accessibility-related assistance?",
+        answer: "If the app offers assistance options for your trip, select what you need before confirming. You can also contact AkiGO to ask about options for your pickup area.",
+        action: actions.access,
+      },
+      {
+        slug: "service-animal", question: "Can I travel with a service animal?",
+        answer: "Service animals are welcome in accordance with applicable law and AkiGO policy. If you encounter a problem while traveling with a service animal, report it to AkiGO.",
+        action: actions.access,
+      },
+      {
+        slug: "mobility-device", question: "Can I bring a wheelchair or mobility device?",
+        answer: "Check the vehicle options for your pickup area. The right fit depends on the size and type of your device, storage space and whether you need to ride in your wheelchair. Ask about suitable options before you travel.",
+        action: actions.access,
+      },
+      {
+        slug: "report", question: "How do I report an accessibility problem?",
+        answer: "Tell us which trip, screen or feature was involved, what you tried to do and where you got stuck. If relevant, mention the device or assistive technology you used and what would help. You can leave out medical details.",
+        action: actions.access,
+      },
+      {
+        slug: "availability", question: "Does AkiGO guarantee accessible vehicle availability?",
+        answer: "No. Vehicle availability varies by area, time and service type. Check the current options in the app before making travel plans.",
+        action: actions.accesspage,
+      },
+    ],
   },
   {
-    id: "long-distance",
-    icon: CarFront,
-    title: "Long-distance rides",
-    text: "Personalized quote requests for longer journeys.",
+    id: "long-distance", name: "Long-distance rides", icon: Route,
+    summary: "Quotes, return trips and luggage", title: "Planning a longer trip",
+    items: [
+      {
+        slug: "request", question: "Can I request a long-distance ride with AkiGO?",
+        answer: "Yes. Send your route and travel date for review. AkiGO will consider the service area, trip costs and driver availability. Submitting a request doesn’t guarantee a ride.",
+        action: actions.quote,
+      },
+      {
+        slug: "fare", question: "How do I request a personalized long-distance fare?",
+        answer: "On the quote form, enter your pickup and destination, travel date and time, passenger count and contact details. Include any return plans or luggage needs.",
+        action: actions.quote,
+      },
+      {
+        slug: "payment", question: "Does requesting a quote automatically book or charge me?",
+        answer: "No. The form sends your request for review. It doesn’t collect payment or reserve a ride. If AkiGO offers a quote, you can review it before deciding whether to book.",
+      },
+      {
+        slug: "return", question: "Can I request a return trip or travel with luggage?",
+        answer: "Yes. Include your return date and time, the number of travelers and how much luggage you’ll bring. Mention any vehicle preference so the team can check what may be available.",
+        action: actions.quote,
+      },
+    ],
   },
   {
-    id: "support",
-    icon: LifeBuoy,
-    title: "Support",
-    text: "Account, trip, payment, safety, and website help.",
+    id: "support", name: "Support", icon: Headphones,
+    summary: "Account access and trip issues", title: "Help with your account or trip",
+    items: [
+      {
+        slug: "contact", question: "How do I contact rider support?",
+        answer: "Open the contact form and choose Rider support for account, trip or payment questions. You can also use in-app support where available.",
+        action: actions.contact,
+      },
+      {
+        slug: "details", question: "What information should I include?",
+        answer: "Include the email on your account, your trip or payment reference, the date and approximate time, and a short description of what happened. Add pickup or destination details if they help explain the issue. Leave out passwords, verification codes and full card numbers.",
+      },
+      {
+        slug: "refund", question: "Where can I get help with a refund?",
+        answer: "Select Rider support on the contact form. Include your trip or transaction reference, the date, the amount and why you’re asking for a review.",
+        action: actions.contact,
+      },
+      {
+        slug: "sign-in", question: "What if I cannot sign in?",
+        answer: "Choose Rider support and include the email address or phone number linked to your account. Explain where sign-in failed. Keep your password and verification codes private, and avoid creating a second account.",
+        action: actions.contact,
+      },
+      {
+        slug: "hours", question: "Is support available 24/7?",
+        answer: "Support hours and response times vary. You may have to wait for a reply. If you’re in immediate danger, call local emergency services right away.",
+      },
+    ],
   },
 ];
 
-const faqSections = [
-  {
-    id: "booking",
-    eyebrow: "Booking",
-    title: "Requesting and managing a ride",
-    icon: Smartphone,
-    items: [
-      {
-        question: "How do I request a ride?",
-        answer:
-          "When rider access is available in your market, open the AkiGO rider experience, enter your pickup and destination, review the available ride options, choose a payment method, and confirm the request.",
-      },
-      {
-        question: "Can I book a ride from the website?",
-        answer:
-          "The marketing website does not currently provide live web booking. Ride requests are intended to be handled through the AkiGO rider experience when available.",
-      },
-      {
-        question: "Can I schedule a ride in advance?",
-        answer:
-          "Scheduled ride availability may depend on the market, service type, pickup area, and driver availability. The rider experience will show whether scheduling is available for the requested trip.",
-      },
-      {
-        question: "Can I change my pickup or destination after booking?",
-        answer:
-          "Available trip changes depend on the ride status and app workflow. If an edit option is not available, the rider may need to cancel and create a new request.",
-      },
-      {
-        question: "How will I know when a driver is assigned?",
-        answer:
-          "The rider experience is designed to show driver assignment, pickup progress, estimated arrival information, and trip-status updates when a driver has accepted the request.",
-      },
-      {
-        question: "Why might a ride request take longer than expected?",
-        answer:
-          "Wait time can be affected by driver availability, distance, traffic, weather, special ride requirements, market coverage, and controlled-rollout limits.",
-      },
-    ],
-  },
-  {
-    id: "pricing",
-    eyebrow: "Pricing",
-    title: "Understanding ride estimates and charges",
-    icon: ReceiptText,
-    items: [
-      {
-        question: "Will I see the price before confirming?",
-        answer:
-          "The rider experience is intended to present an estimated or upfront price before confirmation when the required trip information is available.",
-      },
-      {
-        question: "Why can prices change?",
-        answer:
-          "Pricing may reflect distance, estimated time, ride type, demand, traffic, weather, airport or event conditions, scheduled service, and other market factors.",
-      },
-      {
-        question: "Does the website show live ride prices?",
-        answer:
-          "No. The marketing website does not provide live fare quotes. Current ride pricing is shown inside the rider experience when booking is available.",
-      },
-      {
-        question: "Are tolls, airport fees, or other charges included?",
-        answer:
-          "Applicable tolls, airport charges, taxes, regulatory fees, waiting charges, or other trip-related amounts may be included or added according to the booking details and applicable policy.",
-      },
-      {
-        question: "What ride options may be available?",
-        answer:
-          "Available ride types can vary by market and vehicle supply. The rider experience will show the options that are actually available for the requested trip.",
-      },
-    ],
-  },
-  {
-    id: "payments",
-    eyebrow: "Payments",
-    title: "Payment methods, wallet activity, and refunds",
-    icon: WalletCards,
-    items: [
-      {
-        question: "What payment methods can I use?",
-        answer:
-          "Supported methods may include eligible payment cards, AkiGO wallet balance, and device-based payment options where enabled.",
-      },
-      {
-        question: "When is my payment method charged?",
-        answer:
-          "Payment timing can depend on the payment method and trip workflow. A payment may be authorized before dispatch and completed or adjusted after the trip according to the final eligible charge.",
-      },
-      {
-        question: "Can I use wallet balance?",
-        answer:
-          "Eligible riders may use available AkiGO wallet balance when the wallet option is enabled and the balance is sufficient for the requested transaction.",
-      },
-      {
-        question: "What happens if my payment fails?",
-        answer:
-          "The rider experience may ask for another payment method or prevent confirmation until a valid payment method is available. A failed payment can also require follow-up before future requests.",
-      },
-      {
-        question: "How are refunds handled?",
-        answer:
-          "Refund eligibility depends on the trip status, cancellation timing, payment method, final charge, and applicable policy. Approved refunds may take additional time to appear depending on the payment provider.",
-      },
-      {
-        question: "Where can I review payment activity?",
-        answer:
-          "Eligible wallet, payment, refund, and trip-charge activity is intended to appear in the rider account or wallet activity area.",
-      },
-    ],
-  },
-  {
-    id: "cancellations",
-    eyebrow: "Cancellations",
-    title: "Changing plans and refund review",
-    icon: XCircle,
-    items: [
-      {
-        question: "Can I cancel a ride?",
-        answer:
-          "A rider may cancel through the available trip controls before or during eligible trip stages. The app should show the applicable action and any relevant warning before confirmation.",
-      },
-      {
-        question: "Will I be charged a cancellation fee?",
-        answer:
-          "A cancellation fee may apply depending on when the ride is cancelled, whether a driver has been assigned, the driver’s progress, waiting time, and the applicable policy.",
-      },
-      {
-        question: "What if I cancel before a driver is assigned?",
-        answer:
-          "Cancellation before driver assignment may be eligible for a full release or refund, subject to the payment status and applicable policy.",
-      },
-      {
-        question: "What if the driver is already on the way?",
-        answer:
-          "Cancellation after assignment may be reviewed differently because the driver may already be traveling toward the pickup.",
-      },
-      {
-        question: "What if the driver cancels?",
-        answer:
-          "The rider experience may return the request to dispatch, attempt reassignment, or end the request depending on the trip state and available coverage.",
-      },
-    ],
-  },
-  {
-    id: "safety",
-    eyebrow: "Safety",
-    title: "Safety tools and incident guidance",
-    icon: ShieldCheck,
-    items: [
-      {
-        question: "What should I do in an emergency?",
-        answer:
-          "Call local emergency services immediately when there is immediate danger. Use AkiGO safety or support tools afterward when it is safe to do so.",
-      },
-      {
-        question: "Can I share my trip?",
-        answer:
-          "The rider experience may provide trip-sharing tools so selected contacts can receive relevant trip information where the feature is available.",
-      },
-      {
-        question: "How do I report a safety concern?",
-        answer:
-          "Use the in-app safety or support workflow and provide accurate trip details, messages, photos, and other relevant information. Do not use a standard support form for an active emergency.",
-      },
-      {
-        question: "Are drivers reviewed before approval?",
-        answer:
-          "Driver onboarding may include identity, license, vehicle, insurance, driving-record, background, and market-specific review steps where applicable.",
-      },
-      {
-        question: "What information should I verify before entering the vehicle?",
-        answer:
-          "Compare the driver, vehicle, plate, and trip information shown in the rider experience with the arriving vehicle before entering.",
-      },
-    ],
-  },
-  {
-    id: "accessibility",
-    eyebrow: "Accessibility",
-    title: "Accessible ride needs and feedback",
-    icon: Accessibility,
-    items: [
-      {
-        question: "Can I request accessibility-related assistance?",
-        answer:
-          "Available assistance depends on the market, vehicle supply, service category, and the details provided during booking. Riders should add accurate requirements before confirming when the option is available.",
-      },
-      {
-        question: "Can I travel with a service animal?",
-        answer:
-          "Service-animal handling must follow applicable law and AkiGO policy. Riders should provide relevant information through the booking or support workflow when needed.",
-      },
-      {
-        question: "Can I bring a wheelchair or mobility device?",
-        answer:
-          "Vehicle compatibility depends on the size and type of mobility device, available cargo space, and whether an accessible vehicle option is available in the market.",
-      },
-      {
-        question: "How do I report an accessibility problem?",
-        answer:
-          "Use the accessibility feedback or contact workflow and include the page, feature, trip, device, and assistive technology details needed to understand the issue.",
-      },
-      {
-        question: "Does AkiGO guarantee accessible vehicle availability?",
-        answer:
-          "No. Availability can vary by market, time, vehicle supply, and service type. The rider experience should show only options that are currently available.",
-      },
-    ],
-  },
-  {
-    id: "long-distance",
-    eyebrow: "Long-distance rides",
-    title: "Planning a longer trip",
-    icon: CarFront,
-    items: [
-      {
-        question: "Can I request a long-distance ride with AkiGO?",
-        answer: "Yes. You can submit a long-distance quote inquiry with your route and preferred travel date. Our team can review the request based on service area, trip costs, and driver availability. Submitting a request does not guarantee a ride.",
-      },
-      {
-        question: "How do I request a personalized long-distance fare?",
-        answer: "Visit the AkiGO Long-Distance Quotes page, enter your pickup, destination, travel schedule, passenger count, and contact details, then submit the request for review.",
-      },
-      {
-        question: "Does requesting a quote automatically book or charge me?",
-        answer: "No. The quote request is an inquiry, not a confirmed booking. The form does not collect payment. You can review any quote offered before deciding whether to proceed through an authorized booking process.",
-      },
-      {
-        question: "Can I request a return trip or travel with luggage?",
-        answer: "Include return-trip plans, the number of travelers, luggage needs, and any vehicle preference in your inquiry so AkiGO can assess whether a suitable option may be available.",
-      },
-    ],
-  },
-  {
-    id: "support",
-    eyebrow: "Support",
-    title: "Getting help with your rider experience",
-    icon: LifeBuoy,
-    items: [
-      {
-        question: "How do I contact rider support?",
-        answer:
-          "Use the AkiGO Help Center, Contact page, or in-app support workflow when available. Choose the inquiry type that best matches the account, trip, payment, or safety issue.",
-      },
-      {
-        question: "What information should I include?",
-        answer:
-          "Include the rider account email, relevant trip or payment reference, date, approximate time, pickup or destination details, and a clear description of the issue. Do not send passwords or complete payment-card numbers.",
-      },
-      {
-        question: "Where can I get help with a refund?",
-        answer:
-          "Use the payment or trip-support category and include the relevant transaction or trip information so the request can be reviewed.",
-      },
-      {
-        question: "What if I cannot sign in?",
-        answer:
-          "Use the account-support workflow and provide the email or phone number associated with the rider account. Do not create multiple accounts to work around an access problem.",
-      },
-      {
-        question: "Is support available 24/7?",
-        answer:
-          "Support channels and response times depend on current staffing and availability. For immediate danger, contact local emergency services rather than waiting for a support response.",
-      },
-    ],
-  },
-];
+const questions = topics.flatMap((topic) => topic.items);
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map(({ question, answer }) => ({
+    "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 
 export default function RiderFaqPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqSections.flatMap((section) =>
-      section.items.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    ),
-  };
-
   return (
     <MarketingLayout>
-      <main className="bg-[#050505]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-
-        <section className="relative isolate overflow-hidden pt-[88px]">
-          <Image src="/images/faq/akigo-rider-faq-hero.png" alt="AkiGO driver helping a rider with questions beside a branded SUV in Orlando" fill priority sizes="100vw" className="-z-20 object-cover object-[62%_center]" />
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.76)_0%,rgba(0,0,0,.58)_35%,rgba(0,0,0,.13)_68%,rgba(0,0,0,0)_100%)]" />
-          <div className="site-container relative z-10 flex min-h-[650px] items-center py-16">
-            <div className="max-w-[720px]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                Rider FAQ
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.1rem]">
-                Answers for every
-                <br />
-                <span className="text-[#96ed08]">part of your ride.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[650px] text-lg font-medium leading-8 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.9)]">
-                Find guidance about booking, pricing, payments, cancellations,
-                safety, accessibility, and rider support.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link href="/ride" className={primaryButton}>
-                  Explore the Rider page
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link href="/help" className={secondaryButton}>
-                  Visit Help Center
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-              <Link href="/long-distance-quote" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08] underline decoration-[#96ed08]/40 underline-offset-4 transition hover:text-white">
-                Traveling farther? Request a long-distance quote <ArrowRight size={16} />
-              </Link>
-            </div>
+      <div className="rf-page" id="rider-faq">
+        <script type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+        <a className="rf-skip" href="#questions">Skip to rider questions</a>
+        <section className="rf-hero" aria-labelledby="rf-title">
+          <div className="rf-scene">
+            <Image src={hero} priority sizes="100vw" width={1672} height={941}
+              alt="An AkiGO driver helping a rider beside a car in Orlando" />
           </div>
-        </section>
-
-        <section className="border-t border-white/[0.06] bg-[#080c06] py-12 sm:py-16">
           <div className="site-container">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.10] bg-[#0a0a0a] p-7 shadow-[0_30px_90px_rgba(0,0,0,.45)] sm:p-9">
-                <div className="flex items-start justify-between gap-6">
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                      Quick guidance
-                    </p>
-                    <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em]">
-                      Start with the right topic
-                    </h2>
-                  </div>
-
-                  <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <CircleHelp size={27} />
-                  </div>
+            <div className="rf-intro">
+              <nav aria-label="Breadcrumb" className="rf-path">
+                <a href="/help">Help Center</a><ChevronRight size={16} aria-hidden="true" />
+                <span aria-current="page">Rider FAQ</span>
+              </nav>
+              <h1 id="rf-title">Answers for every{" "}<br /><span>part of your ride.</span></h1>
+              <form role="search" className="rf-search rf-js" aria-label="Rider FAQ" action="#questions">
+                <Search size={23} aria-hidden="true" />
+                <input id="rf-query" type="search" maxLength={120} autoComplete="off" spellCheck="false"
+                  aria-label="Search rider questions and answers" placeholder="Search rider questions" />
+                <button type="button" className="rf-clear" hidden aria-label="Clear search"><X aria-hidden="true" size={19}/></button>
+                <button type="submit" className="rf-submit" aria-label="Search rider questions">
+                  <span>Search</span><ArrowRight size={19} strokeWidth={2.5} aria-hidden="true" />
+                </button>
+              </form>
+              <div className="rf-fast">
+                <div className="rf-shortcuts">
+                  <span>Quick links</span>
+                  <a href="#booking-schedule">Schedule a ride</a>
+                  <a href="#payments-refunds">Refunds</a>
+                  <a href="#support-sign-in">Sign-in help</a>
                 </div>
-
-                <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {categories.map(({ id, icon: Icon, title }) => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      className="flex min-h-14 items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 text-sm font-bold text-white/68 transition hover:border-[#96ed08]/30 hover:bg-[#96ed08]/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                    >
-                      <Icon size={19} className="text-[#96ed08]" />
-                      {title}
-                    </a>
-                  ))}
-                </div>
-
-                <div className="mt-7 rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/[0.045] p-5">
-                  <p className="text-sm leading-6 text-white/52">
-                    Availability, pricing, ride types, payment options, and support
-                    workflows may vary by market and release stage.
-                  </p>
-                </div>
+                <a className="rf-view" href="#questions" hidden><span /> <ArrowDown size={16} aria-hidden="true" /></a>
+                <span className="rf-sr" role="status" aria-atomic="true" id="rf-status" />
               </div>
-          </div>
-        </section>
-
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {categories.slice(0, 4).map(({ id, icon: Icon, title, text }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="rounded-[1.6rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition hover:-translate-y-1 hover:border-[#96ed08]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08]"
-                >
-                  <Icon className="text-[#96ed08]" size={28} />
-                  <h2 className="font-display mt-6 text-2xl font-bold">{title}</h2>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </a>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[1.6rem] border border-[#96ed08]/25 bg-[#10190b] p-6 sm:flex-row sm:items-center sm:p-8">
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#96ed08]">Long-distance ride inquiries</p>
-                <h2 className="mt-2 text-2xl font-extrabold text-white">Going beyond your city?</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">Tell AkiGO your route and travel plans to request a personalized fare review. Availability and confirmation are not guaranteed.</p>
-              </div>
-              <Link href="/long-distance-quote" className={`${primaryButton} shrink-0`}>Request a quote <ArrowRight size={18} /></Link>
             </div>
           </div>
         </section>
 
-        {faqSections.map(({ id, eyebrow, title, icon: Icon, items }) => (
-          <section
-            key={id}
-            id={id}
-            className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
-          >
-            <div className="site-container grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
-              <div>
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <Icon size={24} />
+        <section className="site-container rf-guide" aria-labelledby="topics">
+          <div className="rf-guide-title">
+            <h2 id="topics" tabIndex={-1}>Browse by topic</h2>
+            <a href="#questions">All {questions.length} questions <ArrowDown aria-hidden="true" size={17}/></a>
+          </div>
+          <nav className="rf-topics" aria-label="Browse rider topics">
+            {topics.map(({ id, name, summary }) => (
+              <a key={id} href={`#${id}`} className="rf-topic">
+                <div className="rf-photo">
+                  <Image alt="" unoptimized src={`/images/faq/rider-topics/${id}.webp`} width={616} height={308} />
                 </div>
+                <div className="rf-topic-body">
+                  <h3>{name}<ArrowRight size={18} strokeWidth={2.3} aria-hidden="true" /></h3>
+                  <p>{summary}</p>
+                </div>
+              </a>
+            ))}
+          </nav>
+          <p className="rf-note">Ride options, prices, payment methods and support can vary by location.</p>
+          <aside className="rf-quote" aria-labelledby="rf-quote-title">
+            <Route size={32} aria-hidden="true" />
+            <div>
+              <h3 id="rf-quote-title">Going beyond your city?</h3>
+              <p>Share your route and travel date for a personalized quote. The form won’t charge you or reserve a ride.</p>
+            </div>
+            <a className="rf-button" href={actions.quote.url}>Request a quote <ArrowRight size={18} aria-hidden="true" /></a>
+          </aside>
+        </section>
 
-                <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  {eyebrow}
-                </p>
-
-                <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  {title}
-                </h2>
+        <div className="rf-rule">
+          <section className="site-container rf-reader" aria-labelledby="questions">
+            <div className="rf-toolbar">
+              <h2 id="questions" tabIndex={-1}>Rider FAQs</h2>
+              <div className="rf-tools rf-js">
+                <button type="button" className="rf-showall" hidden>Clear search</button>
+                <button type="button" className="rf-expand">Expand all</button>
+                <button type="button" className="rf-print"><Printer size={16} aria-hidden="true" /> Print all</button>
               </div>
-
-              <div className="space-y-4">
-                {items.map((item) => (
-                  <details
-                    key={item.question}
-                    className="group rounded-[1.4rem] border border-white/[0.09] bg-[#0b0b0b] px-6 py-5 open:border-[#96ed08]/25"
-                  >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] [&::-webkit-details-marker]:hidden">
-                      <span>{item.question}</span>
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-white/[0.10] text-[#96ed08] transition group-open:rotate-45">
-                        +
-                      </span>
-                    </summary>
-
-                    <p className="mt-4 max-w-3xl border-t border-white/[0.07] pt-4 leading-7 text-white/52">
-                      {item.answer}
-                    </p>
-                  </details>
+            </div>
+            <div className="rf-empty" hidden>
+              <h3>Try a different search</h3>
+              <p>Use a shorter phrase like “refund” or “pickup”, or browse all eight topics.</p>
+              <a className="rf-button" href="#topics">Browse all topics <ArrowUp size={17} aria-hidden="true" /></a>
+            </div>
+            <div className="rf-columns">
+              <nav className="rf-index" aria-label="Jump to a rider FAQ section">
+                {topics.map(({ id, name, icon: Icon, items }) => (
+                  <a key={id} href={`#${id}`}>
+                    <Icon size={19} aria-hidden="true"/>{name}<span>{items.length}</span>
+                  </a>
+                ))}
+                <a href="#rider-faq" className="rf-back"><ArrowUp size={17} aria-hidden="true" />Back to top</a>
+              </nav>
+              <div className="rf-results">
+                {topics.map(({ id, name, title, items, icon: Icon }) => (
+                  <section key={id} id={id} className="rf-section" aria-labelledby={id + "-heading"} tabIndex={-1}>
+                    <div className="rf-head">
+                      <Icon size={21} aria-hidden="true" />
+                      <h3 id={id + "-heading"}>{title}</h3>
+                    </div>
+                    <div className="rf-answers">
+                      {items.map(({ slug, question, answer, action }) => (
+                        <details key={slug} id={id + "-" + slug} data-category={name}>
+                          <summary>
+                            <span>{question}</span>
+                            <Plus size={18} className="rf-plus" aria-hidden="true" />
+                            <Minus size={18} className="rf-minus" aria-hidden="true" />
+                          </summary>
+                          <div className="rf-answer">
+                            <p>{answer}</p>
+                            <div className="rf-links">
+                              {action && <a href={action.url}>{action.text} <ArrowRight size={16} aria-hidden="true" /></a>}
+                              <a href={`#${id}-${slug}`} className="rf-permalink" aria-label={`Link to this answer — ${question}`}>
+                                <Link2 size={16} aria-hidden="true"/>Link to this answer
+                              </a>
+                            </div>
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                    <a className="rf-mobile-up" href="#topics"><ArrowUp size={16} aria-hidden="true"/>All topics</a>
+                  </section>
                 ))}
               </div>
             </div>
           </section>
-        ))}
+        </div>
 
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#96ed08]/20 bg-[#0b0b0b] px-8 py-10 text-center shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10 sm:py-12">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                  Still need help?
-                </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                  Contact AkiGO support
-                </h2>
-
-                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55">
-                  Use the contact workflow for account, trip, payment,
-                  accessibility, safety, or website questions.
-                </p>
-
-                <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-                  <Link href="/contact#contact-form" className={primaryButton}>
-                    Contact AkiGO
-                    <ArrowRight size={18} />
-                  </Link>
-
-                  <Link href="/safety-center" className={secondaryButton}>
-                    Safety Center
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-            </div>
+        <section className="site-container rf-help" aria-labelledby="rf-help-heading">
+          <div>
+            <h2 id="rf-help-heading">Still need help?</h2>
+            <p>Choose <strong>Rider support</strong> on the contact form for trip, account or payment questions. Include your trip reference if you have one.</p>
+          </div>
+          <div className="rf-help-links">
+            <a className="rf-button" href={actions.contact.url}>Contact AkiGO <ArrowRight aria-hidden="true" size={18} /></a>
+            <a className="rf-button rf-secondary" href="/safety-center"><ShieldCheck aria-hidden="true" size={18}/> Safety Center</a>
           </div>
         </section>
-      </main>
+        <RiderFaq />
+      </div>
     </MarketingLayout>
   );
 }
