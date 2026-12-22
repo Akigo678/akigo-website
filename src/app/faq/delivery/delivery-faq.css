@@ -1,0 +1,255 @@
+/* Delivery help. Restrict layout overrides to this route. */
+main:has(> .dl-page) { overflow:clip }
+.dl-page {
+  --lime:#96ed08; --muted:#b8bcb6; --edge:#2c302b;
+  padding-top:88px; background:#070807; color:#fbfcf9;
+  font-family:Arial,Helvetica,sans-serif; overflow-wrap:anywhere;
+}
+.dl-page :is(h1,h2,h3,p) { margin:0 }
+.dl-page :is(h1,h2,h3) { text-wrap:balance; font-weight:750; line-height:1.12; letter-spacing:-.042em }
+.dl-page h2 { font-size:clamp(1.9rem,3vw,2.55rem) }
+.dl-page p { color:var(--muted); line-height:1.62 }
+.dl-page svg { flex:none }
+.dl-page :is(button,summary) { cursor:pointer }
+.dl-page :is(a,button,summary,input,[id]) { scroll-margin-top:112px }
+.dl-page :is(a,button,summary):focus-visible, .dl-search:focus-within { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 4px #192311 }
+.dl-page :is(h2,.dl-section)[tabindex="-1"]:focus { outline:none }
+.dl-page :is(h2,.dl-section)[tabindex="-1"]:focus-visible { outline:2px solid var(--lime); outline-offset:7px; border-radius:5px }
+.dl-sr,.dl-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.dl-skip:focus { position:fixed; top:1rem; left:1rem; z-index:100; padding:.8rem 1.25rem; background:#111; color:white }
+.dl-page:not(.dl-ready) .dl-js { display:none }
+.dl-page:not(.dl-ready) details:target > summary { outline:2px solid var(--lime); outline-offset:-2px }
+@media screen { .dl-page [hidden] { display:none!important } }
+
+/* Delivery photo and search controls. */
+.dl-hero { position:relative; isolation:isolate; background:#090c08 }
+.dl-scene,.dl-scene::after { position:absolute; inset:0; z-index:-1 }
+.dl-scene img { width:100%; height:100%; object-fit:cover; object-position:96% 9% }
+.dl-scene::after { content:""; z-index:0; background:linear-gradient(90deg,rgba(3,6,5,.96) 0%,rgba(4,7,5,.82) 31%,rgba(4,7,4,.52) 48%,rgba(4,7,5,.04) 69%),linear-gradient(0deg,rgba(5,7,5,.32),transparent 32%) }
+.dl-hero > .site-container { position:relative; display:flex; align-items:center; min-height:clamp(460px,38vw,735px); padding-block:4rem }
+.dl-intro { width:min(58%,630px) }
+.dl-path,.dl-fast,.dl-shortcuts,.dl-view,.dl-guide-title a,.dl-tools,.dl-tools button,.dl-head,.dl-links a,.dl-button,.dl-help-links,.dl-mobile-up { display:flex; align-items:center; gap:.5rem }
+.dl-path { font-size:.93rem; font-weight:650; color:#e5e8e1; margin-bottom:1.25rem }
+.dl-path svg { color:#b3b7ae }
+.dl-path span,.dl-hero h1 span,.dl-guide-title a,.dl-view,.dl-mobile-up { color:var(--lime) }
+.dl-hero h1 { font-size:clamp(2.85rem,5.25vw,4.75rem); letter-spacing:-.057em; line-height:1.01 }
+.dl-search { display:flex; gap:.65rem; align-items:center; background:white; border-radius:1rem; padding:.45rem .45rem .45rem 1.2rem; margin-top:2.1rem; width:min(100%,35rem); box-shadow:0 8px 25px #0002; color:#252a21; color-scheme:light }
+.dl-search input { min-width:0; flex:auto; font:inherit; font-size:1.06rem; color:#10110e; height:3rem; background:white; outline:none }
+.dl-search input::placeholder { color:#595e54; opacity:1 }
+.dl-search input::-webkit-search-cancel-button { display:none }
+.dl-search .dl-clear { display:grid; place-items:center; min-height:42px; width:36px; flex:none; border-radius:.65rem }
+.dl-clear:hover { background:#eee }
+.dl-search button:focus-visible { outline:2px solid #161914; outline-offset:1px; box-shadow:none }
+.dl-submit,.dl-button { display:inline-flex; justify-content:center; align-items:center; flex:none; color:#070904; font-weight:750; min-height:3.1rem; gap:.7rem; line-height:1.25; padding:.78rem 1.45rem; border-radius:100px; background:var(--lime); text-align:center }
+.dl-submit { border-radius:.7rem; padding-inline:1.15rem }
+.dl-fast { margin-top:1rem; min-height:36px; font-weight:650; font-size:.93rem }
+.dl-shortcuts { flex-wrap:wrap; gap:.5rem 1.25rem }
+.dl-shortcuts > span { color:#d1d5ce; font-weight:400 }
+.dl-shortcuts a,.dl-view { text-underline-offset:.26em; text-decoration:underline; text-decoration-color:#fff9; padding-block:.4rem }
+.dl-shortcuts a:hover,.dl-path a:hover,.dl-links a:hover { color:var(--lime); text-decoration:underline; text-underline-offset:.23em }
+.dl-guide-title a:hover,.dl-view:hover,.dl-mobile-up:hover { text-decoration:underline; text-underline-offset:.23em; color:white }
+
+/* Illustrated topic directory */
+.dl-guide { padding-block:clamp(2.5rem,4vw,4.25rem) clamp(3rem,5vw,5rem) }
+.dl-guide-title,.dl-toolbar,.dl-help { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.dl-guide-title,.dl-toolbar { margin-bottom:1.75rem; flex-wrap:wrap }
+.dl-guide-title a { font-weight:650; padding-block:.55rem }
+.dl-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2rem }
+.dl-topic { overflow:hidden; border-radius:1.1rem; background:#121411; border:1px solid var(--edge); transition:border-color .16s,background-color .16s }
+.dl-topic:hover,.dl-topic:focus-visible { border-color:#86c32c; background:#181e13 }
+.dl-photo { aspect-ratio:2; background:#22281d; overflow:hidden }
+.dl-photo img { width:100%; height:100%; object-fit:cover; transition:transform .28s }
+.dl-topic:hover img { transform:scale(1.035) }
+.dl-topic-body { padding:1.2rem 1.22rem 1.35rem }
+.dl-topic h3 { display:flex; justify-content:space-between; align-items:center; gap:.35rem; font-size:clamp(1.17rem,1.69vw,1.39rem); letter-spacing:-.033em }
+.dl-page .dl-invite { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:1.05rem; padding:clamp(1.3rem,2vw,1.75rem); background:radial-gradient(circle at 110% 65%,#aeff30 0 28%,transparent 28.5%),radial-gradient(circle at 110% 65%,#a0f31c 0 46%,transparent 46.5%),var(--lime); color:#101508; border-radius:1.1rem }
+.dl-invite h3 { max-width:8ch; font-size:clamp(1.7rem,2.3vw,2.2rem); font-weight:800 }
+.dl-invite span { display:inline-flex; align-items:center; gap:.6rem; background:#11150e; color:white; padding:.69rem 1.05rem; border-radius:2rem; font-size:.96rem; font-weight:700 }
+.dl-invite:hover span,.dl-invite:focus-visible span { text-decoration:underline; text-underline-offset:.24em }
+@media screen and (max-width:540px) {
+  .dl-page .dl-invite { padding:.95rem .8rem; border-radius:.85rem; gap:.8rem }
+  .dl-invite > svg { width:26px; height:26px }
+  .dl-invite h3 { font-size:clamp(1.19rem,5.4vw,1.55rem) }
+  .dl-invite span { padding:.48rem .65rem; font-size:.84rem; gap:.3rem }
+  .dl-invite span svg { width:15px }
+}
+.dl-topic svg { color:var(--lime) }
+.dl-topic p { margin-top:.48rem; font-size:.97rem; line-height:1.47; text-wrap:pretty }
+.dl-note a { color:var(--lime); display:inline-flex; align-items:center; gap:.28rem; font-weight:650 }
+.dl-note a:hover { text-decoration:underline; text-underline-offset:.2em }
+.dl-guide .dl-note { margin-top:1rem; font-size:.935rem; color:#afb3ac }
+.dl-help { padding:clamp(1.6rem,3.2vw,3rem); background:radial-gradient(ellipse at 92% 150%,#243a10,transparent 65%),#10160e; border:1px solid #37462a; border-radius:1.35rem; gap:1.65rem }
+.dl-head > svg { box-sizing:content-box; color:var(--lime); padding:.85rem; border-radius:1rem; background:#96ed0817 }
+.dl-help p { max-width:38rem; margin-top:.45rem; color:#cbd1c6 }
+.dl-button:hover,.dl-submit:hover { background:#b1ff3c }
+
+/* Native question disclosures and sticky topic list */
+.dl-rule { border-block:1px solid #242722; background:#0a0b0a }
+.dl-reader { padding-block:clamp(3rem,5vw,5.5rem) }
+.dl-toolbar { margin-bottom:2.45rem }
+.dl-tools { flex-wrap:wrap; gap:.65rem }
+.dl-tools button { min-height:44px; border-radius:50px; padding:.6rem 1.05rem; font-weight:650; font-size:.93rem; border:1px solid #41453d; background:#141613 }
+.dl-tools button:hover,.dl-secondary:hover { border-color:var(--lime); color:var(--lime); background:#192313 }
+.dl-tools .dl-showall { color:var(--lime) }
+.dl-columns { display:grid; grid-template-columns:minmax(16rem,25%) minmax(0,1fr); align-items:start; gap:clamp(2.25rem,5vw,5rem) }
+.dl-index { display:grid; gap:.2rem; position:sticky; top:110px; max-height:calc(100dvh - 128px); overflow:auto; padding:.75rem; background:#121411; border:1px solid var(--edge); border-radius:1.2rem; scroll-padding-block:1rem }
+.dl-index a { display:flex; align-items:center; min-height:49px; gap:.75rem; padding:.66rem .85rem; font-weight:600; letter-spacing:-.01em; color:#d7dbd5; border-radius:.65rem; scroll-margin-top:10px }
+.dl-index span { margin-left:auto; color:#aeb4aa; font-size:.9rem; font-variant-numeric:tabular-nums }
+.dl-index a:hover { background:#22261e }
+.dl-index [aria-current] { color:var(--lime); background:#233218 }
+.dl-index [aria-current] span { color:inherit }
+.dl-index .dl-back { color:var(--muted); margin-top:.45rem; font-size:.95rem; border-top:1px solid var(--edge); border-radius:0 }
+.dl-results { display:grid; gap:3.4rem }
+.dl-head { gap:.9rem; margin:0 0 1.1rem }
+.dl-head > svg { padding:.64rem; border-radius:.75rem }
+.dl-head h3 { font-size:clamp(1.55rem,2.3vw,2.05rem) }
+.dl-answers { border-radius:1.1rem; border:1px solid var(--edge); background:#121411 }
+.dl-answers details:not([hidden]) ~ details:not([hidden]) { border-top:1px solid var(--edge) }
+.dl-answers summary { padding:1.18rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; color:#f5f7f3; line-height:1.42; font-size:1.12rem; font-weight:650; letter-spacing:-.013em }
+.dl-answers summary::-webkit-details-marker { display:none }
+.dl-answers summary svg { color:var(--lime); padding:.27rem; box-sizing:content-box; border-radius:100%; border:1px solid #3b4236 }
+.dl-answers summary:hover,.dl-answers details[open] summary { color:var(--lime) }
+.dl-answers .dl-minus,.dl-answers details[open] .dl-plus { display:none }
+.dl-answers details[open] .dl-minus { display:block; background:#243418 }
+.dl-answer { padding:0 1.5rem 1.35rem }
+.dl-answer p { max-width:70ch; font-size:1.05rem; color:#d1d5ce; line-height:1.68 }
+.dl-links { display:flex; align-items:center; gap:.2rem 1.35rem; flex-wrap:wrap; margin-top:.75rem }
+.dl-links a,.dl-mobile-up { font-size:.95rem; font-weight:650; color:var(--lime); min-height:40px }
+.dl-links .dl-permalink { color:var(--muted); font-size:.88rem; font-weight:500 }
+.dl-mobile-up { display:none }
+.dl-empty { padding:2rem 1.25rem; text-align:center; background:#131512; border-radius:1rem; border:1px solid var(--edge) }
+.dl-empty h3 { font-size:1.6rem }
+.dl-empty p { margin:.65rem auto 1.35rem }
+.dl-help { margin-block:clamp(2.5rem,5vw,5rem) }
+.dl-help strong { color:white }
+.dl-help-links { gap:.8rem; flex-wrap:wrap; flex:none }
+.dl-secondary { background:#10130f; border:1px solid #51584d; color:white }
+
+@media screen and (max-width:1080px) {
+  .dl-topics { gap:1rem }
+  .dl-topic-body { padding:1rem }
+  .dl-help { gap:1.2rem }
+  .dl-help-links { flex-direction:column; align-items:stretch }
+  .dl-search { gap:.45rem }
+}
+@media screen and (max-width:960px) {
+  .dl-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .dl-topic h3 { font-size:1.3rem }
+  .dl-shortcuts { gap:.35rem 1rem }
+  .dl-shortcuts > span { display:none }
+  .dl-submit { padding-inline:.95rem }
+  .dl-columns { display:block }
+  .dl-index { display:none }
+  .dl-mobile-up { display:inline-flex; margin-top:.6rem }
+  .dl-results { gap:2rem }
+}
+@media screen and (max-width:760px) {
+  .dl-hero > .site-container { padding-block:clamp(13rem,50vw,21rem) 1.75rem; min-height:auto }
+  .dl-intro { width:100% }
+  .dl-scene { height:clamp(18rem,66vw,30rem) }
+  .dl-scene img { object-position:97% 25% }
+  .dl-scene::after { background:linear-gradient(0deg,#090c08 1%,#090c08ce 17%,transparent 55%) }
+  .dl-path { margin-bottom:.95rem; font-size:.9rem }
+  .dl-hero h1 { font-size:clamp(2rem,10vw,3.6rem) }
+  .dl-search { margin-top:1.45rem; padding:.35rem .35rem .35rem .9rem; border-radius:.85rem }
+  .dl-search input { height:2.75rem; font-size:1rem }
+  .dl-fast { margin-top:.7rem; font-size:.89rem }
+  .dl-guide-title,.dl-toolbar { gap:.75rem; margin-bottom:1.3rem }
+  .dl-guide-title a { font-size:.89rem }
+  .dl-guide { padding-top:1.85rem }
+  .dl-help { padding:1.6rem; align-items:flex-start; flex-direction:column }
+  .dl-help-links { flex-direction:row }
+  .dl-answers summary { font-size:1.045rem; padding:1.08rem 1rem; gap:.75rem }
+  .dl-answer { padding:0 1rem 1.15rem }
+  .dl-answer p { font-size:1rem }
+  .dl-head { gap:.7rem }
+  .dl-head h3 { font-size:1.48rem }
+  .dl-toolbar { margin-bottom:1.85rem }
+  .dl-tools { gap:.45rem }
+  .dl-tools button { font-size:.875rem; padding:.55rem .85rem }
+}
+@media screen and (max-width:540px) {
+  .dl-submit span { display:none }
+  .dl-submit { min-height:44px; width:44px; padding:0 }
+  .dl-search > svg { width:19px }
+  .dl-guide-title { gap:.4rem; align-items:center }
+  .dl-guide-title h2 { font-size:clamp(1.32rem,5.7vw,1.8rem) }
+  .dl-guide-title a { font-size:.83rem; gap:.24rem }
+  .dl-topics { gap:.78rem }
+  .dl-topic { border-radius:.85rem }
+  .dl-topic-body { padding:.85rem .72rem .95rem }
+  .dl-topic h3 { font-size:clamp(1rem,4.35vw,1.22rem); line-height:1.2 }
+  .dl-topic p { font-size:.88rem; margin-top:.35rem }
+  .dl-topic svg { width:15px }
+  .dl-note a { color:var(--lime); display:inline-flex; align-items:center; gap:.28rem; font-weight:650 }
+.dl-note a:hover { text-decoration:underline; text-underline-offset:.2em }
+.dl-guide .dl-note { font-size:.88rem }
+  .dl-help-links,.dl-help-links a { width:100% }
+  .dl-help { padding:1.25rem }
+  .dl-help h2,.dl-toolbar h2 { font-size:1.75rem }
+  .dl-toolbar { flex-direction:column; align-items:flex-start }
+  .dl-tools button { padding:.55rem .72rem }
+}
+@media screen and (max-width:375px) {
+  .dl-topic svg,.dl-search > svg { display:none }
+  .dl-shortcuts { gap:.2rem .72rem; font-size:.85rem }
+  .dl-topic-body { padding:.75rem .55rem }
+  .dl-topic h3 { font-size:1rem }
+}
+@media screen and (max-width:310px) {
+  .dl-topics { grid-template-columns:1fr }
+  .dl-button { padding:.6rem .8rem; flex:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.dl-page) { scroll-behavior:auto }
+  .dl-topic,.dl-topic img { transition:none; transform:none!important }
+}
+@media (forced-colors:active) {
+  .dl-index [aria-current],.dl-button,.dl-search,.dl-submit { outline:2px solid LinkText }
+  .dl-index [aria-current] { text-decoration:underline }
+}
+/* Keep the site's navigation button within reach on narrow phones. */
+@media screen and (max-width:430px) {
+  main:has(> .dl-page) > header > .site-container { gap:.45rem; }
+  main:has(> .dl-page) > header > div > div { gap:.5rem; }
+  main:has(> .dl-page) > header > div > div > a[href^="https://apps.apple.com/"] {
+    padding:.7rem .8rem; min-height:44px; font-size:.8rem; gap:.35rem;
+  }
+}
+@media screen and (max-width:350px) {
+  main:has(> .dl-page) > header > div > div > a[href^="https://apps.apple.com/"] svg { display:none }
+  main:has(> .dl-page) > header > div > div > a[href^="https://apps.apple.com/"] { padding-inline:.55rem }
+}
+@media screen and (max-width:315px) {
+  main:has(> .dl-page) > header > div > div > a[href^="https://apps.apple.com/"] { display:none; }
+}
+main:has(> .dl-page) > header nav[aria-label="Mobile navigation"] { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+
+@media print {
+  @page { margin:15mm }
+  :root,html:has(.dl-page) body,main:has(> .dl-page),.dl-page,.dl-page * { color-scheme:light; background:white!important; color:black!important; border-color:#ccc!important; box-shadow:none!important; overflow:visible!important; outline:0!important }
+  main:has(> .dl-page) > :not(.dl-page),.dl-page :is(svg,.dl-scene,.dl-path,.dl-search,.dl-fast,.dl-index,.dl-tools,.dl-help,.dl-links,.dl-empty,.dl-toolbar,.dl-guide,.dl-mobile-up,.dl-skip) { display:none!important }
+  .dl-page,.dl-page .site-container,.dl-reader,.dl-intro { width:100%; padding:0; min-height:0 }
+  .dl-hero { margin-bottom:1.5rem }
+  .dl-hero h1 { font-size:22pt }
+  .dl-hero h1::before { content:"AkiGO Delivery FAQ"; display:block; font-size:12pt; letter-spacing:0; margin-bottom:6pt }
+  .dl-hero h1 br { display:none }
+  .dl-hero h1 span { white-space:normal }
+  .dl-page .dl-columns,.dl-page .dl-results,.dl-page .dl-section,.dl-page details,.dl-page details::details-content { display:block!important; content-visibility:visible!important }
+  .dl-head { break-after:avoid; margin:14pt 0 4pt }
+  .dl-head h3 { font-size:15pt }
+  .dl-answers,.dl-rule { border:0 }
+  .dl-answers details { break-inside:avoid; padding:8pt 0 }
+  .dl-answers summary { display:block; padding:0 0 3pt; font-size:11pt }
+  .dl-answer { padding:0 }
+  .dl-answer p { max-width:none; font-size:10.5pt; line-height:1.4 }
+}
+
+@media (max-width: 399px) {
+  .dl-shortcuts { gap:.25rem .95rem }
+  .dl-shortcuts a { line-height:1.8; padding-block:.52rem }
+}
+@media screen and (max-width: 365px) {
+
+  .dl-shortcuts { gap:.25rem .72rem }
+}
