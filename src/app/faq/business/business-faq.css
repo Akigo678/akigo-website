@@ -1,0 +1,251 @@
+/* Business help. Restrict layout overrides to this route. */
+main:has(> .bf-page) { overflow:clip }
+.bf-page {
+  --lime:#96ed08; --muted:#b8bcb6; --edge:#2c302b;
+  padding-top:88px; background:#070807; color:#fbfcf9;
+  font-family:Arial,Helvetica,sans-serif; overflow-wrap:anywhere;
+}
+.bf-page :is(h1,h2,h3,p) { margin:0 }
+.bf-page :is(h1,h2,h3) { text-wrap:balance; font-weight:750; line-height:1.12; letter-spacing:-.042em }
+.bf-page h2 { font-size:clamp(1.9rem,3vw,2.55rem) }
+.bf-page p { color:var(--muted); line-height:1.62 }
+.bf-page svg { flex:none }
+.bf-page :is(button,summary) { cursor:pointer }
+.bf-page :is(a,button,summary,input,[id]) { scroll-margin-top:112px }
+.bf-page :is(a,button,summary):focus-visible, .bf-search:focus-within { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 4px #192311 }
+.bf-page :is(h2,.bf-section)[tabindex="-1"]:focus { outline:none }
+.bf-page :is(h2,.bf-section)[tabindex="-1"]:focus-visible { outline:2px solid var(--lime); outline-offset:7px; border-radius:5px }
+.bf-sr,.bf-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.bf-skip:focus { position:fixed; top:1rem; left:1rem; z-index:100; padding:.8rem 1.25rem; background:#111; color:white }
+.bf-page:not(.bf-ready) .bf-js { display:none }
+.bf-page:not(.bf-ready) details:target > summary { outline:2px solid var(--lime); outline-offset:-2px }
+@media screen { .bf-page [hidden] { display:none!important } }
+
+/* A single search and shortcut row on the existing Orlando photo. */
+.bf-hero { position:relative; isolation:isolate; background:#090c08 }
+.bf-scene,.bf-scene::after { position:absolute; inset:0; z-index:-1 }
+.bf-scene img { width:100%; height:100%; object-fit:cover; object-position:75% 9% }
+.bf-scene::after { content:""; z-index:0; background:linear-gradient(90deg,rgba(3,6,5,.96) 0%,rgba(4,7,5,.82) 31%,rgba(4,7,4,.52) 48%,rgba(4,7,5,.04) 69%),linear-gradient(0deg,rgba(5,7,5,.32),transparent 32%) }
+.bf-hero > .site-container { position:relative; display:flex; align-items:center; min-height:clamp(460px,37vw,595px); padding-block:4rem }
+.bf-intro { width:min(58%,630px) }
+.bf-path,.bf-fast,.bf-shortcuts,.bf-view,.bf-guide-title a,.bf-tools,.bf-tools button,.bf-head,.bf-links a,.bf-button,.bf-help-links,.bf-mobile-up { display:flex; align-items:center; gap:.5rem }
+.bf-path { font-size:.93rem; font-weight:650; color:#e5e8e1; margin-bottom:1.25rem }
+.bf-path svg { color:#b3b7ae }
+.bf-path span,.bf-hero h1 span,.bf-guide-title a,.bf-view,.bf-mobile-up { color:var(--lime) }
+.bf-hero h1 { font-size:clamp(2.85rem,5.25vw,4.75rem); letter-spacing:-.057em; line-height:1.01 }
+.bf-search { display:flex; gap:.65rem; align-items:center; background:white; border-radius:1rem; padding:.45rem .45rem .45rem 1.2rem; margin-top:2.1rem; width:min(100%,35rem); box-shadow:0 8px 25px #0002; color:#252a21; color-scheme:light }
+.bf-search input { min-width:0; flex:auto; font:inherit; font-size:1.06rem; color:#10110e; height:3rem; background:white; outline:none }
+.bf-search input::placeholder { color:#595e54; opacity:1 }
+.bf-search input::-webkit-search-cancel-button { display:none }
+.bf-search .bf-clear { display:grid; place-items:center; min-height:42px; width:36px; flex:none; border-radius:.65rem }
+.bf-clear:hover { background:#eee }
+.bf-search button:focus-visible { outline:2px solid #161914; outline-offset:1px; box-shadow:none }
+.bf-submit,.bf-button { display:inline-flex; justify-content:center; align-items:center; flex:none; color:#070904; font-weight:750; min-height:3.1rem; gap:.7rem; line-height:1.25; padding:.78rem 1.45rem; border-radius:100px; background:var(--lime); text-align:center }
+.bf-submit { border-radius:.7rem; padding-inline:1.15rem }
+.bf-fast { margin-top:1rem; min-height:36px; font-weight:650; font-size:.93rem }
+.bf-shortcuts { flex-wrap:wrap; gap:.5rem 1.25rem }
+.bf-shortcuts > span { color:#d1d5ce; font-weight:400 }
+.bf-shortcuts a,.bf-view { text-underline-offset:.26em; text-decoration:underline; text-decoration-color:#fff9; padding-block:.4rem }
+.bf-shortcuts a:hover,.bf-path a:hover,.bf-links a:hover { color:var(--lime); text-decoration:underline; text-underline-offset:.23em }
+.bf-guide-title a:hover,.bf-view:hover,.bf-mobile-up:hover { text-decoration:underline; text-underline-offset:.23em; color:white }
+
+/* Illustrated topic directory */
+.bf-guide { padding-block:clamp(2.5rem,4vw,4.25rem) clamp(3rem,5vw,5rem) }
+.bf-guide-title,.bf-toolbar,.bf-help { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.bf-guide-title,.bf-toolbar { margin-bottom:1.75rem; flex-wrap:wrap }
+.bf-guide-title a { font-weight:650; padding-block:.55rem }
+.bf-topics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2rem }
+.bf-topic { overflow:hidden; border-radius:1.1rem; background:#121411; border:1px solid var(--edge); transition:border-color .16s,background-color .16s }
+.bf-topic:hover,.bf-topic:focus-visible { border-color:#86c32c; background:#181e13 }
+.bf-photo { aspect-ratio:2; background:#22281d; overflow:hidden }
+.bf-photo img { width:100%; height:100%; object-fit:cover; transition:transform .28s }
+.bf-topic:hover img { transform:scale(1.035) }
+.bf-topic-body { padding:1.2rem 1.22rem 1.35rem }
+.bf-topic h3 { display:flex; justify-content:space-between; align-items:center; gap:.35rem; font-size:clamp(1.17rem,1.69vw,1.39rem); letter-spacing:-.033em }
+.bf-page .bf-invite { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:1.05rem; padding:clamp(1.3rem,2vw,1.75rem); background:radial-gradient(circle at 110% 65%,#aeff30 0 28%,transparent 28.5%),radial-gradient(circle at 110% 65%,#a0f31c 0 46%,transparent 46.5%),var(--lime); color:#101508; border-radius:1.1rem }
+.bf-invite h3 { max-width:9ch; font-size:clamp(1.7rem,2.3vw,2.2rem); font-weight:800 }
+.bf-invite span { display:inline-flex; align-items:center; gap:.6rem; background:#11150e; color:white; padding:.69rem 1.05rem; border-radius:2rem; font-size:.96rem; font-weight:700 }
+.bf-invite:hover span,.bf-invite:focus-visible span { text-decoration:underline; text-underline-offset:.24em }
+@media screen and (max-width:540px) {
+  .bf-page .bf-invite { padding:.95rem .8rem; border-radius:.85rem; gap:.8rem }
+  .bf-invite > svg { width:26px; height:26px }
+  .bf-invite h3 { font-size:clamp(1.19rem,5.4vw,1.55rem) }
+  .bf-invite span { padding:.48rem .65rem; font-size:.84rem; gap:.3rem }
+  .bf-invite span svg { width:15px }
+}
+.bf-topic svg { color:var(--lime) }
+.bf-topic p { margin-top:.48rem; font-size:.97rem; line-height:1.47; text-wrap:pretty }
+.bf-guide .bf-note { margin-top:1rem; font-size:.935rem; color:#afb3ac }
+.bf-help { padding:clamp(1.6rem,3.2vw,3rem); background:radial-gradient(ellipse at 92% 150%,#243a10,transparent 65%),#10160e; border:1px solid #37462a; border-radius:1.35rem; gap:1.65rem }
+.bf-head > svg { box-sizing:content-box; color:var(--lime); padding:.85rem; border-radius:1rem; background:#96ed0817 }
+.bf-help p { max-width:38rem; margin-top:.45rem; color:#cbd1c6 }
+.bf-button:hover,.bf-submit:hover { background:#b1ff3c }
+
+/* Native question disclosures and sticky topic list */
+.bf-rule { border-block:1px solid #242722; background:#0a0b0a }
+.bf-reader { padding-block:clamp(3rem,5vw,5.5rem) }
+.bf-toolbar { margin-bottom:2.45rem }
+.bf-tools { flex-wrap:wrap; gap:.65rem }
+.bf-tools button { min-height:44px; border-radius:50px; padding:.6rem 1.05rem; font-weight:650; font-size:.93rem; border:1px solid #41453d; background:#141613 }
+.bf-tools button:hover,.bf-secondary:hover { border-color:var(--lime); color:var(--lime); background:#192313 }
+.bf-tools .bf-showall { color:var(--lime) }
+.bf-columns { display:grid; grid-template-columns:minmax(16rem,25%) minmax(0,1fr); align-items:start; gap:clamp(2.25rem,5vw,5rem) }
+.bf-index { display:grid; gap:.2rem; position:sticky; top:110px; max-height:calc(100dvh - 128px); overflow:auto; padding:.75rem; background:#121411; border:1px solid var(--edge); border-radius:1.2rem; scroll-padding-block:1rem }
+.bf-index a { display:flex; align-items:center; min-height:49px; gap:.75rem; padding:.66rem .85rem; font-weight:600; letter-spacing:-.01em; color:#d7dbd5; border-radius:.65rem; scroll-margin-top:10px }
+.bf-index span { margin-left:auto; color:#aeb4aa; font-size:.9rem; font-variant-numeric:tabular-nums }
+.bf-index a:hover { background:#22261e }
+.bf-index [aria-current] { color:var(--lime); background:#233218 }
+.bf-index [aria-current] span { color:inherit }
+.bf-index .bf-back { color:var(--muted); margin-top:.45rem; font-size:.95rem; border-top:1px solid var(--edge); border-radius:0 }
+.bf-results { display:grid; gap:3.4rem }
+.bf-head { gap:.9rem; margin:0 0 1.1rem }
+.bf-head > svg { padding:.64rem; border-radius:.75rem }
+.bf-head h3 { font-size:clamp(1.55rem,2.3vw,2.05rem) }
+.bf-answers { border-radius:1.1rem; border:1px solid var(--edge); background:#121411 }
+.bf-answers details:not([hidden]) ~ details:not([hidden]) { border-top:1px solid var(--edge) }
+.bf-answers summary { padding:1.18rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; color:#f5f7f3; line-height:1.42; font-size:1.12rem; font-weight:650; letter-spacing:-.013em }
+.bf-answers summary::-webkit-details-marker { display:none }
+.bf-answers summary svg { color:var(--lime); padding:.27rem; box-sizing:content-box; border-radius:100%; border:1px solid #3b4236 }
+.bf-answers summary:hover,.bf-answers details[open] summary { color:var(--lime) }
+.bf-answers .bf-minus,.bf-answers details[open] .bf-plus { display:none }
+.bf-answers details[open] .bf-minus { display:block; background:#243418 }
+.bf-answer { padding:0 1.5rem 1.35rem }
+.bf-answer p { max-width:70ch; font-size:1.05rem; color:#d1d5ce; line-height:1.68 }
+.bf-links { display:flex; align-items:center; gap:.2rem 1.35rem; flex-wrap:wrap; margin-top:.75rem }
+.bf-links a,.bf-mobile-up { font-size:.95rem; font-weight:650; color:var(--lime); min-height:40px }
+.bf-links .bf-permalink { color:var(--muted); font-size:.88rem; font-weight:500 }
+.bf-mobile-up { display:none }
+.bf-empty { padding:2rem 1.25rem; text-align:center; background:#131512; border-radius:1rem; border:1px solid var(--edge) }
+.bf-empty h3 { font-size:1.6rem }
+.bf-empty p { margin:.65rem auto 1.35rem }
+.bf-help { margin-block:clamp(2.5rem,5vw,5rem) }
+.bf-help strong { color:white }
+.bf-help-links { gap:.8rem; flex-wrap:wrap; flex:none }
+.bf-secondary { background:#10130f; border:1px solid #51584d; color:white }
+
+@media screen and (max-width:1080px) {
+  .bf-topics { gap:1rem }
+  .bf-topic-body { padding:1rem }
+  .bf-help { gap:1.2rem }
+  .bf-help-links { flex-direction:column; align-items:stretch }
+  .bf-search { gap:.45rem }
+}
+@media screen and (max-width:960px) {
+  .bf-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bf-topic h3 { font-size:1.3rem }
+  .bf-shortcuts { gap:.35rem 1rem }
+  .bf-shortcuts > span { display:none }
+  .bf-submit { padding-inline:.95rem }
+  .bf-columns { display:block }
+  .bf-index { display:none }
+  .bf-mobile-up { display:inline-flex; margin-top:.6rem }
+  .bf-results { gap:2rem }
+}
+@media screen and (max-width:760px) {
+  .bf-hero > .site-container { padding-block:clamp(13rem,50vw,21rem) 1.75rem; min-height:auto }
+  .bf-intro { width:100% }
+  .bf-scene { height:clamp(18rem,66vw,30rem) }
+  .bf-scene img { object-position:94% 26% }
+  .bf-scene::after { background:linear-gradient(0deg,#090c08 1%,#090c08ce 17%,transparent 55%) }
+  .bf-path { margin-bottom:.95rem; font-size:.9rem }
+  .bf-hero h1 { font-size:clamp(2rem,10vw,3.6rem) }
+  .bf-search { margin-top:1.45rem; padding:.35rem .35rem .35rem .9rem; border-radius:.85rem }
+  .bf-search input { height:2.75rem; font-size:1rem }
+  .bf-fast { margin-top:.7rem; font-size:.89rem }
+  .bf-guide-title,.bf-toolbar { gap:.75rem; margin-bottom:1.3rem }
+  .bf-guide-title a { font-size:.89rem }
+  .bf-guide { padding-top:1.85rem }
+  .bf-help { padding:1.6rem; align-items:flex-start; flex-direction:column }
+  .bf-help-links { flex-direction:row }
+  .bf-answers summary { font-size:1.045rem; padding:1.08rem 1rem; gap:.75rem }
+  .bf-answer { padding:0 1rem 1.15rem }
+  .bf-answer p { font-size:1rem }
+  .bf-head { gap:.7rem }
+  .bf-head h3 { font-size:1.48rem }
+  .bf-toolbar { margin-bottom:1.85rem }
+  .bf-tools { gap:.45rem }
+  .bf-tools button { font-size:.875rem; padding:.55rem .85rem }
+}
+@media screen and (max-width:540px) {
+  .bf-submit span { display:none }
+  .bf-submit { min-height:44px; width:44px; padding:0 }
+  .bf-search > svg { width:19px }
+  .bf-guide-title { gap:.4rem; align-items:center }
+  .bf-guide-title h2 { font-size:clamp(1.32rem,5.7vw,1.8rem) }
+  .bf-guide-title a { font-size:.83rem; gap:.24rem }
+  .bf-topics { gap:.78rem }
+  .bf-topic { border-radius:.85rem }
+  .bf-topic-body { padding:.85rem .72rem .95rem }
+  .bf-topic h3 { font-size:clamp(1rem,4.35vw,1.22rem); line-height:1.2 }
+  .bf-topic p { font-size:.88rem; margin-top:.35rem }
+  .bf-topic svg { width:15px }
+  .bf-guide .bf-note { font-size:.88rem }
+  .bf-help-links,.bf-help-links a { width:100% }
+  .bf-help { padding:1.25rem }
+  .bf-help h2,.bf-toolbar h2 { font-size:1.75rem }
+  .bf-toolbar { flex-direction:column; align-items:flex-start }
+  .bf-tools button { padding:.55rem .72rem }
+}
+@media screen and (max-width:375px) {
+  .bf-topic svg,.bf-search > svg { display:none }
+  .bf-shortcuts { gap:.2rem .72rem; font-size:.85rem }
+  .bf-topic-body { padding:.75rem .55rem }
+  .bf-topic h3 { font-size:1rem }
+}
+@media screen and (max-width:310px) {
+  .bf-topics { grid-template-columns:1fr }
+  .bf-button { padding:.6rem .8rem; flex:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.bf-page) { scroll-behavior:auto }
+  .bf-topic,.bf-topic img { transition:none; transform:none!important }
+}
+@media (forced-colors:active) {
+  .bf-index [aria-current],.bf-button,.bf-search,.bf-submit { outline:2px solid LinkText }
+  .bf-index [aria-current] { text-decoration:underline }
+}
+/* Keep the site's navigation button within reach on narrow phones. */
+@media screen and (max-width:430px) {
+  main:has(> .bf-page) > header > .site-container { gap:.45rem; }
+  main:has(> .bf-page) > header > div > div { gap:.5rem; }
+  main:has(> .bf-page) > header > div > div > a[href^="https://apps.apple.com/"] {
+    padding:.7rem .8rem; min-height:44px; font-size:.8rem; gap:.35rem;
+  }
+}
+@media screen and (max-width:350px) {
+  main:has(> .bf-page) > header > div > div > a[href^="https://apps.apple.com/"] svg { display:none }
+  main:has(> .bf-page) > header > div > div > a[href^="https://apps.apple.com/"] { padding-inline:.55rem }
+}
+@media screen and (max-width:315px) {
+  main:has(> .bf-page) > header > div > div > a[href^="https://apps.apple.com/"] { display:none; }
+}
+main:has(> .bf-page) > header nav[aria-label="Mobile navigation"] { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+
+@media print {
+  @page { margin:15mm }
+  :root,html:has(.bf-page) body,main:has(> .bf-page),.bf-page,.bf-page * { color-scheme:light; background:white!important; color:black!important; border-color:#ccc!important; box-shadow:none!important; overflow:visible!important; outline:0!important }
+  main:has(> .bf-page) > :not(.bf-page),.bf-page :is(svg,.bf-scene,.bf-path,.bf-search,.bf-fast,.bf-index,.bf-tools,.bf-help,.bf-links,.bf-empty,.bf-toolbar,.bf-guide,.bf-mobile-up,.bf-skip) { display:none!important }
+  .bf-page,.bf-page .site-container,.bf-reader,.bf-intro { width:100%; padding:0; min-height:0 }
+  .bf-hero { margin-bottom:1.5rem }
+  .bf-hero h1 { font-size:22pt }
+  .bf-hero h1::before { content:"AkiGO Business FAQ"; display:block; font-size:12pt; letter-spacing:0; margin-bottom:6pt }
+  .bf-hero h1 br { display:none }
+  .bf-hero h1 span { white-space:normal }
+  .bf-page .bf-columns,.bf-page .bf-results,.bf-page .bf-section,.bf-page details,.bf-page details::details-content { display:block!important; content-visibility:visible!important }
+  .bf-head { break-after:avoid; margin:14pt 0 4pt }
+  .bf-head h3 { font-size:15pt }
+  .bf-answers,.bf-rule { border:0 }
+  .bf-answers details { break-inside:avoid; padding:8pt 0 }
+  .bf-answers summary { display:block; padding:0 0 3pt; font-size:11pt }
+  .bf-answer { padding:0 }
+  .bf-answer p { max-width:none; font-size:10.5pt; line-height:1.4 }
+}
+
+@media (max-width: 399px) {
+  .bf-shortcuts { gap:.25rem .95rem }
+  .bf-shortcuts a { line-height:1.8; padding-block:.52rem }
+}
+@media screen and (max-width: 365px) {
+  .bf-shortcuts a span { display:none }
+  .bf-shortcuts { gap:.25rem .72rem }
+}
