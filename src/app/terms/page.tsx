@@ -1,15 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  FileText,
-} from "lucide-react";
-
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+import { ArrowRight, ChevronDown, List, Printer, Search, Link2, X } from "lucide-react";
+import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
+import TermsReader from "./TermsReader";
+import "./terms-reader.css";
 
 const EFFECTIVE_DATE = "July 31, 2026";
 const LAST_UPDATED = "July 31, 2026";
@@ -48,66 +41,67 @@ const tableOfContents = [
   { id: "contact", label: "30. Contact Information" },
 ];
 
+const chapters: Record<string, [string, string, string]> = {
+  acceptance: ["01–05", "Getting started", "start"],
+  "rider-terms": ["06–09", "Rides and deliveries", "services"],
+  payments: ["10–12", "Payments and refunds", "payments"],
+  conduct: ["13–17", "Conduct and safety", "conduct"],
+  communications: ["18–23", "Data and technology", "technology"],
+  disclaimers: ["24–30", "Legal provisions", "legal"],
+};
+
 function LegalSection({
-  id,
-  number,
-  title,
-  children,
+  id, number, title, children,
 }: {
   id: string;
   number: string;
   title: string;
   children: React.ReactNode;
 }) {
+  const chapter = chapters[id];
   return (
-    <section
-      id={id}
-      className="scroll-mt-28 border-b border-white/[0.07] py-10 first:pt-0 last:border-b-0"
-    >
-      <div className="flex items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.07] text-sm font-extrabold text-[#96ed08]">
-          {number}
-        </span>
-
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-white sm:text-3xl">
-            {title}
-          </h2>
-
-          <div className="mt-5 space-y-5 text-[15px] leading-7 text-white/58">
-            {children}
+    <section id={id} tabIndex={-1} aria-labelledby={id + "-title"} className="akt-section">
+      {chapter && (
+        <div className="akt-banner">
+          <img
+            src={"/images/terms/reader/" + chapter[2] + ".webp"}
+            width="618" height="412" alt="" loading={id === "acceptance" ? "eager" : "lazy"}
+          />
+          <div>
+            <p>Sections {chapter[0]}</p>
+            <strong>{chapter[1]}</strong>
           </div>
         </div>
+      )}
+      <div className="akt-content">
+        <div className="akt-head">
+          <h2 id={id + "-title"}>
+            <span>{number.padStart(2,"0")}</span>
+            {title}
+          </h2>
+          <a className="akt-link" href={"#" + id} title="Link to this section"
+             aria-label={"Link to section " + number + ", " + title}>
+            <Link2 size={19} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="akt-body">{children}</div>
       </div>
     </section>
   );
 }
 
 function LegalList({ children }: { children: React.ReactNode }) {
-  return (
-    <ul className="space-y-3 pl-1">
-      {children}
-    </ul>
-  );
+  return <ul>{children}</ul>;
 }
 
 function LegalItem({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <Check
-        size={16}
-        strokeWidth={2.6}
-        className="mt-1.5 shrink-0 text-[#96ed08]"
-      />
-      <span>{children}</span>
-    </li>
-  );
+  return <li>{children}</li>;
 }
 
 export default function TermsPage() {
   return (
     <MarketingLayout>
-      <main className="bg-[#050505]">
+      <div className="akt-page">
         {/* HERO */}
         <section className="relative overflow-hidden pt-[88px]">
           <div className="relative h-[690px] w-full overflow-hidden sm:h-[650px] lg:h-[660px]">
@@ -164,43 +158,48 @@ export default function TermsPage() {
         </section>
 
         {/* LEGAL CONTENT */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-[1.5rem] border border-white/[0.09] bg-[#0b0b0b] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <FileText size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                      Contents
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Terms of Service
-                    </p>
-                  </div>
+        <section className="akt-reader" aria-label="Terms of Service">
+          <div className="site-container akt-shell">
+            <TermsReader />
+            <aside className="akt-side">
+              <div className="akt-tools">
+                <div className="akt-name">
+                  <List aria-hidden="true" size={21} /> Contents
                 </div>
-
-                <nav
-                  aria-label="Terms of Service sections"
-                  className="mt-5 max-h-[62vh] space-y-1 overflow-y-auto pr-2"
-                >
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="block rounded-xl px-3 py-2 text-xs leading-5 text-white/42 transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      {item.label}
+                <button type="button" className="akt-toggle" aria-expanded="false" aria-controls="akt-menu">
+                  <List aria-hidden="true" size={20} /> Contents <ChevronDown aria-hidden="true" size={15} />
+                </button>
+                <span className="akt-place"><span>01</span> / {tableOfContents.length}</span>
+                <button type="button" className="akt-print" aria-label="Print or save as PDF" title="Print or save as PDF">
+                  <Printer size={18} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="akt-menu" id="akt-menu">
+                <div role="search" className="akt-search">
+                  <Search size={17} aria-hidden="true" />
+                  <input aria-label="Search the terms" placeholder="Search the terms" type="search"
+                         maxLength={120} autoComplete="off" enterKeyHint="search" aria-controls="akt-index" />
+                  <button type="button" className="akt-clear" aria-label="Clear search" hidden>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                <div role="status" className="akt-results" aria-live="polite" />
+                <nav className="akt-index" id="akt-index" aria-label="Terms of Service sections">
+                  {tableOfContents.map(({id,label}, i) => (
+                    <a key={id} aria-label={label} href={"#" + id}>
+                      <span>{String(i+1).padStart(2,"0")}</span>
+                      {label.replace(/^\d+\. /,"")}
                     </a>
                   ))}
                 </nav>
               </div>
-
             </aside>
-
-            <article className="rounded-[1.8rem] border border-white/[0.09] bg-[#090909] px-6 py-8 sm:px-10 sm:py-10">
+            <article className="akt-doc" aria-label="Terms of Service agreement">
+              <div className="akt-print-heading">
+                <strong>AkiGO Technologies LLC</strong>
+                <p>Terms of Service</p>
+                <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
+              </div>
               <LegalSection
                 id="acceptance"
                 number="1"
@@ -1116,11 +1115,14 @@ export default function TermsPage() {
                   </p>
                 </div>
               </LegalSection>
+              <div className="akt-end">
+                <a href="#acceptance">Back to the beginning <ArrowRight aria-hidden="true" size={16} /></a>
+                <Link href="/contact#contact-form">Contact AkiGO <ArrowRight aria-hidden="true" size={16} /></Link>
+              </div>
             </article>
           </div>
         </section>
-
-      </main>
+      </div>
     </MarketingLayout>
   );
 }
