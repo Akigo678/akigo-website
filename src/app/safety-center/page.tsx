@@ -354,148 +354,109 @@ export default function SafetyCenterPage() {
         </section>
 
         {/* QUICK ACTIONS */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section
+          id="quick-actions"
+          aria-labelledby="actions-title"
+          className="scroll-mt-28 border-t border-white/[0.08] py-12 sm:py-16 lg:py-20"
+        >
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+            <div className="mx-auto max-w-[46rem] text-center">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span className="h-px w-7 bg-current" />
                 Quick safety actions
+                <span className="h-px w-7 bg-current" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="actions-title" className="font-display mt-3 text-3xl font-bold tracking-[-0.045em] text-balance sm:text-4xl lg:text-5xl">
                 Choose the action that matches the situation.
               </h2>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {quickActions.map(({ icon: Icon, title, text, href }) => (
-                <a
-                  key={title}
-                  href={href}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#96ed08]/35"
-                >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="grid size-12 place-items-center rounded-2xl border border-[#96ed08]/15 bg-[#96ed08]/10 text-[#96ed08]">
-                      <Icon size={23} />
+            <div className="mt-8 grid gap-3 sm:mt-11 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {quickActions.map(({ title, text, href }, index) => {
+                const [image, action] = [
+                  ["emergency-assistance.webp", "View emergency guidance"],
+                  ["share-journey.webp", "See how sharing works"],
+                  ["report-concern.webp", "View reporting steps"],
+                  ["contact-support.webp", "Email support"],
+                ][index];
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    className="group grid min-w-0 grid-cols-[28%_1fr] items-start overflow-hidden rounded-2xl border border-white/10 bg-[#0e110f] p-3 transition-colors hover:border-[#96ed08]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:flex sm:flex-col sm:rounded-3xl sm:p-0"
+                  >
+                    <Image
+                      src={`/images/safety-center/guide/${image}`}
+                      width={756}
+                      height={504}
+                      alt=""
+                      unoptimized
+                      className="aspect-square w-full rounded-xl object-cover sm:aspect-[3/2] sm:rounded-none"
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col self-stretch py-0.5 pl-3 sm:p-5 lg:max-xl:p-4">
+                      <h3 className="font-display text-lg leading-tight font-bold tracking-[-0.025em] sm:text-[1.35rem] lg:max-xl:text-[1.15rem]">
+                        {title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-5 text-[#c2cac6] sm:text-[0.975rem] sm:leading-6">{text}</p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-[0.82rem] leading-5 font-bold text-[#96ed08] sm:mt-6 sm:text-sm lg:max-xl:text-[0.81rem]">
+                        {action}
+                        <ArrowRight aria-hidden="true" size={16} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                      </span>
                     </div>
-
-                    <h3 className="font-display mt-8 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/50">{text}</p>
-
-                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#96ed08]">
-                      Open
-                      <ArrowRight
-                        size={15}
-                        className="transition group-hover:translate-x-1"
-                      />
-                    </span>
-                  </div>
-                </a>
-              ))}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* RIDER DRIVER DELIVERY */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section aria-labelledby="tools-title" className="border-y border-white/[0.07] bg-[#0a0d0b] py-14 sm:py-20">
           <div className="site-container">
-            <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+            <div className="grid items-end gap-4 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <span className="h-px w-7 bg-current" />
                   Safety across AkiGO
                 </p>
-
-                <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+                <h2 id="tools-title" className="font-display mt-3 text-3xl font-bold tracking-[-0.045em] text-balance sm:text-4xl lg:text-5xl">
                   Tools for riders, drivers, and deliveries.
                 </h2>
               </div>
-
-              <p className="max-w-2xl text-base leading-7 text-white/55 lg:justify-self-end">
+              <p className="max-w-2xl text-base leading-7 text-[#c2cac6] sm:text-lg sm:leading-8">
                 Each AkiGO experience has different safety needs, but all are
                 designed around visibility, communication, reporting, and
                 responsible access.
               </p>
             </div>
-
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <CarFront size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Rider safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Stay informed throughout the ride.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {riderTools.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <UserCheck size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Driver safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Support for real driving situations.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {driverTools.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="rounded-[1.7rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-                <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                  <PackageCheck size={24} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                  Delivery safety
-                </p>
-
-                <h3 className="font-display mt-3 text-3xl font-bold">
-                  Visibility from pickup to drop-off.
-                </h3>
-
-                <div className="mt-7 space-y-3">
-                  {deliveryTools.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <div className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-                      <p className="text-sm leading-6 text-white/62">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
+            <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-3 lg:gap-6">
+              {[
+                { label: "Rider safety", title: "Stay informed throughout the ride.", image: "rider-safety.webp", tools: riderTools },
+                { label: "Driver safety", title: "Support for real driving situations.", image: "driver-safety.webp", tools: driverTools },
+                { label: "Delivery safety", title: "Visibility from pickup to drop-off.", image: "delivery-safety.webp", tools: deliveryTools },
+              ].map(({ label, title, image, tools }) => (
+                <article key={label} className="grid content-start gap-6 sm:grid-cols-[42%_1fr] lg:grid-cols-1">
+                  <Image
+                    src={`/images/safety-center/guide/${image}`}
+                    width={756}
+                    height={504}
+                    alt=""
+                    unoptimized
+                    className="w-full rounded-2xl object-cover sm:sticky sm:top-28 lg:static"
+                  />
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#96ed08]">{label}</p>
+                    <h3 className="font-display mt-2 text-2xl leading-tight font-bold tracking-[-0.035em] text-balance sm:text-[1.65rem]">{title}</h3>
+                    <ul className="mt-5 space-y-2.5">
+                      {tools.map((tool) => (
+                        <li key={tool} className="flex items-start gap-3 text-base leading-6 text-[#d6ddd8]">
+                          <Check size={17} strokeWidth={2.5} aria-hidden="true" className="mt-1 shrink-0 text-[#96ed08]" />
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -503,115 +464,93 @@ export default function SafetyCenterPage() {
         {/* REPORTING */}
         <section
           id="incident-reporting"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="report-title"
+          className="scroll-mt-28 py-14 sm:py-20"
         >
           <div className="site-container">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+              <p className="flex items-center justify-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span className="h-px w-7 bg-current" />
                 Incident reporting
+                <span className="h-px w-7 bg-current" />
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="report-title" className="font-display mt-3 text-3xl font-bold tracking-[-0.045em] text-balance sm:text-4xl lg:text-5xl">
                 Report concerns clearly and accurately.
               </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-pretty text-[#c2cac6]">
                 Reports should include enough information to support appropriate
                 review and follow-up without exposing passwords or complete
                 payment-card details.
               </p>
             </div>
-
-            <div className="relative mt-12">
-              <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-[#96ed08] via-[#96ed08]/45 to-white/10 xl:block" />
-
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                {reportingSteps.map(({ number, icon: Icon, title, text }) => (
-                  <article
-                    key={number}
-                    className="relative rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-6"
-                  >
-                    <div className="relative z-10 flex items-center justify-between">
-                      <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                        <Icon size={22} />
-                      </div>
-
-                      <span className="font-display text-3xl font-extrabold text-white/[0.06]">
-                        {number}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display mt-7 text-xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-white/50">
-                      {text}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
+            <ol className="mt-9 grid gap-x-5 gap-y-9 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+              {reportingSteps.map(({ number, title, text }, index) => (
+                <li key={number}>
+                  <Image
+                    src={`/images/safety-center/guide/${["choose-concern.webp", "gather-details.webp", "submit-report.webp", "follow-up.webp"][index]}`}
+                    width={756}
+                    height={504}
+                    alt=""
+                    unoptimized
+                    className="w-full rounded-2xl"
+                  />
+                  <div className="mt-5 flex items-center gap-3" aria-hidden="true">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-[#96ed08] text-sm font-extrabold text-black tabular-nums">{number}</span>
+                    <span className="h-px flex-1 bg-[#96ed08]/30" />
+                  </div>
+                  <h3 className="font-display mt-4 text-xl leading-tight font-bold tracking-[-0.025em] lg:max-xl:text-lg">{title}</h3>
+                  <p className="mt-2 text-[0.975rem] leading-6 text-[#c2cac6]">{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         {/* JOURNEY SHARING */}
         <section
           id="journey-sharing"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="sharing-title"
+          className="scroll-mt-28 border-y border-white/[0.07] bg-[#090c0a] py-14 sm:py-20"
         >
-          <div className="site-container grid items-center gap-14 lg:grid-cols-[0.92fr_1.08fr]">
+          <div className="site-container grid items-center gap-10 lg:grid-cols-[1fr_1.07fr] lg:gap-14 xl:gap-20">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span className="h-px w-7 bg-current" />
                 Journey sharing
               </p>
-
-              <h2 className="font-display mt-4 max-w-xl text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="sharing-title" className="font-display mt-3 text-3xl font-bold tracking-[-0.045em] text-balance sm:text-4xl lg:text-5xl">
                 Keep trusted people informed.
               </h2>
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/55">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#c2cac6]">
                 Journey-sharing tools are designed to help riders and drivers
                 share relevant trip or delivery information with trusted
                 contacts.
               </p>
-
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
                 {trustedContactTools.map(({ icon: Icon, title, text }) => (
-                  <div
-                    key={title}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
-                  >
-                    <Icon className="text-[#96ed08]" size={20} />
-                    <h3 className="mt-3 font-bold text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/42">
-                      {text}
-                    </p>
-                  </div>
+                  <li key={title} className="flex items-start gap-4">
+                    <Icon size={24} aria-hidden="true" className="mt-0.5 shrink-0 text-[#96ed08]" />
+                    <div>
+                      <h3 className="text-lg leading-6 font-bold">{title}</h3>
+                      <p className="mt-1 text-[0.975rem] leading-6 text-[#c2cac6]">{text}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#0b0b0b] p-7">
-              <div className="pointer-events-none absolute right-[-7rem] top-[-7rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[110px]" />
-
-              <div className="relative">
-                <div className="flex items-center gap-4">
-                  <div className="grid size-14 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                    <Users size={27} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                      Trusted contact preview
-                    </p>
-                    <h3 className="font-display mt-2 text-3xl font-bold">
-                      Shared only when enabled.
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="mt-8 space-y-3">
+            <aside className="overflow-hidden rounded-3xl border border-white/10 bg-[#101512]">
+              <Image
+                src="/images/safety-center/guide/trusted-contact.webp"
+                width={756}
+                height={504}
+                alt=""
+                unoptimized
+                className="aspect-[2.15/1] w-full object-cover object-[center_34%]"
+              />
+              <div className="p-5 sm:p-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-[#96ed08]">Trusted contact preview</p>
+                <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.03em] sm:text-3xl">Shared only when enabled.</h3>
+                <ol className="mt-4 divide-y divide-white/10">
                   {[
                     "Active journey status",
                     "Pickup and destination information",
@@ -620,196 +559,143 @@ export default function SafetyCenterPage() {
                     "Important safety updates",
                     "Journey completion status",
                   ].map((item, index) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-black/45 p-4"
-                    >
-                      <div className="grid size-9 shrink-0 place-items-center rounded-full border border-[#96ed08]/30 text-sm font-extrabold text-[#96ed08]">
-                        {index + 1}
-                      </div>
-
-                      <p className="font-semibold text-white/72">{item}</p>
-                    </div>
+                    <li key={item} className="flex items-start gap-3 py-3 text-[0.95rem] leading-6 text-[#e0e7e0] last:pb-0">
+                      <span aria-hidden="true" className="w-5 shrink-0 text-sm leading-6 font-bold text-[#96ed08] tabular-nums">{index + 1}</span>
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
 
         {/* PRIVACY */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container grid gap-5 lg:grid-cols-2">
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <LockKeyhole size={29} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                  Privacy and access
-                </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                  Safety information should remain protected.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  Safety, journey, document, and account information should be
-                  available only to authorized participants and systems.
-                </p>
-
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                  {privacyControls.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
-                    >
-                      <Check className="mt-0.5 text-[#96ed08]" size={16} />
-                      <span className="text-sm leading-6 text-white/62">
+        <section className="py-14 sm:py-20">
+          <div className="site-container grid gap-6 lg:grid-cols-2">
+            {[
+              {
+                label: "Privacy and access",
+                title: "Safety information should remain protected.",
+                text: "Safety, journey, document, and account information should be available only to authorized participants and systems.",
+                image: "privacy.webp",
+                items: privacyControls,
+                icon: LockKeyhole,
+              },
+              {
+                label: "Eligibility and review",
+                title: "Access depends on responsible review.",
+                text: "Driver and business participation can depend on identity, document, vehicle, eligibility, compliance, and market requirements.",
+                image: "eligibility.webp",
+                items: [
+                  "Identity and account review",
+                  "Driver-license and vehicle review",
+                  "Insurance and required documents",
+                  "Background and eligibility checks",
+                  "Business and operational review",
+                ],
+                icon: BadgeCheck,
+              },
+            ].map(({ label, title, text, image, items, icon: Icon }) => (
+              <article key={label} className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d100e]">
+                <Image
+                  src={`/images/safety-center/guide/${image}`}
+                  width={756}
+                  height={504}
+                  alt=""
+                  unoptimized
+                  className="aspect-[1.65/1] w-full object-cover object-center"
+                />
+                <div className="p-5 sm:p-8">
+                  <p className="flex items-center gap-2.5 text-xs leading-5 font-extrabold uppercase tracking-[0.15em] text-[#96ed08]">
+                    <Icon aria-hidden="true" size={19} className="shrink-0" />
+                    {label}
+                  </p>
+                  <h2 className="font-display mt-3 text-[1.7rem] leading-[1.12] font-bold tracking-[-0.035em] text-balance sm:text-[2rem]">{title}</h2>
+                  <p className="mt-4 text-base leading-7 text-[#c2cac6]">{text}</p>
+                  <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-[0.975rem] leading-6 text-[#e0e7e0]">
+                        <Check size={17} strokeWidth={2.5} aria-hidden="true" className="mt-1 shrink-0 text-[#96ed08]" />
                         {item}
-                      </span>
-                    </div>
-                  ))}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            </article>
-
-            <article className="relative overflow-hidden rounded-[1.8rem] border border-white/[0.09] bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8">
-              <div className="pointer-events-none absolute right-[-5rem] top-[-5rem] size-56 rounded-full bg-[#96ed08]/[0.08] blur-[95px]" />
-
-              <div className="relative">
-                <div className="grid size-13 place-items-center rounded-2xl border border-[#96ed08]/20 bg-[#96ed08]/10 text-[#96ed08]">
-                  <BadgeCheck size={29} />
-                </div>
-
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                  Eligibility and review
-                </p>
-
-                <h2 className="font-display mt-3 text-3xl font-extrabold tracking-[-0.04em]">
-                  Access depends on responsible review.
-                </h2>
-
-                <p className="mt-4 max-w-xl leading-7 text-white/52">
-                  Driver and business participation can depend on identity,
-                  document, vehicle, eligibility, compliance, and market
-                  requirements.
-                </p>
-
-                <div className="mt-7 space-y-3">
-                  {[
-                    "Identity and account review",
-                    "Driver-license and vehicle review",
-                    "Insurance and required documents",
-                    "Background and eligibility checks",
-                    "Business and operational review",
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
-                    >
-                      <BadgeCheck className="text-[#96ed08]" size={17} />
-                      <span className="text-sm font-semibold text-white/65">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* EMERGENCY */}
         <section
           id="emergency-guidance"
-          className="scroll-mt-28 border-t border-white/[0.06] py-20 sm:py-24"
+          aria-labelledby="emergency-title"
+          className="scroll-mt-28 border-y border-[#ff956c]/20 bg-[#130f0d] py-12 sm:py-16"
         >
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.8rem] border border-[#96ed08]/20 bg-[linear-gradient(145deg,#0c0d0b_0%,#070707_70%)] p-8 sm:p-10">
-              <div className="pointer-events-none absolute right-[-6rem] top-[-6rem] size-72 rounded-full bg-[#96ed08]/[0.08] blur-[105px]" />
-
-              <div className="relative grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-                <div>
-                  <div className="grid size-14 place-items-center rounded-2xl bg-[#96ed08] text-black">
-                    <AlertTriangle size={27} />
-                  </div>
-
-                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Emergency guidance
-                  </p>
-
-                  <h2 className="font-display mt-3 text-4xl font-extrabold tracking-[-0.05em]">
-                    Immediate danger requires immediate action.
-                  </h2>
-
-                  <p className="mt-4 max-w-lg leading-7 text-white/52">
-                    AkiGO support is not a replacement for police, fire,
-                    ambulance, or other local emergency services.
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {[
-                    "Move to a safer location when possible",
-                    "Contact the appropriate local emergency service",
-                    "Use the in-app safety workflow when available",
-                    "Share accurate journey and location information",
-                    "Preserve relevant messages or evidence",
-                    "Contact AkiGO afterward for platform follow-up",
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <div className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#96ed08] text-black">
-                        <Check size={15} strokeWidth={3} />
-                      </div>
-
-                      <p className="font-semibold leading-6 text-white/72">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <div className="site-container grid gap-y-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-x-16">
+            <div>
+              <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.15em] text-[#ffab89]">
+                <AlertTriangle aria-hidden="true" size={21} className="shrink-0" />
+                Emergency guidance
+              </p>
+              <h2 id="emergency-title" className="font-display mt-3 text-3xl leading-[1.06] font-bold tracking-[-0.04em] text-balance sm:text-[2.6rem]">
+                Immediate danger requires immediate action.
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-[#ddd5ce]">
+                AkiGO support is not a replacement for police, fire,
+                ambulance, or other local emergency services.
+              </p>
             </div>
+            <ul className="divide-y divide-white/15 border-y border-white/15 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+              {[
+                "Move to a safer location when possible",
+                "Contact the appropriate local emergency service",
+                "Use the in-app safety workflow when available",
+                "Share accurate journey and location information",
+                "Preserve relevant messages or evidence",
+                "Contact AkiGO afterward for platform follow-up",
+              ].map((item, index) => (
+                <li
+                  key={item}
+                  className={`flex items-start gap-3 py-3.5 text-base leading-6 sm:gap-4 sm:py-5 sm:text-lg sm:leading-7 ${index < 2 ? "font-bold text-white" : "text-[#e5ded7]"}`}
+                >
+                  <Check aria-hidden="true" size={21} strokeWidth={2.5} className="mt-0.5 shrink-0 text-[#ffab89]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Image
+              src="/images/safety-center/guide/emergency-guidance.webp"
+              width={756}
+              height={504}
+              alt=""
+              unoptimized
+              className="aspect-[2.28/1] w-full rounded-2xl object-cover object-[center_58%] lg:col-start-1"
+            />
           </div>
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+        <section aria-labelledby="questions-title" className="py-14 sm:py-20 lg:py-24">
+          <div className="site-container grid items-start gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                <span className="h-px w-7 bg-current" />
                 Safety questions
               </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
+              <h2 id="questions-title" className="font-display mt-3 text-3xl font-bold tracking-[-0.045em] text-balance sm:text-4xl lg:text-5xl">
                 Important answers about AkiGO safety.
               </h2>
             </div>
-
-            <div className="mx-auto mt-12 max-w-4xl space-y-3">
+            <div className="divide-y divide-white/15 border-y border-white/15">
               {faqItems.map(({ question, answer }) => (
-                <details
-                  key={question}
-                  className="group rounded-2xl border border-white/[0.09] bg-[#0b0b0b] p-5"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-bold text-white [&::-webkit-details-marker]:hidden">
+                <details key={question} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-5 text-base leading-6 font-bold hover:text-[#96ed08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#96ed08] sm:text-lg sm:leading-7 [&::-webkit-details-marker]:hidden">
                     {question}
-                    <ChevronRight
-                      size={19}
-                      className="shrink-0 text-[#96ed08] transition group-open:rotate-90"
-                    />
+                    <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-[#96ed08] group-open:rotate-90 motion-safe:transition-transform" />
                   </summary>
-
-                  <p className="mt-4 max-w-3xl border-t border-white/[0.07] pt-4 leading-7 text-white/50">
-                    {answer}
-                  </p>
+                  <p className="pb-6 text-base leading-7 text-[#c2cac6] sm:pr-9">{answer}</p>
                 </details>
               ))}
             </div>
@@ -822,33 +708,38 @@ export default function SafetyCenterPage() {
           className="scroll-mt-28 border-t border-white/[0.06] py-16 sm:py-20"
         >
           <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Safety support
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Have a non-emergency safety concern?
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Contact AkiGO with the relevant account, trip, delivery, or
-                    incident details. Do not include passwords or complete
-                    payment-card information.
-                  </p>
-                </div>
-
+            <div className="relative isolate grid items-center overflow-hidden rounded-3xl border border-[#96ed08]/25 bg-[#0b150f] lg:grid-cols-[55%_45%]">
+              <div className="relative z-10 px-5 py-7 sm:px-10 sm:py-10 lg:pr-2 xl:py-12 xl:pl-12">
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
+                  <span className="h-px w-7 bg-current" />
+                  Safety support
+                </p>
+                <h2 className="font-display mt-3 text-3xl leading-[1.08] font-bold tracking-[-0.04em] text-balance sm:text-[2.6rem]">
+                  Have a non-emergency safety concern?
+                </h2>
+                <p className="mt-4 max-w-xl text-base leading-7 text-[#d2dcd6]">
+                  Contact AkiGO with the relevant account, trip, delivery, or
+                  incident details. Do not include passwords or complete
+                  payment-card information.
+                </p>
                 <a
                   href="mailto:akigo678@gmail.com?subject=AkiGO%20Safety%20Support"
-                  className={`${primaryButton} shrink-0`}
+                  className={`${primaryButton} mt-6 max-w-full text-center text-sm sm:text-base`}
                 >
                   Contact safety support
-                  <ArrowRight size={18} />
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
                 </a>
+              </div>
+              <div className="relative self-stretch">
+                <Image
+                  src="/images/safety-center/guide/safety-support.webp"
+                  width={756}
+                  height={504}
+                  alt=""
+                  unoptimized
+                  className="aspect-[1.9/1] w-full object-cover object-[center_28%] lg:absolute lg:inset-0 lg:h-full"
+                />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#0b150f,transparent_18%)] lg:bg-[linear-gradient(90deg,#0b150f,transparent_27%)]" />
               </div>
             </div>
           </div>
