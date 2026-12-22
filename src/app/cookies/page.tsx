@@ -1,29 +1,18 @@
 import Link from "next/link";
 import {
-  AlertTriangle,
-  ArrowRight,
-  BarChart3,
-  Check,
-  Cookie,
-  Eye,
-  FileText,
-  Gauge,
-  Globe2,
-  LockKeyhole,
-  Megaphone,
-  MonitorCog,
-  Settings2,
-  ShieldCheck,
-  SlidersHorizontal,
-  Smartphone,
-  TimerReset,
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, ChevronDown,
+  Cookie, ExternalLink, Gauge, Globe2, Info, LayoutGrid, Link2, List, LockKeyhole,
+  Megaphone, MessageCircle, MonitorCog, Printer, Search, Settings2, ShieldCheck,
+  SlidersHorizontal, TimerReset, X,
 } from "lucide-react";
+import { MarketingLayout } from "@/components/marketing";
+import CookieReader from "./CookieReader";
+import "./cookie-reader.css";
 
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+export const metadata = {
+  title: "Cookie Policy",
+  description: "Read the AkiGO Cookie Policy, explore cookie categories and find browser settings for managing website data.",
+};
 
 const EFFECTIVE_DATE = "July 31, 2026";
 const LAST_UPDATED = "July 31, 2026";
@@ -92,18 +81,31 @@ const cookieCategories = [
 const browserControls = [
   {
     title: "Google Chrome",
+    guides: [
+      { label: "Chrome help", url: "https://support.google.com/chrome/answer/95647" },
+    ],
     text: "Use Chrome privacy and security settings to view, block, or delete site data.",
   },
   {
     title: "Apple Safari",
+    guides: [
+      { label: "Mac", url: "https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" },
+      { label: "iPhone", url: "https://support.apple.com/en-us/105082" },
+    ],
     text: "Use Safari privacy settings to manage website data and tracking preferences.",
   },
   {
     title: "Mozilla Firefox",
+    guides: [
+      { label: "Firefox help", url: "https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" },
+    ],
     text: "Use Firefox privacy settings to manage cookies, trackers, and stored site data.",
   },
   {
     title: "Microsoft Edge",
+    guides: [
+      { label: "Edge help", url: "https://support.microsoft.com/en-us/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use" },
+    ],
     text: "Use Edge privacy settings to control cookies, tracking prevention, and stored data.",
   },
 ];
@@ -127,11 +129,10 @@ const thirdPartyExamples = [
   },
 ];
 
+const privacyForm = "/contact?inquiry=privacy#contact-form";
+
 function PolicySection({
-  id,
-  number,
-  title,
-  children,
+  id, number, title, children,
 }: {
   id: string;
   number: string;
@@ -139,239 +140,151 @@ function PolicySection({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className="scroll-mt-28 border-b border-white/[0.07] py-10 first:pt-0 last:border-b-0"
-    >
-      <div className="flex items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.07] text-sm font-extrabold text-[#96ed08]">
-          {number}
-        </span>
-
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-white sm:text-3xl">
+    <section id={id} tabIndex={-1} aria-labelledby={id + "-title"} className="akc-section">
+      <div className="akc-content">
+        <div className="akc-head">
+          <h2 id={id + "-title"}>
+            <span>{number.padStart(2,"0")}</span>
             {title}
           </h2>
-
-          <div className="mt-5 space-y-5 text-[15px] leading-7 text-white/58">
-            {children}
-          </div>
+          <a className="akc-link" href={"#" + id} title="Link to this section"
+             aria-label={"Link to section " + number + ", " + title}>
+            <Link2 size={19} aria-hidden="true" />
+          </a>
         </div>
+        <div className="akc-body">{children}</div>
       </div>
     </section>
   );
 }
 
 function PolicyList({ children }: { children: React.ReactNode }) {
-  return <ul className="space-y-3 pl-1">{children}</ul>;
+  return <ul>{children}</ul>;
 }
 
 function PolicyItem({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <Check
-        size={16}
-        strokeWidth={2.6}
-        className="mt-1.5 shrink-0 text-[#96ed08]"
-      />
-      <span>{children}</span>
-    </li>
-  );
+  return <li>{children}</li>;
 }
 
 export default function CookiePolicyPage() {
   return (
     <MarketingLayout>
-      <main className="bg-[#050505]">
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="h-[950px] w-full sm:h-[830px] lg:h-[790px]">
+      <div className="akc-page">
+        <section className="akc-hero" aria-labelledby="cookie-heading">
+          <div className="akc-scene">
             <img
               src="/images/cookies/akigo-cookie-policy-office.png"
-              alt="AkiGO team reviewing website privacy preferences in a bright office"
-              className="h-full w-full object-cover object-[60%_center] lg:object-center"
+              width="2172" height="724" fetchPriority="high"
+              alt="Two members of the AkiGO team at work in the office"
             />
-          </div>
-
-          <div className="site-container relative z-10 -mt-[950px] grid min-h-[950px] items-center py-10 sm:-mt-[830px] sm:min-h-[830px] lg:-mt-[790px] lg:min-h-[790px] lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="max-w-[690px] text-black [text-shadow:0_2px_14px_rgba(255,255,255,.65)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08] [text-shadow:none]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO legal
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.05rem]">
-                Cookie
-                <br />
-                <span className="text-[#518500]">Policy.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[640px] text-lg font-semibold leading-8 text-black/85">
-                This Policy explains how AkiGO may use cookies, browser storage,
-                software development kits, pixels, and similar technologies on
-                our website and related digital experiences.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#introduction" className={primaryButton}>
-                  Read the Policy
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/privacy" className={secondaryButton}>
-                  Privacy Policy
-                </Link>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 [text-shadow:none]">
-                {[
-                  { icon: LockKeyhole, label: "Essential" },
-                  { icon: SlidersHorizontal, label: "Preferences" },
-                  { icon: Gauge, label: "Performance" },
-                  { icon: BarChart3, label: "Analytics" },
-                  { icon: ShieldCheck, label: "Security" },
-                  { icon: Settings2, label: "User controls" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 rounded-2xl border border-white/20 bg-black/85 p-3 text-white shadow-lg">
-                    <Icon size={21} className="shrink-0 text-[#96ed08]" />
-                    <span className="text-sm font-bold">{label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3 text-sm text-white [text-shadow:none]">
-                <span className="rounded-full border border-white/20 bg-black/85 px-4 py-2">
-                  Effective: {EFFECTIVE_DATE}
-                </span>
-                <span className="rounded-full border border-white/20 bg-black/85 px-4 py-2">
-                  Last updated: {LAST_UPDATED}
-                </span>
+            <div className="site-container">
+              <div className="akc-lead">
+                <div className="akc-tag"><Cookie size={17} aria-hidden="true" /> AkiGO legal</div>
+                <h1 id="cookie-heading" className="font-display">Cookie <span>Policy.</span></h1>
+                <p>
+                  This Policy explains how AkiGO may use cookies, browser storage,
+                  software development kits, pixels, and similar technologies on
+                  our website and related digital experiences.
+                </p>
+                <div className="akc-actions">
+                  <a href="#policy" className="akc-button">Read the Policy <ArrowDown size={18} aria-hidden="true" /></a>
+                  <Link href="/privacy" className="akc-button akc-secondary">Privacy Policy <ArrowRight size={18} aria-hidden="true" /></Link>
+                </div>
+                <div className="akc-dates">
+                  <span>Effective: {EFFECTIVE_DATE}</span>
+                  <span>Last updated: {LAST_UPDATED}</span>
+                </div>
               </div>
             </div>
           </div>
+          <nav className="site-container akc-topics" aria-label="Cookie Policy shortcuts">
+            {[
+              { icon: LayoutGrid, label: "Categories", id: "cookie-categories" },
+              { icon: Settings2, label: "Your choices", id: "manage" },
+              { icon: MonitorCog, label: "Browser controls", id: "browser-controls" },
+              { icon: MessageCircle, label: "Privacy help", id: "privacy-questions" },
+            ].map(({icon: Icon, label, id}) => (
+              <a key={id} href={"#" + id}>
+                <Icon aria-hidden="true" size={20} /> {label} <ArrowDownRight aria-hidden="true" size={16} />
+              </a>
+            ))}
+          </nav>
         </section>
 
-        <section className="border-b border-[#96ed08]/15 bg-[#101710] py-6">
-          <div className="site-container flex items-start gap-4 rounded-2xl border border-[#96ed08]/25 bg-[#96ed08]/[0.05] p-5">
-            <AlertTriangle className="mt-1 shrink-0 text-[#96ed08]" size={22} />
-            <p className="text-sm leading-7 text-white/75">
-              This Policy must be updated to match the exact cookies, analytics providers,
-              embedded services, consent banner, retention periods, and advertising tools
-              active on the production website.
-            </p>
-          </div>
-        </section>
-
-        {/* CATEGORY CARDS */}
-        <section className="border-t border-white/[0.06] bg-[#080b08] py-20 sm:py-24">
+        <section id="cookie-categories" className="akc-categories" aria-labelledby="category-title">
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Cookie categories
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Different technologies serve different purposes.
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/55">
-                The categories below describe technologies AkiGO may use. The
-                production website should display only categories and vendors
-                that are actually active.
-              </p>
+            <div className="akc-heading">
+              <p className="akc-overline">Cookie categories</p>
+              <h2 id="category-title" className="font-display">How AkiGO may use cookies.</h2>
+              <p>Choose a category to see what it does. Some categories may be inactive.</p>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {cookieCategories.map(({ icon: Icon, title, status, text }) => (
-                <article
-                  key={title}
-                  className="group relative overflow-hidden rounded-[1.65rem] border border-[#96ed08]/15 bg-[linear-gradient(150deg,#151a13,#0b0d0b)] p-7 shadow-[0_18px_44px_rgba(0,0,0,.2)] transition hover:-translate-y-1 hover:border-[#96ed08]/45"
-                >
-                  <div className="pointer-events-none absolute right-[-4rem] top-[-4rem] size-40 rounded-full bg-[#96ed08]/[0.045] blur-[70px]" />
-
-                  <div className="relative">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                        <Icon size={24} />
-                      </div>
-
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-white/38">
-                        {status}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display mt-7 text-2xl font-bold">
-                      {title}
-                    </h3>
-
-                    <p className="mt-3 leading-7 text-white/65">{text}</p>
+            <div className="akc-grid">
+              {cookieCategories.map(({icon: Icon, title, status, text}) => (
+                <a key={title} className="akc-category" href={"#" + title.toLowerCase()}>
+                  <img src={"/images/cookies/" + title.toLowerCase() + ".webp"}
+                       width="621" height="412" loading="lazy" alt="" />
+                  <div className="akc-copy">
+                    <span className="akc-state"><Icon size={15} aria-hidden="true" /> {status}</span>
+                    <h3 className="font-display">{title}<ArrowDownRight size={21} aria-hidden="true" /></h3>
+                    <p>{text}</p>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
+            <div className="akc-tip">
+              <Info size={21} aria-hidden="true" />
+              <p>Blocking all cookies can prevent essential website features from functioning correctly.</p>
+              <a href="#browser-controls">Find browser settings <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
           </div>
         </section>
 
-        {/* POLICY CONTENT */}
-        <section className="border-t border-white/[0.06] bg-[#070807] py-16 sm:py-20">
-          <div className="site-container grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-[1.5rem] border border-[#96ed08]/15 bg-[#101410] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <FileText size={20} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                      Contents
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Cookie Policy
-                    </p>
-                  </div>
+        <section id="policy" tabIndex={-1} className="akc-reader" aria-label="Cookie Policy">
+          <div className="site-container akc-shell">
+            <CookieReader />
+            <aside className="akc-side">
+              <div className="akc-tools">
+                <div className="akc-name">
+                  <List aria-hidden="true" size={21} /> Contents
                 </div>
-
-                <nav
-                  aria-label="Cookie Policy sections"
-                  className="mt-5 max-h-[62vh] space-y-1 overflow-y-auto pr-2"
-                >
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="block rounded-xl px-3 py-2 text-xs leading-5 text-white/42 transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      {item.label}
+                <button type="button" className="akc-toggle" aria-expanded="false" aria-controls="akc-menu">
+                  <List aria-hidden="true" size={20} /> Contents <ChevronDown aria-hidden="true" size={15} />
+                </button>
+                <span className="akc-place"><span>01</span> / {tableOfContents.length}</span>
+                <button type="button" className="akc-print" aria-label="Print or save as PDF" title="Print or save as PDF">
+                  <Printer size={18} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="akc-menu" id="akc-menu">
+                <div role="search" className="akc-search">
+                  <Search size={17} aria-hidden="true" />
+                  <input aria-label="Search the policy" placeholder="Search the policy" type="search"
+                         maxLength={120} autoComplete="off" enterKeyHint="search" aria-controls="akc-index" />
+                  <button type="button" className="akc-clear" aria-label="Clear search" hidden>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                <div role="status" className="akc-results" aria-live="polite" />
+                <nav className="akc-index" id="akc-index" aria-label="Cookie Policy sections">
+                  {tableOfContents.map(({id,label}, i) => (
+                    <a key={id} aria-label={label} href={"#" + id}>
+                      <span>{String(i+1).padStart(2,"0")}</span>
+                      {label.replace(/^\d+\. /,"")}
                     </a>
                   ))}
                 </nav>
               </div>
-
-              <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <div className="flex items-start gap-3">
-                  <Eye
-                    size={18}
-                    className="mt-0.5 shrink-0 text-[#96ed08]"
-                  />
-                  <p className="text-xs leading-5 text-white/42">
-                    Blocking all cookies can prevent essential website features
-                    from functioning correctly.
-                  </p>
-                </div>
-              </div>
             </aside>
-
-            <article className="rounded-[1.8rem] border border-white/[0.09] bg-[#111411] px-6 py-8 shadow-[0_24px_60px_rgba(0,0,0,.18)] sm:px-10 sm:py-10">
-              <div className="mb-10 rounded-2xl border border-[#96ed08]/18 bg-[#96ed08]/[0.05] p-5">
-                <p className="text-sm leading-7 text-white/62">
-                  A cookie is a small piece of information stored by a web
+            <article className="akc-doc" aria-label="Full Cookie Policy">
+              <div className="akc-print-heading">
+                <strong>AkiGO Technologies LLC</strong>
+                <p>Cookie Policy</p>
+                <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
+              </div>
+              <p className="akc-intro">A cookie is a small piece of information stored by a web
                   browser or device. Cookies and similar technologies can help a
                   website recognize a browser, remember settings, maintain
-                  security, understand usage, and provide requested features.
-                </p>
-              </div>
-
+                  security, understand usage, and provide requested features.</p>
               <PolicySection id="introduction" number="1" title="Introduction">
                 <p>
                   This Cookie Policy explains how AkiGO Technologies LLC
@@ -381,8 +294,7 @@ export default function CookiePolicyPage() {
                 </p>
 
                 <p>
-                  This Policy should be read together with the AkiGO Privacy
-                  Policy, which describes how we collect, use, share, retain, and
+                  This Policy should be read together with the <Link href="/privacy">AkiGO Privacy Policy</Link>, which describes how we collect, use, share, retain, and
                   protect personal information more broadly.
                 </p>
               </PolicySection>
@@ -637,14 +549,11 @@ export default function CookiePolicyPage() {
                   own policies.
                 </p>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="akc-examples">
                   {thirdPartyExamples.map(({ title, text }) => (
-                    <div
-                      key={title}
-                      className="rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
+                    <div key={title}>
                       <h3 className="font-bold text-white">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-white/44">
+                      <p>
                         {text}
                       </p>
                     </div>
@@ -728,19 +637,19 @@ export default function CookiePolicyPage() {
                   documentation.
                 </p>
 
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {browserControls.map(({ title, text }) => (
-                    <div
-                      key={title}
-                      className="rounded-2xl border border-white/[0.08] bg-black/40 p-4"
-                    >
-                      <div className="flex items-center gap-3">
-                        <MonitorCog className="text-[#96ed08]" size={19} />
-                        <h3 className="font-bold text-white">{title}</h3>
+                <div className="akc-examples">
+                  {browserControls.map(({ title, text, guides }) => (
+                    <div key={title}>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                      <div className="akc-guides">
+                        {guides.map(({label, url}) => (
+                          <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                             aria-label={title + " " + label + " (opens in a new tab)"}>
+                            {label} <ExternalLink size={15} aria-hidden="true" />
+                          </a>
+                        ))}
                       </div>
-                      <p className="mt-2 text-sm leading-6 text-white/44">
-                        {text}
-                      </p>
                     </div>
                   ))}
                 </div>
@@ -841,7 +750,7 @@ export default function CookiePolicyPage() {
                   <p className="mt-2">
                     Contact page:{" "}
                     <Link
-                      href="/contact"
+                      href={privacyForm} id="cookie-contact-path"
                       className="font-semibold text-[#96ed08] hover:underline"
                     >
                       /contact
@@ -851,7 +760,7 @@ export default function CookiePolicyPage() {
                   <p className="mt-2">
                     Privacy Policy:{" "}
                     <Link
-                      href="/privacy"
+                      href="/privacy" id="cookie-privacy-path"
                       className="font-semibold text-[#96ed08] hover:underline"
                     >
                       /privacy
@@ -859,96 +768,52 @@ export default function CookiePolicyPage() {
                   </p>
                 </div>
               </PolicySection>
+              <div className="akc-end">
+                <a href="#policy">Back to the beginning <ArrowRight aria-hidden="true" size={16} /></a>
+                <Link href={privacyForm}>Submit a privacy request <ArrowRight aria-hidden="true" size={16} /></Link>
+              </div>
             </article>
           </div>
         </section>
 
-        {/* CONTROL PRINCIPLES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section id="controls" className="akc-controls" aria-labelledby="control-title">
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Cookie controls
-              </p>
-
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Transparency should match the real website.
-              </h2>
+            <div className="akc-heading">
+              <p className="akc-overline">Cookie controls</p>
+              <h2 id="control-title" className="font-display">Your choices about website data.</h2>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div className="akc-options">
               {[
-                {
-                  icon: Cookie,
-                  title: "Inventory",
-                  text: "Maintain an accurate list of active cookies, storage technologies, and vendors.",
-                },
-                {
-                  icon: Settings2,
-                  title: "Choice",
-                  text: "Offer legally required controls for nonessential categories and covered advertising activity.",
-                },
-                {
-                  icon: TimerReset,
-                  title: "Retention",
-                  text: "Set expiration periods that are appropriate for each technology’s stated purpose.",
-                },
-                {
-                  icon: Globe2,
-                  title: "Consistency",
-                  text: "Keep the policy, consent banner, vendor configuration, and privacy disclosures aligned.",
-                },
-              ].map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
-                  </div>
-
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
-                </article>
+                { icon: Settings2, title: "Saved choices", id: "manage",
+                  text: "See what happens to your settings when you clear cookies." },
+                { icon: MonitorCog, title: "Browser settings", id: "browser-controls",
+                  text: "Find cookie instructions for Chrome, Safari, Firefox or Edge." },
+                { icon: TimerReset, title: "Storage time", id: "retention",
+                  text: "Learn which data can stay on your device after you close your browser." },
+                { icon: Globe2, title: "Other providers", id: "third-parties",
+                  text: "See how services such as maps and payments may use cookies." },
+              ].map(({icon: Icon, title, id, text}) => (
+                <a className="akc-control" key={id} href={"#" + id}>
+                  <span><Icon size={24} aria-hidden="true" /><ArrowUpRight size={20} aria-hidden="true" /></span>
+                  <h3 className="font-display">{title}</h3>
+                  <p>{text}</p>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Privacy questions
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Need help with cookies or website data?
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Contact AkiGO for questions about cookies, browser storage,
-                    tracking technologies, or privacy controls.
-                  </p>
-                </div>
-
-                <Link href="/contact" className={`${primaryButton} shrink-0`}>
-                  Contact AkiGO
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
+        <section aria-labelledby="request-title" id="privacy-questions" className="site-container akc-request">
+          <div>
+            <p className="akc-overline">Privacy questions</p>
+            <h2 className="font-display" id="request-title">Need help with cookies or website data?</h2>
+            <p>Contact AkiGO for questions about cookies, browser storage, tracking technologies, or privacy controls.</p>
           </div>
+          <Link href={privacyForm} className="akc-button">
+            Contact AkiGO <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </section>
-      </main>
+      </div>
     </MarketingLayout>
   );
 }
