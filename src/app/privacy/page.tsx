@@ -1,32 +1,11 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  Building2,
-  CarFront,
-  Check,
-  Cookie,
-  CreditCard,
-  Database,
-  Eye,
-  FileText,
-  Fingerprint,
-  Globe2,
-  LockKeyhole,
-  Mail,
-  MapPinned,
-  PackageCheck,
-  ShieldCheck,
-  Smartphone,
-  Trash2,
-  UserCheck,
-  Users,
+  ArrowDown, ArrowDownRight, ArrowRight, Building2, ChevronDown, CreditCard, Link2,
+  List, MapPinned, Printer, Search, ShieldCheck, Smartphone, Users, X,
 } from "lucide-react";
-
-import {
-  MarketingLayout,
-  primaryButton,
-  secondaryButton,
-} from "@/components/marketing";
+import { MarketingLayout } from "@/components/marketing";
+import PrivacyReader from "./PrivacyReader";
+import "./privacy-reader.css";
 
 const EFFECTIVE_DATE = "July 31, 2026";
 const LAST_UPDATED = "July 31, 2026";
@@ -57,179 +36,159 @@ const tableOfContents = [
   { id: "contact", label: "22. Contact Us" },
 ];
 
+const privacyForm = "/contact?inquiry=privacy#contact-form";
+const chapters: Record<string, [string, string, string]> = {
+  scope: ["01–05", "Data we collect", "journey"],
+  payments: ["06–09", "Payments and devices", "payment"],
+  uses: ["10–14", "Use and protection", "shield"],
+  choices: ["15–22", "Your rights and choices", "rights"],
+};
 function PrivacySection({
-  id,
-  number,
-  title,
-  children,
+  id, number, title, children,
 }: {
   id: string;
   number: string;
   title: string;
   children: React.ReactNode;
 }) {
+  const chapter = chapters[id];
   return (
-    <section
-      id={id}
-      className="scroll-mt-28 border-b border-white/[0.07] py-10 first:pt-0 last:border-b-0"
-    >
-      <div className="flex items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#96ed08]/25 bg-[#96ed08]/[0.07] text-sm font-extrabold text-[#96ed08]">
-          {number}
-        </span>
-
-        <div className="min-w-0">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-white sm:text-3xl">
-            {title}
-          </h2>
-
-          <div className="mt-5 space-y-5 text-[15px] leading-7 text-white/58">
-            {children}
+    <section id={id} tabIndex={-1} aria-labelledby={id + "-title"} className="akp-section">
+      {chapter && (
+        <div className="akp-banner">
+          <img
+            src={"/images/privacy/" + chapter[2] + ".webp"}
+            width="506" height="378" alt="" loading={id === "scope" ? "eager" : "lazy"}
+          />
+          <div>
+            <p>Sections {chapter[0]}</p>
+            <strong>{chapter[1]}</strong>
           </div>
         </div>
+      )}
+      <div className="akp-content">
+        <div className="akp-head">
+          <h2 id={id + "-title"}>
+            <span>{number.padStart(2,"0")}</span>
+            {title}
+          </h2>
+          <a className="akp-link" href={"#" + id} title="Link to this section"
+             aria-label={"Link to section " + number + ", " + title}>
+            <Link2 size={19} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="akp-body">{children}</div>
       </div>
     </section>
   );
 }
 
 function PrivacyList({ children }: { children: React.ReactNode }) {
-  return <ul className="space-y-3 pl-1">{children}</ul>;
+  return <ul>{children}</ul>;
 }
 
 function PrivacyItem({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <Check
-        size={16}
-        strokeWidth={2.6}
-        className="mt-1.5 shrink-0 text-[#96ed08]"
-      />
-      <span>{children}</span>
-    </li>
-  );
+  return <li>{children}</li>;
 }
 
 export default function PrivacyPage() {
   return (
     <MarketingLayout>
-      <main className="bg-[#050505]">
-        {/* HERO */}
-        <section className="relative overflow-hidden pt-[88px]">
-          <div className="h-[960px] w-full sm:h-[850px] lg:h-[810px]">
+      <div className="akp-page">
+                <section className="akp-hero" aria-labelledby="privacy-heading">
+          <div className="akp-scene">
             <img
               src="/images/privacy/akigo-privacy-office.png"
+              width="1672" height="941" fetchPriority="high"
               alt="AkiGO privacy team reviewing account security safeguards in a bright office"
-              className="h-full w-full object-cover object-[62%_center] lg:object-center"
             />
-          </div>
-
-          <div className="site-container relative z-10 -mt-[960px] grid min-h-[960px] items-center py-12 sm:-mt-[850px] sm:min-h-[850px] lg:-mt-[810px] lg:min-h-[810px] lg:grid-cols-[1.02fr_0.98fr]">
-            <div className="max-w-[690px] text-black [text-shadow:0_2px_14px_rgba(255,255,255,.55)]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#96ed08] [text-shadow:none]">
-                <span className="size-2 rounded-full bg-[#96ed08] shadow-[0_0_14px_rgba(150,237,8,.9)]" />
-                AkiGO privacy
-              </div>
-
-              <h1 className="font-display mt-6 max-w-[760px] text-5xl font-extrabold leading-[0.95] tracking-[-0.06em] sm:text-6xl lg:text-[5.05rem]">
-                Privacy
-                <br />
-                <span className="text-[#518500]">Policy.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[630px] text-lg font-semibold leading-8 text-black/85">
-                This Policy explains how AkiGO collects, uses, shares, retains,
-                and protects information across our websites, rider and driver
-                applications, delivery services, business tools, payments,
-                safety systems, and support experiences.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href="#scope" className={primaryButton}>
-                  Read the Policy
-                  <ArrowRight size={18} />
-                </a>
-
-                <Link href="/terms" className={secondaryButton}>
-                  Terms of Service
-                </Link>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 [text-shadow:none]">
-                {[
-                  { icon: Users, label: "Account data" },
-                  { icon: MapPinned, label: "Location data" },
-                  { icon: CreditCard, label: "Payment data" },
-                  { icon: Smartphone, label: "Device data" },
-                  { icon: ShieldCheck, label: "Safety data" },
-                  { icon: Building2, label: "Business data" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/20 bg-black/85 p-3 text-white shadow-lg">
-                    <Icon className="shrink-0 text-[#96ed08]" size={21} />
-                    <span className="text-sm font-bold">{label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3 text-sm text-white [text-shadow:none]">
-                <span className="rounded-full border border-white/20 bg-black/80 px-4 py-2">
-                  Effective: {EFFECTIVE_DATE}
-                </span>
-                <span className="rounded-full border border-white/20 bg-black/80 px-4 py-2">
-                  Last updated: {LAST_UPDATED}
-                </span>
+            <div className="site-container">
+              <div className="akp-lead">
+                <div className="akp-tag"><ShieldCheck size={17} aria-hidden="true" /> AkiGO privacy</div>
+                <h1 id="privacy-heading" className="font-display">Privacy <span>Policy.</span></h1>
+                <p>
+                  This Policy explains how AkiGO collects, uses, shares, retains,
+                  and protects information across our websites, rider and driver
+                  applications, delivery services, business tools, payments,
+                  safety systems, and support experiences.
+                </p>
+                <div className="akp-actions">
+                  <a href="#policy" className="akp-button">Read the Policy <ArrowDown size={18} aria-hidden="true" /></a>
+                  <Link href="/terms" className="akp-button akp-secondary">Terms of Service <ArrowRight size={18} aria-hidden="true" /></Link>
+                </div>
+                <div className="akp-dates">
+                  <span>Effective: {EFFECTIVE_DATE}</span>
+                  <span>Last updated: {LAST_UPDATED}</span>
+                </div>
               </div>
             </div>
           </div>
+          <nav className="site-container akp-topics" aria-label="Explore data categories">
+            {[
+              { icon: Users, label: "Account data", id: "information-collected" },
+              { icon: MapPinned, label: "Location data", id: "location-data" },
+              { icon: CreditCard, label: "Payment data", id: "payments" },
+              { icon: Smartphone, label: "Device data", id: "automatic-data" },
+              { icon: ShieldCheck, label: "Safety data", id: "communications" },
+              { icon: Building2, label: "Business data", id: "business-data" },
+            ].map(({ icon: Icon, label, id }) => (
+              <a key={id} href={"#" + id}>
+                <Icon aria-hidden="true" size={21} /> {label} <ArrowDownRight aria-hidden="true" size={15} />
+              </a>
+            ))}
+          </nav>
         </section>
 
-        {/* POLICY CONTENT */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container grid items-start gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-[1.5rem] border border-white/[0.09] bg-[#0b0b0b] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <FileText size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#96ed08]">
-                      Contents
-                    </p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Privacy Policy
-                    </p>
-                  </div>
+{/* POLICY CONTENT */}
+        <section id="policy" tabIndex={-1} className="akp-reader" aria-label="Privacy Policy">
+          <div className="site-container akp-shell">
+            <PrivacyReader />
+            <aside className="akp-side">
+              <div className="akp-tools">
+                <div className="akp-name">
+                  <List aria-hidden="true" size={21} /> Contents
                 </div>
-
-                <nav
-                  aria-label="Privacy Policy sections"
-                  className="mt-5 max-h-[62vh] space-y-1 overflow-y-auto pr-2"
-                >
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="block rounded-xl px-3 py-2 text-xs leading-5 text-white/42 transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      {item.label}
+                <button type="button" className="akp-toggle" aria-expanded="false" aria-controls="akp-menu">
+                  <List aria-hidden="true" size={20} /> Contents <ChevronDown aria-hidden="true" size={15} />
+                </button>
+                <span className="akp-place"><span>01</span> / {tableOfContents.length}</span>
+                <button type="button" className="akp-print" aria-label="Print or save as PDF" title="Print or save as PDF">
+                  <Printer size={18} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="akp-menu" id="akp-menu">
+                <div role="search" className="akp-search">
+                  <Search size={17} aria-hidden="true" />
+                  <input aria-label="Search the policy" placeholder="Search the policy" type="search"
+                         maxLength={120} autoComplete="off" enterKeyHint="search" aria-controls="akp-index" />
+                  <button type="button" className="akp-clear" aria-label="Clear search" hidden>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                <div role="status" className="akp-results" aria-live="polite" />
+                <nav className="akp-index" id="akp-index" aria-label="Privacy Policy sections">
+                  {tableOfContents.map(({id,label}, i) => (
+                    <a key={id} aria-label={label} href={"#" + id}>
+                      <span>{String(i+1).padStart(2,"0")}</span>
+                      {label.replace(/^\d+\. /,"")}
                     </a>
                   ))}
                 </nav>
               </div>
-
             </aside>
-
-            <article className="rounded-[1.8rem] border border-white/[0.09] bg-[#090909] px-6 py-8 sm:px-10 sm:py-10">
-              <div className="mb-10 rounded-2xl border border-[#96ed08]/18 bg-[#96ed08]/[0.05] p-5">
-                <p className="text-sm leading-7 text-white/62">
+            <article className="akp-doc" aria-label="Full Privacy Policy">
+              <div className="akp-print-heading">
+                <strong>AkiGO Technologies LLC</strong>
+                <p>Privacy Policy</p>
+                <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
+              </div>
+              <p className="akp-intro">
                   AkiGO Technologies LLC (“AkiGO,” “we,” “us,” or “our”)
                   respects your privacy. This Policy describes our information
                   practices when you access or use the AkiGO Platform. It does
                   not apply to information handled solely under a separate
                   privacy notice or agreement.
                 </p>
-              </div>
-
               <PrivacySection id="scope" number="1" title="Scope of This Policy">
                 <p>
                   This Privacy Policy applies to AkiGO websites, mobile
@@ -801,7 +760,7 @@ export default function PrivacyPage() {
                   >
                     {CONTACT_EMAIL}
                   </a>{" "}
-                  or use the Contact page. A dedicated privacy-request form
+                  or use the <Link href={privacyForm}>Contact page</Link>. A dedicated privacy-request form
                   should be added before launch.
                 </p>
               </PrivacySection>
@@ -944,7 +903,7 @@ export default function PrivacyPage() {
                   <p className="mt-2">
                     Contact page:{" "}
                     <Link
-                      href="/contact"
+                      href={privacyForm} id="privacy-contact-path"
                       className="font-semibold text-[#96ed08] hover:underline"
                     >
                       /contact
@@ -959,96 +918,64 @@ export default function PrivacyPage() {
                   state-specific disclosures.
                 </p>
               </PrivacySection>
+              <div className="akp-end">
+                <a href="#policy">Back to the beginning <ArrowRight aria-hidden="true" size={16} /></a>
+                <Link href={privacyForm}>Submit a privacy request <ArrowRight aria-hidden="true" size={16} /></Link>
+              </div>
             </article>
           </div>
         </section>
 
-        {/* PRIVACY PRINCIPLES */}
-        <section className="border-t border-white/[0.06] py-20 sm:py-24">
+        <section className="akp-principles" aria-labelledby="privacy-principles">
           <div className="site-container">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#96ed08]">
-                Privacy principles
-              </p>
-              <h2 className="font-display mt-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl">
-                Build privacy into the platform.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <p className="akp-overline">Privacy principles</p>
+            <h2 id="privacy-principles" className="font-display">Build privacy into the platform.</h2>
+            <div className="akp-cards">
               {[
                 {
-                  icon: Database,
+                  photo: "collect",
                   title: "Collect responsibly",
                   text: "Collect information that supports real product, safety, legal, and operational needs.",
                 },
                 {
-                  icon: LockKeyhole,
+                  photo: "access",
                   title: "Protect access",
                   text: "Use authentication, permissions, and protected backend workflows.",
                 },
                 {
-                  icon: Eye,
+                  photo: "explain",
                   title: "Be transparent",
                   text: "Explain data practices clearly and keep disclosures aligned with actual systems.",
                 },
                 {
-                  icon: Trash2,
+                  photo: "retain",
                   title: "Retain carefully",
                   text: "Keep information only as long as reasonably necessary or legally required.",
                 },
-              ].map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="rounded-[1.65rem] border border-white/[0.09] bg-[#0b0b0b] p-7"
-                >
-                  <div className="grid size-12 place-items-center rounded-2xl bg-[#96ed08]/10 text-[#96ed08]">
-                    <Icon size={24} />
+              ].map(({ photo, title, text }) => (
+                <article className="akp-card" key={photo}>
+                  <img src={"/images/privacy/" + photo + ".webp"} loading="lazy" width="506" height="378" alt="" />
+                  <div>
+                    <h3 className="font-display">{title}</h3>
+                    <p>{text}</p>
                   </div>
-                  <h3 className="font-display mt-7 text-2xl font-bold">
-                    {title}
-                  </h3>
-                  <p className="mt-3 leading-7 text-white/50">{text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="border-t border-white/[0.06] py-16 sm:py-20">
-          <div className="site-container">
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#96ed08]/25 bg-[#050505] px-7 py-9 shadow-[0_0_70px_rgba(150,237,8,0.04)] sm:px-10">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#050505_0%,#091103_50%,#050505_100%)]" />
-
-              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#96ed08]">
-                    Privacy questions
-                  </p>
-
-                  <h2 className="font-display mt-2 text-3xl font-bold">
-                    Need information about your data?
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/48">
-                    Contact AkiGO to ask a privacy question or begin a privacy
-                    request.
-                  </p>
-                </div>
-
-                <Link
-                  href="/contact?inquiry=privacy#contact-form"
-                  className={`${primaryButton} shrink-0`}
-                >
-                  Submit a privacy request
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
+        <section aria-labelledby="privacy-questions" className="site-container akp-request">
+          <div>
+            <p className="akp-overline">Privacy questions</p>
+            <h2 className="font-display" id="privacy-questions">Need information about your data?</h2>
+            <p>Contact AkiGO to ask a privacy question or begin a privacy request.</p>
           </div>
+          <Link href={privacyForm} className="akp-button">
+            Submit a privacy request <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </section>
-      </main>
+      </div>
     </MarketingLayout>
   );
 }
