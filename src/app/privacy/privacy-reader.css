@@ -154,7 +154,7 @@ main:has(> .akp-page) { overflow: clip; }
   .akp-head { margin-top:16pt; }
   .akp-head h2 span { display:inline; border:none; background:none; color:black; margin-right:7pt; }
   .akp-body, .akp-body p, .akp-body > div p:first-child, .akp-body li, .akp-body li::marker, .akp-body a, .akp-body > div { color:black!important; background:none!important; font-size:10.5pt; line-height:1.45; orphans:3; widows:3; }
-  .akp-body, .akp-body > * + *, .akp-body li + li { margin-top:.55em; }
+  .akp-body, .akp-body > * + *, .akp-body li + li { margin-top:.49em; }
   .akp-body > div { border:0; padding:0; }
   ::highlight(akigo-privacy-match) { background:transparent; color:black; }
 }
@@ -288,5 +288,58 @@ main:has(> .akp-page) { overflow: clip; }
 @media print {
   .akp-page { padding:0; }
   .akp-intro { color:black; font-size:10.5pt; margin:1em 0; line-height:1.45; }
-  .akp-body #privacy-contact-path::before { content:"https://akigo.org"; }
+}
+
+/* Privacy shortcuts, illustrated chapter links and local preference controls. */
+.akp-body a { text-decoration:underline; text-decoration-thickness:1px; }
+.akp-body strong { color:#f2f6ef; font-weight:680; }
+.akp-shortcuts { display:flex; flex-wrap:wrap; gap:.6rem; margin:-.6rem 0 2.25rem; }
+.akp-shortcuts a {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:.7rem; padding:.6rem 1.1rem;
+  border-radius:30px; background:#111710; border:1px solid #273626; color:#ecf5e7;
+  min-height:44px; font-size:.91rem; font-weight:620;
+}
+.akp-card h3 { display:flex; justify-content:space-between; align-items:center; gap:.65rem; }
+.akp-card svg, .akp-shortcuts svg { color:var(--lime); flex:none; }
+.akp-card:hover, .akp-shortcuts a:hover { background:#152010; border-color:#74934c; }
+.akp-card:hover h3 { color:var(--lime); }
+.akp-body > .akc-prefs { padding:0; border-color:#2d372b; background:#0f130f; border-radius:18px; }
+.akp-page .akc-pref { padding:1.1rem 1.25rem; }
+.akp-page .akc-pref + .akc-pref { border-top:1px solid #2a3229; }
+.akp-page .akc-pref h3 { color:white; font-size:1.06rem; font-weight:700; line-height:1.4; }
+.akp-page .akc-pref { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1rem; }
+.akp-page .akc-pref-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; background: #1b2912;
+  color: var(--lime); border-radius: 14px;
+}
+.akp-page .akc-pref [role=status] { overflow-wrap: anywhere; display: block; color:#c4cec1; font-size: .94rem; line-height: 1.45; margin-top: .15rem; }
+.akp-page .akc-pref button {
+  display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px;
+  min-width: 10.5rem; background: var(--lime); border: 1px solid transparent; color: #10150a;
+  border-radius: 100px; font-size: .9rem; font-weight: 700; line-height: 1.2; padding: .7rem 1rem;
+}
+.akp-page .akc-pref button:not(:disabled):hover { background: #afff37; }
+.akp-page .akc-pref button:disabled {
+  background: #191f18; border-color: #374134; color: #a8b1a5; cursor: default;
+}
+.akp-page .akc-pref button svg { flex: none; }
+.akp-page .akc-prefs noscript { display: block; padding: .8rem 1.25rem; }
+@media screen and (max-width: 550px) {
+  .akp-page .akc-pref { padding: 1rem; }
+  .akp-page .akc-pref { grid-template-columns: auto minmax(0,1fr); gap: .75rem; }
+  .akp-page .akc-pref button { grid-column: 1 / -1; width: 100%; min-width: 0; }
+}
+
+@media (max-width:540px) {
+  .akp-shortcuts { display:grid; grid-template-columns:minmax(0,1fr); gap:.45rem; margin-top:0; }
+  .akp-shortcuts a { border-radius:12px; }
+}
+@media (scripting:none) { .akp-page .akc-prefs .akc-pref { display:none; } }
+@media print {
+  .akp-section#contact { break-inside:avoid; }
+  .akp-shortcuts, .akp-body > .akc-prefs { display:none!important; }
+  .akp-body strong { color:black; }
+  .akp-body #privacy-contact-path::after { content:" (https://akigo.org/contact?inquiry=privacy#contact-form)"; font-size:9pt; }
+  .akp-body #privacy-delete-path::after { content:" (https://akigo.org/delete-account)"; font-size:9pt; }
+  #choices .akp-body > p:first-child::after { content:" Visit https://akigo.org/privacy#choices to reset a saved choice."; font-weight:600; }
 }

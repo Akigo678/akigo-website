@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import CookiePreferences from "../cookies/CookiePreferences";
 import Link from "next/link";
 import {
   ArrowDown, ArrowDownRight, ArrowRight, Building2, ChevronDown, CreditCard, Link2,
@@ -8,8 +10,19 @@ import PrivacyReader from "./PrivacyReader";
 import "./privacy-reader.css";
 
 const EFFECTIVE_DATE = "July 31, 2026";
-const LAST_UPDATED = "July 31, 2026";
-const CONTACT_EMAIL = "akigo678@gmail.com";
+const LAST_UPDATED = "December 22, 2026";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "See how AkiGO uses trip, delivery and account information. Manage saved website preferences, ask a question or submit a privacy request.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy Policy | AkiGO",
+    description: "Learn about AkiGO’s data practices and manage your privacy choices.",
+    type: "website",
+    url: "/privacy",
+  },
+};
 
 const tableOfContents = [
   { id: "scope", label: "1. Scope of This Policy" },
@@ -94,27 +107,26 @@ function PrivacyItem({ children }: { children: React.ReactNode }) {
 export default function PrivacyPage() {
   return (
     <MarketingLayout>
-      <div className="akp-page">
-                <section className="akp-hero" aria-labelledby="privacy-heading">
+      <div className="akp-page" lang="en">
+        <section className="akp-hero" aria-labelledby="privacy-heading">
           <div className="akp-scene">
             <img
               src="/images/privacy/akigo-privacy-office.png"
               width="1672" height="941" fetchPriority="high"
-              alt="AkiGO privacy team reviewing account security safeguards in a bright office"
+              alt="Two people reviewing account security settings at a computer"
             />
             <div className="site-container">
               <div className="akp-lead">
                 <div className="akp-tag"><ShieldCheck size={17} aria-hidden="true" /> AkiGO privacy</div>
                 <h1 id="privacy-heading" className="font-display">Privacy <span>Policy.</span></h1>
                 <p>
-                  This Policy explains how AkiGO collects, uses, shares, retains,
-                  and protects information across our websites, rider and driver
-                  applications, delivery services, business tools, payments,
-                  safety systems, and support experiences.
+                  Learn how AkiGO handles your information when you plan a ride,
+                  make a delivery, run a business or contact us. You can review
+                  your saved settings and ask us about your data here.
                 </p>
                 <div className="akp-actions">
                   <a href="#policy" className="akp-button">Read the Policy <ArrowDown size={18} aria-hidden="true" /></a>
-                  <Link href="/terms" className="akp-button akp-secondary">Terms of Service <ArrowRight size={18} aria-hidden="true" /></Link>
+                  <a href="#choices" className="akp-button akp-secondary">Privacy choices <ArrowDown size={18} aria-hidden="true" /></a>
                 </div>
                 <div className="akp-dates">
                   <span>Effective: {EFFECTIVE_DATE}</span>
@@ -139,7 +151,6 @@ export default function PrivacyPage() {
           </nav>
         </section>
 
-{/* POLICY CONTENT */}
         <section id="policy" tabIndex={-1} className="akp-reader" aria-label="Privacy Policy">
           <div className="site-container akp-shell">
             <PrivacyReader />
@@ -183,739 +194,372 @@ export default function PrivacyPage() {
                 <span>Effective {EFFECTIVE_DATE} · Last updated {LAST_UPDATED}</span>
               </div>
               <p className="akp-intro">
-                  AkiGO Technologies LLC (“AkiGO,” “we,” “us,” or “our”)
-                  respects your privacy. This Policy describes our information
-                  practices when you access or use the AkiGO Platform. It does
-                  not apply to information handled solely under a separate
-                  privacy notice or agreement.
-                </p>
+                This policy explains how AkiGO Technologies LLC (“AkiGO,” “we,” “us” or “our”)
+                collects, uses, shares and protects personal information. It excludes information
+                covered only by a separate privacy notice or agreement.
+              </p>
+              <nav aria-label="Privacy shortcuts" className="akp-shortcuts">
+                <a href="#choices">Saved choices <ArrowDown size={15} aria-hidden="true" /></a>
+                <Link href={privacyForm}>Privacy request <ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link href="/delete-account">Account deletion <ArrowRight size={15} aria-hidden="true" /></Link>
+              </nav>
               <PrivacySection id="scope" number="1" title="Scope of This Policy">
                 <p>
-                  This Privacy Policy applies to AkiGO websites, mobile
-                  applications, rider services, driver and courier services,
-                  delivery services, business and merchant tools, administrative
-                  systems, customer support, safety workflows, marketing pages,
-                  and related services that link to this Policy (collectively,
-                  the “Platform”).
+                  This policy covers our websites, apps, rides, deliveries, driver and courier services,
+                  business and merchant tools, payments, administration, safety features, support and
+                  other services that link here. We call these the “Platform.”
                 </p>
-
                 <p>
-                  This Policy applies to riders, drivers, couriers, delivery
-                  customers, merchants, business users, website visitors,
-                  applicants, prospective partners, support contacts, and other
-                  individuals whose information AkiGO processes.
+                  It applies to riders, drivers, couriers, delivery customers, businesses, merchants,
+                  visitors, applicants, prospective partners and anyone else whose information we process.
+                  Separate notices may apply to employees, job applicants, contractors, healthcare programs
+                  and enterprise customers.
                 </p>
-
-                <p>
-                  Separate notices may apply to employees, job applicants,
-                  contractors, healthcare programs, enterprise customers, or
-                  other specialized relationships.
-                </p>
+                <p>Our <Link href="/terms">Terms of Service</Link> explain the rules for using AkiGO.</p>
               </PrivacySection>
 
-              <PrivacySection
-                id="information-collected"
-                number="2"
-                title="Information We Collect"
-              >
+              <PrivacySection id="information-collected" number="2" title="Information We Collect">
                 <p>
-                  The information we collect depends on how you interact with
-                  AkiGO. Categories may include:
+                  What we collect depends on the service you use. We may receive information from you,
+                  people who arrange a ride or delivery for you, your device, and providers that help
+                  us verify details or complete a transaction.
                 </p>
-
                 <PrivacyList>
-                  <PrivacyItem>
-                    Account and identity information, such as name, username,
-                    email address, telephone number, profile image, date of
-                    birth, authentication information, and account identifiers.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Ride and delivery information, such as pickup, destination,
-                    route, requested service, passenger or item details,
-                    instructions, timestamps, status, communications, and
-                    completion records.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Location information, including precise or approximate
-                    device location, driver location, courier location, pickup
-                    and drop-off coordinates, route progress, and background
-                    location where enabled and permitted.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Payment and transaction information, including payment
-                    method details handled by payment providers, wallet
-                    activity, charges, refunds, tips, payouts, taxes, and
-                    transaction history.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Driver, courier, vehicle, and eligibility information,
-                    including licenses, registrations, insurance, vehicle
-                    details, background-review information, tax information, and
-                    uploaded documents.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Business and merchant information, including organization,
-                    ownership, location, team, tax, banking, inventory, menu,
-                    order, and operational information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Communications, support requests, safety reports, ratings,
-                    reviews, photographs, recordings, attachments, and feedback.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Device, browser, network, application, usage, security,
-                    diagnostics, and analytics information.
-                  </PrivacyItem>
+                  <PrivacyItem><strong>Account details</strong> may include your name, username, phone number, email, profile photo, date of birth, account ID and sign-in information.</PrivacyItem>
+                  <PrivacyItem><strong>Trip and delivery records</strong> may include pickup and drop-off locations, route, timing, service type, passenger or item details, instructions, status and proof of completion.</PrivacyItem>
+                  <PrivacyItem><strong>Location data</strong> may include approximate or precise coordinates, route progress and background location when permitted.</PrivacyItem>
+                  <PrivacyItem><strong>Payments and earnings</strong> may include transactions, wallet activity, refunds, tips, fees, taxes and payouts.</PrivacyItem>
+                  <PrivacyItem><strong>Driver and business records</strong> may include licenses, vehicle documents, eligibility checks, team permissions, orders and billing details.</PrivacyItem>
+                  <PrivacyItem><strong>Messages and forms</strong> may include contact details, references, requests, ratings, photos, recordings, reports and attachments you provide.</PrivacyItem>
+                  <PrivacyItem><strong>Career inquiries</strong> may include your city, state, area of interest, work experience and any portfolio or résumé link you share.</PrivacyItem>
+                  <PrivacyItem><strong>Technical data</strong> may include device, browser, network, usage, security and diagnostic information.</PrivacyItem>
                 </PrivacyList>
               </PrivacySection>
 
-              <PrivacySection
-                id="location-data"
-                number="3"
-                title="Location and Journey Data"
-              >
+              <PrivacySection id="location-data" number="3" title="Location and Journey Data">
                 <p>
-                  Location is central to transportation and delivery services.
-                  Depending on your role, device settings, permissions, and
-                  active service, AkiGO may collect precise or approximate
-                  location information.
+                  Riders can enter pickup and destination addresses and allow device location to improve
+                  pickup accuracy. When drivers or couriers go online, receive offers, navigate or complete
+                  a trip, the app may use foreground or background location, subject to permissions.
+                  This may also support safety checks and recovery after an interruption.
                 </p>
-
-                <PrivacyList>
-                  <PrivacyItem>
-                    Riders may provide pickup and destination locations and may
-                    permit device location to improve pickup accuracy.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Drivers and couriers may provide foreground and background
-                    location while online, receiving offers, navigating,
-                    completing services, or supporting safety and recovery
-                    workflows.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Location data may be used to calculate routes, distance,
-                    estimated time, eligibility, pricing inputs, dispatch
-                    recommendations, pickup and drop-off status, safety events,
-                    fraud signals, and support investigations.
-                  </PrivacyItem>
-                </PrivacyList>
-
                 <p>
-                  You can control device-level location permissions, but
-                  disabling required location access may prevent certain
-                  Platform features from working.
+                  We may use locations to find available services, calculate routes, distances, prices
+                  and arrival times, match requests, track progress, confirm pickups or drop-offs,
+                  detect fraud and investigate incidents.
+                </p>
+                <p>
+                  On the website, you can select a city manually. If you ask us to find your city and
+                  grant location access, we can send coordinates to a location service for that lookup.
+                  The <a href="#choices">saved city</a> and your device’s permission to share location
+                  are separate settings. Change permissions in your browser or device settings.
+                  Turning off location can affect features that rely on it.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="driver-data"
-                number="4"
-                title="Driver and Courier Information"
-              >
+              <PrivacySection id="driver-data" number="4" title="Driver and Courier Information">
                 <p>
-                  For driver and courier onboarding, eligibility, safety,
-                  compliance, payment, and account management, AkiGO may collect
-                  or receive:
+                  To review eligibility, manage driver and courier accounts, support safety and
+                  handle payments, we may collect or receive the following information.
                 </p>
-
                 <PrivacyList>
-                  <PrivacyItem>
-                    Driver’s license, identity document, photograph, address,
-                    date of birth, and contact information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Vehicle make, model, year, color, license plate,
-                    registration, inspection, and insurance information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Background, motor-vehicle, identity, eligibility, and fraud
-                    review results obtained from authorized service providers.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Tax forms, payout information, bank or debit-card
-                    information processed by payment providers, and earnings
-                    records.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Online status, offer activity, acceptance or decline events,
-                    navigation, trip and delivery performance, safety reports,
-                    support activity, and account-review history.
-                  </PrivacyItem>
+                  <PrivacyItem>Identity documents, driver’s license, photograph, address, date of birth and contact details.</PrivacyItem>
+                  <PrivacyItem>Vehicle make, model, year, color, license plate, registration, inspections and insurance.</PrivacyItem>
+                  <PrivacyItem>Identity, background, driving record, eligibility and fraud check results from authorized providers.</PrivacyItem>
+                  <PrivacyItem>Tax forms, earnings, payout details and bank or debit card information handled by payment providers.</PrivacyItem>
+                  <PrivacyItem>Online status, offers accepted or declined, navigation, trip and delivery performance, safety reports, support and account reviews.</PrivacyItem>
                 </PrivacyList>
-
-                <p>
-                  AkiGO may periodically request updated documents or re-review
-                  eligibility when permitted or required.
-                </p>
+                <p>We may ask for updated documents or review eligibility again when permitted or required.</p>
               </PrivacySection>
 
-              <PrivacySection
-                id="business-data"
-                number="5"
-                title="Business and Merchant Information"
-              >
+              <PrivacySection id="business-data" number="5" title="Business and Merchant Information">
                 <p>
-                  AkiGO may collect information from restaurants, retailers,
-                  healthcare organizations, hospitality providers, professional
-                  services, and other business partners, including:
+                  When a business contacts us or uses our services, we may collect information about
+                  the organization, its representatives and the work it requests.
                 </p>
-
                 <PrivacyList>
-                  <PrivacyItem>
-                    Business name, ownership, registration, licenses, tax
-                    identifiers, addresses, contact information, and authorized
-                    representatives.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Team-member names, roles, permissions, account activity, and
-                    location assignments.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Banking, payout, billing, invoice, transaction, order,
-                    inventory, menu, product, delivery, and service information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Operational records, scheduled requests, support cases,
-                    compliance documents, agreements, and partnership
-                    communications.
-                  </PrivacyItem>
+                  <PrivacyItem>Business name, addresses, contacts, ownership, registration, licenses and tax identifiers.</PrivacyItem>
+                  <PrivacyItem>Team members’ names, roles, account activity, permissions and assigned locations.</PrivacyItem>
+                  <PrivacyItem>Banking, payouts, billing, invoices, transactions, orders, inventory, menus, products and deliveries.</PrivacyItem>
+                  <PrivacyItem>Scheduled requests, support cases, compliance documents, agreements and partnership discussions.</PrivacyItem>
                 </PrivacyList>
               </PrivacySection>
 
-              <PrivacySection
-                id="payments"
-                number="6"
-                title="Payment and Financial Information"
-              >
+              <PrivacySection id="payments" number="6" title="Payment and Financial Information">
                 <p>
-                  AkiGO and payment providers may process payment-card details,
-                  bank-account information, debit-card information, payment
-                  tokens, billing addresses, transaction identifiers, wallet
-                  balances, charges, refunds, tips, fees, payouts, and tax
-                  information.
+                  AkiGO and its payment providers may process card or bank account information, billing
+                  addresses, payment tokens, transaction IDs, wallet balances, charges, refunds, tips,
+                  fees, payouts and tax details.
                 </p>
-
                 <p>
-                  Complete card and bank credentials may be collected and stored
-                  directly by authorized payment processors rather than AkiGO.
-                  AkiGO may receive limited information, such as payment method
-                  type, last four digits, token, status, and transaction result.
+                  A payment processor may collect and store full card or bank details directly. In those
+                  cases, we may receive only the payment type, last four digits, a token, status and
+                  transaction result.
                 </p>
-
                 <p>
-                  Financial information may be used to process transactions,
-                  prevent fraud, resolve disputes, comply with law, maintain
-                  records, and administer driver, courier, merchant, and
-                  business payouts.
+                  We use financial information to process payments and payouts, prevent fraud, resolve
+                  disputes, maintain records and meet legal obligations.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="communications"
-                number="7"
-                title="Communications and Support"
-              >
+              <PrivacySection id="communications" number="7" title="Communications and Support">
                 <p>
-                  AkiGO may collect communications sent through the Platform or
-                  to AkiGO, including rider-driver messages, customer-courier
-                  messages, support chats, emails, call metadata, safety
-                  reports, incident descriptions, attachments, photographs,
-                  ratings, reviews, and feedback.
+                  When you message another participant or contact us, we may collect messages, emails,
+                  support chats, call details, safety reports, incident descriptions, attachments, photos,
+                  reviews, ratings and feedback. If you submit a website form, we may use the contact
+                  information, inquiry type, reference and message you provide to review and answer it.
                 </p>
-
                 <p>
-                  Where legally permitted and clearly disclosed, communications
-                  may be monitored or recorded for safety, quality, fraud
-                  prevention, dispute resolution, training, and support.
-                  AkiGO should not activate call recording without the required
-                  notice and consent.
+                  Where permitted by law and clearly disclosed, communications may be monitored or
+                  recorded for safety, service quality, fraud prevention, dispute resolution, training
+                  or support. Any call recording is subject to applicable notice and consent requirements.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="automatic-data"
-                number="8"
-                title="Device and Automatically Collected Data"
-              >
-                <p>
-                  When you use the Platform, AkiGO and authorized service
-                  providers may automatically collect:
-                </p>
-
+              <PrivacySection id="automatic-data" number="8" title="Device and Automatically Collected Data">
+                <p>When you use AkiGO, we and our service providers may automatically receive information about your visit or app session.</p>
                 <PrivacyList>
-                  <PrivacyItem>
-                    Device model, operating system, app version, browser type,
-                    language, identifiers, notification token, and settings.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Internet Protocol address, network information, carrier,
-                    connection status, and approximate location derived from
-                    network information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Feature usage, screens viewed, clicks, session times,
-                    navigation paths, referrals, and interaction events.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Crash logs, performance information, diagnostics, errors,
-                    security events, and fraud indicators.
-                  </PrivacyItem>
+                  <PrivacyItem>Device model, operating system, app version, browser, language, settings, identifiers and notification tokens.</PrivacyItem>
+                  <PrivacyItem>IP address, network, carrier, connection status and approximate location inferred from your network.</PrivacyItem>
+                  <PrivacyItem>Features used, screens viewed, clicks, session times, navigation paths and referrals.</PrivacyItem>
+                  <PrivacyItem>Crash logs, speed and reliability measurements, errors, diagnostics, security events and signs of fraud.</PrivacyItem>
                 </PrivacyList>
               </PrivacySection>
 
-              <PrivacySection
-                id="cookies"
-                number="9"
-                title="Cookies and Similar Technologies"
-              >
+              <PrivacySection id="cookies" number="9" title="Cookies and Similar Technologies">
                 <p>
-                  AkiGO websites may use cookies, local storage, pixels, software
-                  development kits, and similar technologies to operate the
-                  website, remember preferences, maintain security, understand
-                  usage, measure performance, prevent fraud, and support
-                  communications.
+                  Websites can use cookies, browser storage, pixels and software tools to remember
+                  preferences, operate features, protect forms, measure performance or understand usage.
+                  Two examples on AkiGO are your website preferences and a temporary ride draft.
                 </p>
-
+                <PrivacyList>
+                  <PrivacyItem>
+                    <strong>Language and city.</strong> If you choose a language (English or Spanish) or a city in the footer, the website saves that choice in local storage. New city records
+                    contain the city, state, state code and country. Older records may include coordinates.
+                    You can <a href="#choices">reset a saved choice</a> at any time.
+                  </PrivacyItem>
+                  <PrivacyItem>
+                    <strong>Ride planner.</strong> When you open ride options, the planner saves your pickup,
+                    drop-off and expiration time in this tab’s session storage. It can reuse that draft
+                    for up to 10 minutes. See <a href="#retention">when the addresses are cleared</a>.
+                  </PrivacyItem>
+                </PrivacyList>
                 <p>
-                  Before using nonessential analytics or advertising
-                  technologies, AkiGO should confirm applicable consent,
-                  opt-out, and disclosure requirements. Users may be able to
-                  manage cookies through browser controls and any consent tools
-                  provided on the website.
-                </p>
-
-                <p>
-                  A separate Cookie Policy may provide additional details about
-                  specific technologies, providers, purposes, and retention.
+                  The <Link href="/cookies#preferences">Cookie Policy</Link> explains what we save.
+                  You can also <Link href="/cookies#manage">manage saved choices</Link> or
+                  review your <Link href="/cookies#browser-controls">browser settings</Link>.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="uses"
-                number="10"
-                title="How We Use Information"
-              >
-                <p>AkiGO may use information to:</p>
-
+              <PrivacySection id="uses" number="10" title="How We Use Information">
+                <p>We use information to operate AkiGO and support the people who use it. Depending on the service, we may use it for any of these tasks.</p>
                 <PrivacyList>
-                  <PrivacyItem>
-                    Create, authenticate, secure, maintain, and support accounts.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Provide rides, deliveries, dispatch, routing, navigation,
-                    tracking, business tools, payments, payouts, and support.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Match riders, drivers, couriers, customers, merchants, and
-                    businesses.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Calculate or support pricing, distance, duration,
-                    eligibility, availability, fees, incentives, and payments.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Communicate service updates, receipts, safety alerts,
-                    security notices, support messages, policy changes, and
-                    marketing where permitted.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Detect, investigate, prevent, and respond to fraud, abuse,
-                    account compromise, unsafe conduct, payment risk, and
-                    violations.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Verify identity, documents, vehicles, insurance,
-                    eligibility, tax information, and business information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Improve, test, analyze, troubleshoot, secure, and develop
-                    Platform features and operations.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Comply with legal obligations, enforce agreements, protect
-                    rights, and respond to lawful requests.
-                  </PrivacyItem>
+                  <PrivacyItem>Create, authenticate, secure and support accounts.</PrivacyItem>
+                  <PrivacyItem>Match riders, drivers, couriers, customers and merchants, plan routes, track progress and provide business tools.</PrivacyItem>
+                  <PrivacyItem>Estimate prices, distance and time, determine availability and eligibility, and calculate fees, incentives, payments and payouts.</PrivacyItem>
+                  <PrivacyItem>Send receipts, service updates, security notices, safety alerts, policy updates and marketing messages where permitted.</PrivacyItem>
+                  <PrivacyItem>Respond to questions, privacy requests, applications and business inquiries.</PrivacyItem>
+                  <PrivacyItem>Verify identities, documents, vehicles, insurance, tax details and business records.</PrivacyItem>
+                  <PrivacyItem>Investigate and prevent fraud, unauthorized access, payment risks, unsafe conduct and violations.</PrivacyItem>
+                  <PrivacyItem>Test features, analyze performance, fix errors and develop services.</PrivacyItem>
+                  <PrivacyItem>Meet legal obligations, enforce agreements, protect rights and respond to lawful requests.</PrivacyItem>
                 </PrivacyList>
               </PrivacySection>
 
-              <PrivacySection
-                id="sharing"
-                number="11"
-                title="How We Share Information"
-              >
+              <PrivacySection id="sharing" number="11" title="How We Share Information">
                 <p>
-                  AkiGO may share information as necessary to operate and protect
-                  the Platform, including with:
+                  We may share information needed for a service with the people involved. For example,
+                  a driver may see a pickup location, a rider may see a driver’s name and vehicle, and a
+                  courier may see delivery instructions. When you choose to share a journey, a trusted
+                  contact may receive trip details and progress updates.
                 </p>
-
+                <p>Depending on the service, we may also share relevant information with these recipients.</p>
                 <PrivacyList>
-                  <PrivacyItem>
-                    Riders, drivers, couriers, customers, merchants, and
-                    businesses involved in a requested service.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Payment processors, banks, card networks, payout providers,
-                    and fraud-prevention services.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Maps, navigation, communications, cloud hosting, analytics,
-                    security, customer-support, identity, background-review, and
-                    other service providers.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Insurers, claims administrators, professional advisers,
-                    auditors, and compliance providers.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Government agencies, courts, law enforcement, regulators, or
-                    other parties when required or permitted by law.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Parties to a merger, acquisition, financing, restructuring,
-                    asset sale, or similar business transaction, subject to
-                    appropriate protections.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Other parties at your direction or with your consent.
-                  </PrivacyItem>
+                  <PrivacyItem>Customers, merchants and businesses arranging or fulfilling a request.</PrivacyItem>
+                  <PrivacyItem>Payment processors, banks, card networks, payout providers and fraud prevention services.</PrivacyItem>
+                  <PrivacyItem>Providers of maps, navigation, communications, hosting, analytics, security, support, identity verification and background checks.</PrivacyItem>
+                  <PrivacyItem>Insurers, claims administrators, professional advisers, auditors and compliance providers.</PrivacyItem>
+                  <PrivacyItem>Courts, regulators, government agencies, law enforcement or other parties when required or allowed by law.</PrivacyItem>
+                  <PrivacyItem>Parties to a merger, acquisition, financing, restructuring, asset sale or similar transaction, subject to appropriate protections.</PrivacyItem>
+                  <PrivacyItem>Others you ask us to share with or authorize to receive your information.</PrivacyItem>
                 </PrivacyList>
+                <p>Service providers may process information on our behalf for the work they perform. See <a href="#third-party">examples of these services</a>.</p>
+              </PrivacySection>
 
+              <PrivacySection id="sale-sharing" number="12" title="Sale, Sharing, and Targeted Advertising">
                 <p>
-                  AkiGO should contractually require service providers to handle
-                  personal information only for authorized purposes and with
-                  appropriate safeguards where required.
+                  AkiGO does not intend to sell personal information for money. We have no current plans
+                  to use cross-site advertising, remarketing or behavioral advertising cookies on our
+                  marketing website. Some laws define selling or sharing more broadly and may cover
+                  certain advertising or analytics activities even when no money changes hands.
+                </p>
+                <p>
+                  Where required, we will offer an opt-out for covered sales, sharing or targeted
+                  advertising and honor recognized opt-out signals such as Global Privacy Control.
+                  To ask about a specific use or make a request, use our <Link href={privacyForm}>privacy request form</Link>.
+                  Resetting a saved city or language only changes that browser setting.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="sale-sharing"
-                number="12"
-                title="Sale, Sharing, and Targeted Advertising"
-              >
+              <PrivacySection id="retention" number="13" title="Data Retention">
                 <p>
-                  AkiGO does not intend to sell personal information for money.
-                  However, some privacy laws define “sale,” “sharing,” or
-                  “targeted advertising” broadly and may cover certain
-                  advertising, analytics, or cross-context behavioral
-                  activities.
+                  <strong>On this browser.</strong> A saved language or city has no fixed expiration.
+                  It can stay until you replace it, reset it or your browser clears the data.
+                  A ride draft expires after 10 minutes. Its addresses may remain in session storage
+                  until the draft is cleared, another draft replaces it or the tab’s session ends.
                 </p>
-
                 <p>
-                  Before launch, AkiGO must inventory its analytics,
-                  advertising, attribution, social-media, and website
-                  technologies and update this section to state accurately
-                  whether any activity qualifies as a sale, sharing, or targeted
-                  advertising under applicable law.
+                  <strong>Records we hold.</strong> We retain information for as long as reasonably
+                  necessary to provide services, manage accounts, process transactions, prevent fraud,
+                  investigate safety incidents, resolve disputes, enforce agreements and meet legal,
+                  tax, accounting, insurance and regulatory obligations.
                 </p>
-
                 <p>
-                  Where required, AkiGO will provide a method to opt out of
-                  covered sale, sharing, or targeted advertising and will
-                  process recognized preference signals when legally required.
+                  Account, transaction, payment, safety, driver, tax and legal records may need to be
+                  kept longer than usage or marketing data. Clearing your browser leaves records
+                  already sent to AkiGO in place. See <Link href="/delete-account">what account deletion covers</Link>.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="retention"
-                number="13"
-                title="Data Retention"
-              >
+              <PrivacySection id="security" number="14" title="Data Security">
                 <p>
-                  AkiGO retains personal information for as long as reasonably
-                  necessary for the purposes described in this Policy, including
-                  providing services, maintaining accounts, processing
-                  transactions, preventing fraud, supporting safety,
-                  investigating incidents, resolving disputes, enforcing
-                  agreements, and complying with legal, tax, accounting,
-                  insurance, and regulatory obligations.
+                  Safeguards may include authentication, access based on job responsibilities,
+                  encryption during transmission, restrictions on system changes, logging, monitoring,
+                  vendor reviews, incident response, backups and secure development practices.
+                  No method of sending or storing information is completely risk-free.
                 </p>
-
                 <p>
-                  Retention periods vary by category. Account, transaction,
-                  safety, driver, tax, payment, and legal records may need to be
-                  retained longer than ordinary usage or marketing information.
-                </p>
-
-                <p>
-                  AkiGO should adopt a written retention schedule before launch
-                  and securely delete or deidentify information when it is no
-                  longer reasonably needed, unless continued retention is
-                  required or permitted by law.
+                  Keep your devices, passwords and verification codes secure. If you suspect someone
+                  else has accessed your account, <Link href="/contact#contact-form">contact AkiGO support</Link>.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="security"
-                number="14"
-                title="Data Security"
-              >
+              <PrivacySection id="choices" number="15" title="Your Choices and Controls">
                 <p>
-                  AkiGO uses or intends to use administrative, technical, and
-                  organizational safeguards designed to protect personal
-                  information. These may include authentication, role-based
-                  access, encrypted transmission, restricted backend actions,
-                  logging, monitoring, vendor review, incident response,
-                  backups, and secure development practices.
+                  Reset the language or location saved in this browser. Each button clears one choice.
+                  Your ride draft, account and submitted requests stay the same.
                 </p>
-
+                <CookiePreferences />
                 <p>
-                  No method of transmission, storage, or security is completely
-                  risk-free. AkiGO cannot guarantee absolute security.
+                  Choose a new language or city in the <a href="#website-preferences">website footer</a>.
+                  To block cookies or clear other site data, use your <Link href="/cookies#browser-controls">browser settings</Link>.
                 </p>
-
-                <p>
-                  Users are responsible for protecting their passwords,
-                  verification codes, devices, and account access and for
-                  notifying AkiGO of suspected unauthorized activity.
-                </p>
-              </PrivacySection>
-
-              <PrivacySection
-                id="choices"
-                number="15"
-                title="Your Choices and Controls"
-              >
                 <PrivacyList>
-                  <PrivacyItem>
-                    Update certain profile and account information through the
-                    Platform where available.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Control device permissions for location, notifications,
-                    camera, microphone, photos, and contacts through device
-                    settings.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Manage certain promotional communications through
-                    unsubscribe links or preferences.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Manage cookies through browser settings and available
-                    consent controls.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Request account closure, subject to outstanding obligations,
-                    legal retention, safety, fraud, and transaction records.
-                  </PrivacyItem>
+                  <PrivacyItem><strong>Profile.</strong> Update available account details in the app. You can also <Link href={privacyForm}>request a correction</Link>.</PrivacyItem>
+                  <PrivacyItem><strong>Device permissions.</strong> Manage location, notifications, camera, microphone, photos and contacts in your device settings. Some features need permission to work.</PrivacyItem>
+                  <PrivacyItem><strong>Promotions.</strong> Use the unsubscribe link or communication settings provided with promotional messages.</PrivacyItem>
+                  <PrivacyItem><strong>Account deletion.</strong> Follow the <Link id="privacy-delete-path" href="/delete-account">account deletion instructions</Link> to start in the Rider app or request help without it. Outstanding obligations or required records may affect what we can delete.</PrivacyItem>
                 </PrivacyList>
-
-                <p>
-                  Disabling information or permissions required for a service
-                  may limit or prevent that service from functioning.
-                </p>
               </PrivacySection>
 
               <PrivacySection id="rights" number="16" title="Privacy Rights">
-                <p>
-                  Depending on where you live and subject to legal exceptions,
-                  you may have the right to request:
-                </p>
-
+                <p>Depending on where you live and which exceptions apply, you may be able to make the following requests.</p>
                 <PrivacyList>
-                  <PrivacyItem>
-                    Confirmation of whether AkiGO processes your personal
-                    information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Access to or a copy of certain personal information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Correction of inaccurate personal information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Deletion of certain personal information.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Portability of certain information in a usable format.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Information about categories of data, purposes, sources, and
-                    recipients.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Opt-out of covered sale, sharing, targeted advertising, or
-                    certain profiling.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Appeal a denied privacy request where applicable.
-                  </PrivacyItem>
-                  <PrivacyItem>
-                    Limit certain uses or disclosures of sensitive personal
-                    information where required.
-                  </PrivacyItem>
+                  <PrivacyItem>Find out whether we process your information and ask about the categories, sources, purposes and recipients.</PrivacyItem>
+                  <PrivacyItem>Access your information or receive a copy in a usable, portable format.</PrivacyItem>
+                  <PrivacyItem>Correct inaccurate details or ask us to delete personal information.</PrivacyItem>
+                  <PrivacyItem>Opt out of covered sales, sharing, targeted advertising or certain types of profiling.</PrivacyItem>
+                  <PrivacyItem>Limit certain uses or disclosures of sensitive personal information.</PrivacyItem>
+                  <PrivacyItem>Appeal a decision if we deny a request and an appeal is available.</PrivacyItem>
                 </PrivacyList>
-
                 <p>
-                  AkiGO may verify your identity and authority before processing
-                  a request. Authorized agents may submit requests where
-                  permitted, subject to verification. AkiGO will not unlawfully
-                  discriminate against you for exercising privacy rights.
+                  <Link href={privacyForm}>Submit a privacy request</Link> and describe what you want us to
+                  review. For an appeal, identify the earlier decision and explain why you want us to
+                  reconsider it. If you are an authorized agent, say that you are acting for someone else.
                 </p>
-
                 <p>
-                  To submit a request, contact{" "}
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Privacy%20Request`}
-                    className="font-semibold text-[#96ed08] hover:underline"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>{" "}
-                  or use the <Link href={privacyForm}>Contact page</Link>. A dedicated privacy-request form
-                  should be added before launch.
+                  We may need to verify your identity or an agent’s authority where permitted.
+                  AkiGO will not unlawfully discriminate against you for exercising privacy rights.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="sensitive-data"
-                number="17"
-                title="Sensitive Personal Information"
-              >
+              <PrivacySection id="sensitive-data" number="17" title="Sensitive Personal Information">
                 <p>
-                  Depending on your role and service, AkiGO may process
-                  information considered sensitive under applicable law,
-                  including precise geolocation, identity documents,
-                  driver-license information, financial information, account
-                  credentials, background-review information, safety reports,
-                  and accessibility or accommodation information.
+                  Precise location, identity documents, driver’s license details, financial data,
+                  login credentials, background checks, safety reports and accessibility or
+                  accommodation information may be sensitive under applicable law.
                 </p>
-
                 <p>
-                  AkiGO uses sensitive information only for purposes reasonably
-                  necessary to provide services, verify eligibility, process
-                  payments and payouts, protect users, prevent fraud, comply
-                  with law, support accommodations, and operate authorized
-                  features.
+                  We use sensitive information only as reasonably necessary to provide services,
+                  verify eligibility, process payments and payouts, protect users, prevent fraud,
+                  meet legal obligations, support accommodations and operate authorized features.
                 </p>
-
                 <p>
-                  AkiGO should obtain consent for sensitive-data processing when
-                  required and provide applicable withdrawal or limitation
-                  controls.
+                  Where consent is required, you can <Link href={privacyForm}>ask about withdrawing consent</Link>
+                  {" "}or limiting how we use or disclose your information. You can also turn off location
+                  access in your device settings.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="children"
-                number="18"
-                title="Children’s Privacy"
-              >
+              <PrivacySection id="children" number="18" title="Children’s Privacy">
                 <p>
-                  The Platform is not directed to children under thirteen, and
-                  AkiGO does not knowingly collect personal information directly
-                  from children under thirteen without legally required parental
-                  consent.
+                  AkiGO is not directed to children under thirteen. We do not knowingly collect
+                  personal information directly from children under thirteen without legally required
+                  parental consent.
                 </p>
-
                 <p>
-                  Adults may request transportation or other eligible services
-                  involving minors where permitted, but the responsible adult
-                  must provide appropriate supervision and comply with child
-                  safety, restraint, and account rules.
+                  Where a service allows an adult to arrange a ride or other service involving a minor,
+                  the adult is responsible for supervision and for following child safety, restraint
+                  and account rules.
                 </p>
-
                 <p>
-                  If AkiGO learns that it collected a child’s personal
-                  information in violation of applicable law, it will take
-                  reasonable steps to delete or otherwise address the
+                  If you think we received a child’s information in error, <Link href={privacyForm}>let us know</Link>.
+                  If we learn we collected a child’s information in violation of applicable law, we will
+                  take reasonable steps to delete it or otherwise address the issue.
+                </p>
+              </PrivacySection>
+
+              <PrivacySection id="third-party" number="19" title="Third-Party Services">
+                <p>Which providers receive information depends on the features you use. Here are examples from the website.</p>
+                <PrivacyList>
+                  <PrivacyItem><strong>Google Firebase App Hosting</strong> handles requests for the pages and files that make up this website.</PrivacyItem>
+                  <PrivacyItem><strong>Google Places</strong> may receive the address text you enter and a selected city and state to suggest matching places. <strong>Google Maps</strong> can display a route for a ride estimate.</PrivacyItem>
+                  <PrivacyItem><strong>Cloudflare Turnstile</strong> may check browser and device signals for automated requests when you look up an address or request a ride estimate.</PrivacyItem>
+                </PrivacyList>
+                <p>
+                  Other services may involve app stores, payment processors, banks, communications,
+                  analytics, identity and background checks, insurance, cloud services, merchants
+                  or business partners. Independent services may handle data under their own privacy
+                  policies. We do not control those practices.
+                </p>
+                <p>Learn more in the <Link href="/cookies#third-parties">Cookie Policy section on other providers</Link>.</p>
+              </PrivacySection>
+
+              <PrivacySection id="international" number="20" title="International Data Transfers">
+                <p>
+                  AkiGO is based in the United States. If your information moves from another country
+                  to the United States or elsewhere, different privacy laws may apply.
+                </p>
+                <p>
+                  If we offer services outside the United States, we will put any required transfer
+                  mechanisms, notices, contracts and safeguards in place before processing covered
                   information.
                 </p>
               </PrivacySection>
 
-              <PrivacySection
-                id="third-party"
-                number="19"
-                title="Third-Party Services"
-              >
+              <PrivacySection id="changes" number="21" title="Changes to This Policy">
                 <p>
-                  The Platform may integrate with third-party services,
-                  including app stores, maps, navigation, payment processors,
-                  banks, communications providers, analytics providers,
-                  background-screening providers, identity-verification
-                  services, insurers, cloud platforms, merchants, and business
-                  partners.
+                  We may revise this policy when our services, technology, data practices, providers,
+                  legal obligations or operations change. The “Last updated” date at the top shows
+                  when we last revised it.
                 </p>
-
                 <p>
-                  Third parties may process information under their own privacy
-                  policies. AkiGO is not responsible for privacy practices of
-                  services it does not control. Review third-party policies
-                  before using those services.
-                </p>
-              </PrivacySection>
-
-              <PrivacySection
-                id="international"
-                number="20"
-                title="International Data Transfers"
-              >
-                <p>
-                  AkiGO is based in the United States. If information is
-                  transferred from another country to the United States or
-                  another jurisdiction, it may be subject to different privacy
-                  laws.
-                </p>
-
-                <p>
-                  If AkiGO offers services to individuals outside the United
-                  States, it will evaluate and implement legally required
-                  transfer mechanisms, notices, contracts, and safeguards before
-                  processing covered information.
-                </p>
-              </PrivacySection>
-
-              <PrivacySection
-                id="changes"
-                number="21"
-                title="Changes to This Policy"
-              >
-                <p>
-                  AkiGO may update this Privacy Policy to reflect changes in
-                  services, technologies, data practices, vendors, legal
-                  requirements, or operations. The updated Policy will display a
-                  revised “Last Updated” date.
-                </p>
-
-                <p>
-                  Where required, AkiGO will provide additional notice or obtain
-                  consent before materially changing how previously collected
-                  personal information is used.
+                  Where required, we will provide additional notice or obtain consent before making
+                  material changes to how we use information already collected.
                 </p>
               </PrivacySection>
 
               <PrivacySection id="contact" number="22" title="Contact Us">
                 <p>
-                  Questions, concerns, and privacy requests may be directed to:
+                  Use the <Link href={privacyForm} id="privacy-contact-path">privacy request form</Link>
+                  {" "}to contact AkiGO Technologies LLC. Choose “Privacy Request” if it is not already
+                  selected. Enter your name and email, then describe what you want us to review.
+                  Include a trip, delivery or account reference only if it helps identify the issue.
                 </p>
-
-                <div className="rounded-2xl border border-white/[0.09] bg-black/45 p-5">
-                  <p className="font-bold text-white">
-                    AkiGO Technologies LLC
-                  </p>
-                  <p className="mt-2">
-                    Privacy email:{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=AkiGO%20Privacy`}
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </p>
-                  <p className="mt-2">
-                    Contact page:{" "}
-                    <Link
-                      href={privacyForm} id="privacy-contact-path"
-                      className="font-semibold text-[#96ed08] hover:underline"
-                    >
-                      /contact
-                    </Link>
-                  </p>
-                </div>
-
                 <p>
-                  Before public launch, AkiGO should add its complete legal
-                  mailing address, privacy-request workflow, authorized-agent
-                  instructions, and any legally required toll-free number or
-                  state-specific disclosures.
+                  Review the consent statement and submit the form. We may need to verify your
+                  identity before acting on your request. Keep passwords, verification codes,
+                  identity documents, bank details and full payment card numbers out of your message.
                 </p>
               </PrivacySection>
               <div className="akp-end">
@@ -928,38 +572,38 @@ export default function PrivacyPage() {
 
         <section className="akp-principles" aria-labelledby="privacy-principles">
           <div className="site-container">
-            <p className="akp-overline">Privacy principles</p>
-            <h2 id="privacy-principles" className="font-display">Build privacy into the platform.</h2>
+            <p className="akp-overline">Privacy guide</p>
+            <h2 id="privacy-principles" className="font-display">Find answers about your data.</h2>
             <div className="akp-cards">
               {[
                 {
-                  photo: "collect",
-                  title: "Collect responsibly",
-                  text: "Collect information that supports real product, safety, legal, and operational needs.",
+                  photo: "collect", id: "information-collected",
+                  title: "What we collect",
+                  text: "See what you share when you request a ride, create an account or contact us.",
                 },
                 {
-                  photo: "access",
-                  title: "Protect access",
-                  text: "Use authentication, permissions, and protected backend workflows.",
+                  photo: "access", id: "security",
+                  title: "Account security",
+                  text: "Learn how to protect your account and where to report unexpected access.",
                 },
                 {
-                  photo: "explain",
-                  title: "Be transparent",
-                  text: "Explain data practices clearly and keep disclosures aligned with actual systems.",
+                  photo: "explain", id: "rights",
+                  title: "Your privacy rights",
+                  text: "Find out how to ask for a copy, correct a detail or appeal a decision.",
                 },
                 {
-                  photo: "retain",
-                  title: "Retain carefully",
-                  text: "Keep information only as long as reasonably necessary or legally required.",
+                  photo: "retain", id: "retention",
+                  title: "Data retention",
+                  text: "Check when a ride draft expires and why some records may stay on file.",
                 },
-              ].map(({ photo, title, text }) => (
-                <article className="akp-card" key={photo}>
+              ].map(({ photo, id, title, text }) => (
+                <a className="akp-card" key={photo} href={"#" + id}>
                   <img src={"/images/privacy/" + photo + ".webp"} loading="lazy" width="506" height="378" alt="" />
                   <div>
-                    <h3 className="font-display">{title}</h3>
+                    <h3 className="font-display">{title} <ArrowRight size={18} aria-hidden="true" /></h3>
                     <p>{text}</p>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
@@ -968,8 +612,8 @@ export default function PrivacyPage() {
         <section aria-labelledby="privacy-questions" className="site-container akp-request">
           <div>
             <p className="akp-overline">Privacy questions</p>
-            <h2 className="font-display" id="privacy-questions">Need information about your data?</h2>
-            <p>Contact AkiGO to ask a privacy question or begin a privacy request.</p>
+            <h2 className="font-display" id="privacy-questions">Have a question about your data?</h2>
+            <p>Ask for a copy, correct your details or request deletion through our contact form.</p>
           </div>
           <Link href={privacyForm} className="akp-button">
             Submit a privacy request <ArrowRight size={18} aria-hidden="true" />
