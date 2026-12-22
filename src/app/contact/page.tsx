@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { pressMaterials } from "@/lib/press-resources";
 import {
   AlertTriangle,
   ArrowRight,
@@ -152,12 +153,40 @@ export default function ContactPage() {
     }
   }, []);
 
+  const suggestedMaterial = useRef("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("inquiry") !== "media") return;
+
+    // Use the known title only. Never copy arbitrary query text into the form.
+    const resource = params.get("resource");
+    const reference = pressMaterials.find(({ id }) => id === resource)?.title ?? "";
+    suggestedMaterial.current = reference;
+    setForm((current) => ({ ...current, inquiryType: "Media or press", reference }));
+
+    if (window.location.hash === "#contact-form" && window.matchMedia("(max-width: 1023px)").matches) {
+      const frame = window.requestAnimationFrame(() => {
+        document.querySelector("#contact-form form")?.scrollIntoView({
+          behavior: "instant",
+          block: "start",
+        });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, []);
+
   function updateField<K extends keyof ContactFormState>(
     field: K,
     value: ContactFormState[K],
   ) {
+    // Drop only the untouched suggestion if the person chooses another team.
+    const suggestion = suggestedMaterial.current;
+    const leavingPress = field === "inquiryType" && value !== "Media or press";
+    if (field === "reference" || leavingPress) suggestedMaterial.current = "";
     setForm((current) => ({
       ...current,
+      ...(leavingPress && suggestion && current.reference === suggestion ? { reference: "" } : {}),
       [field]: value,
     }));
 
@@ -649,7 +678,7 @@ export default function ContactPage() {
                 </legend>
                 <label className="block min-w-0">
                   <span className="mb-2 block text-sm font-bold text-white/90">
-                    Trip, delivery, driver, or business reference
+                    {form.inquiryType === "Media or press" ? "Media topic or requested material" : "Trip, delivery, driver, or business reference"}
                   </span>
                   <input
                     type="text"
@@ -658,7 +687,7 @@ export default function ContactPage() {
                       updateField("reference", event.target.value)
                     }
                     maxLength={160}
-                    placeholder="Optional reference"
+                    placeholder={form.inquiryType === "Media or press" ? "Optional topic or material" : "Optional reference"}
                     className="block min-h-12 w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-2 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
@@ -676,7 +705,7 @@ export default function ContactPage() {
                     onChange={(event) =>
                       updateField("message", event.target.value)
                     }
-                    placeholder="Describe your question, concern, or partnership request"
+                    placeholder={form.inquiryType === "Media or press" ? "Include your organization, topic, intended use, and deadline." : "Describe your question, concern, or partnership request"}
                     className="block min-h-32 resize-y w-full min-w-0 rounded-xl border border-white/25 bg-[#060706] px-3.5 py-3 text-base text-white outline-none placeholder:text-white/55 focus:border-[#96ed08] focus:ring-2 focus:ring-[#96ed08]/20"
                   />
                 </label>
