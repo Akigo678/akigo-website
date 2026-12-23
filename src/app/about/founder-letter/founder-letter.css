@@ -195,20 +195,70 @@ main:has(> .akfl) { overflow: clip; }
 .akfl-signoff span { color: var(--green); font-weight: 600; }
 
 .akfl-related { border-top: 1px solid var(--hairline); background: #050505; padding-block: clamp(52px, 6vw, 90px); }
-.akfl-links { margin-block: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.akfl-links a {
-  padding: clamp(19px, 1.8vw, 26px);
-  border: 1px solid var(--hairline);
-  border-radius: 20px;
-  background: #0d0e0d;
-  transition: background .2s, border-color .2s;
+.akfl-related h2 span { color: var(--green); }
+.akfl-links {
+  margin-block: 34px 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
-.akfl-links a:is(:hover,:focus-visible) { background: #11160c; border-color: #4e6729; }
-.akfl-links a div { display: flex; justify-content: space-between; color: var(--green); }
-.akfl-links a svg + svg { color: #a9aea3; transition: transform .2s, color .2s; }
-.akfl-links a:hover svg + svg { transform: translate(2px,-2px); color: var(--green); }
-.akfl-links h3 { font-weight: 700; margin-top: 28px; font-size: 1.35rem; letter-spacing: -.035em; }
-.akfl-links p { margin-top: 5px; color: #b0b3ae; font-size: 1rem; line-height: 1.47; text-wrap: pretty; }
+.akfl-links a {
+  overflow: hidden;
+  display: block;
+  border: 1px solid #30332e;
+  border-radius: 22px;
+  background: #101110;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.akfl-card-art { overflow: hidden; aspect-ratio: 3 / 2; background: #182017; }
+.akfl-card-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.akfl-card-caption { padding: 20px 19px 24px; }
+.akfl-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.akfl-card-heading svg {
+  color: var(--green);
+  flex: none;
+  transition: transform .22s ease;
+}
+.akfl-links h3 {
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.037em;
+}
+.akfl-links p { margin-top: 9px; color: #bfc2bb; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.akfl-links a:focus-visible { border-color: var(--green); background: #141b0e; }
+@media (hover: hover) and (pointer: fine) {
+  .akfl-links a:hover {
+    border-color: #8dcd32;
+    background: #141b0e;
+    transform: translateY(-4px);
+  }
+  .akfl-links a:hover img { transform: scale(1.035); }
+  .akfl-links a:hover svg { transform: translate(2px,-2px); }
+}
+@media (max-width: 1100px) {
+  .akfl-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .akfl-links h3 { font-size: 1.35rem; }
+}
+@media (min-width: 370px) and (max-width: 620px) {
+  .akfl-links { margin-block: 24px; gap: 14px 12px; }
+  .akfl-links a { border-radius: 16px; }
+  .akfl-card-caption { padding: 13px 12px 16px; }
+  .akfl-card-heading { align-items: flex-start; gap: 3px; }
+  .akfl-card-heading svg { width: 16px; height: 16px; margin-top: 2px; }
+  .akfl-links h3 { font-size: clamp(1.025rem, 3.85vw, 1.23rem); text-wrap: balance; }
+  .akfl-links p { font-size: .9rem; line-height: 1.37; margin-top: 6px; }
+}
+@media (max-width: 369px) {
+  .akfl-links { grid-template-columns: minmax(0, 1fr); margin-block: 22px; }
+  .akfl-card-caption { padding: 16px; }
+}
 .akfl-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
 
 @media (min-width: 1741px) {
@@ -228,9 +278,7 @@ main:has(> .akfl) { overflow: clip; }
   }
   .akfl-title { min-height: 455px; padding-block: 32px; }
 }
-@media (max-width: 1000px) {
-  .akfl-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+
 @media (max-width: 900px) {
   .akfl-paper { grid-template-columns: minmax(0, 1fr); max-width: 710px; padding-block: 40px 62px; row-gap: 42px; }
   .akfl-side { padding: 0 0 24px; border-bottom: 1px solid var(--hairline); position: relative; }
@@ -258,11 +306,6 @@ main:has(> .akfl) { overflow: clip; }
 @media (max-width: 560px) {
   .akfl-back { width: 44px; justify-content: center; padding: 0; left: 12px; top: 12px; }
   .akfl-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .akfl-links { grid-template-columns: 1fr; margin-block: 24px; gap: 12px; }
-  .akfl-links a { position: relative; padding: 18px 42px 18px 58px; }
-  .akfl-links h3 { margin: 0; font-size: 1.2rem; }
-  .akfl-links p { font-size: .93rem; }
-  .akfl-links a div { position: absolute; inset: 21px 15px auto 17px; }
   .akfl-actions { flex-direction: column; }
   .akfl-signoff p { font-size: 1.9rem; }
 }

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight,
-  BriefcaseBusiness, Newspaper, ShieldCheck, Users,
 } from "lucide-react";
 import { MarketingLayout, primaryButton, secondaryButton } from "@/components/marketing";
 import { LetterContents } from "./LetterContents";
@@ -30,10 +29,10 @@ const sections = [
 ];
 
 const related = [
-  { icon: Users, title: "Leadership", href: "/about", text: "Meet the people behind AkiGO." },
-  { icon: ShieldCheck, title: "Safety", href: "/safety", text: "See how we’re working to make trips safer." },
-  { icon: BriefcaseBusiness, title: "Careers", href: "/careers", text: "Find a role on our team." },
-  { icon: Newspaper, title: "News and Updates", href: "/newsroom", text: "Follow our progress as we prepare to launch." },
+  { image: "leadership", title: "Leadership", href: "/about", text: "Meet the people behind AkiGO." },
+  { image: "safety", title: "Safety", href: "/safety", text: "See how we’re working to make trips safer." },
+  { image: "careers", title: "Careers", href: "/careers", text: "Find a role on our team." },
+  { image: "news", title: "News and Updates", href: "/newsroom", text: "Follow our progress as we prepare to launch." },
 ];
 
 export default function FounderLetterPage() {
@@ -129,13 +128,23 @@ export default function FounderLetterPage() {
 
         <section className="akfl-related" aria-labelledby="akfl-more">
           <div className="site-container">
-            <h2 id="akfl-more">Explore AkiGO</h2>
+            <h2 id="akfl-more">Explore Aki<span>GO</span></h2>
             <div className="akfl-links">
-              {related.map(({ icon: Icon, title, text, href }) => (
+              {related.map(({ image, title, text, href }) => (
                 <Link key={title} href={href}>
-                  <div><Icon size={24} aria-hidden /><ArrowUpRight size={20} aria-hidden /></div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <div className="akfl-card-art">
+                    <Image
+                      src={`/images/founder/explore/${image}.webp`}
+                      width={762} height={508} unoptimized alt=""
+                    />
+                  </div>
+                  <div className="akfl-card-caption">
+                    <div className="akfl-card-heading">
+                      <h3>{title}</h3>
+                      <ArrowUpRight size={21} aria-hidden />
+                    </div>
+                    <p>{text}</p>
+                  </div>
                 </Link>
               ))}
             </div>
