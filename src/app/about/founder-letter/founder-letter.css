@@ -1,0 +1,299 @@
+/* The site's overflow-hidden main would be the nearest scrolling ancestor. */
+main:has(> .akfl) { overflow: clip; }
+
+.akfl {
+  --green: #96ed08;
+  --hairline: #292b29;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+  background: #080908;
+  padding-top: 88px;
+  color: #f7f8f5;
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+}
+.akfl :is(a, button):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+.akfl :is(a, button, [tabindex="-1"]) { scroll-margin-block-start: 118px; }
+.akfl [tabindex="-1"]:focus { outline: none; }
+.akfl-hero { background: #050505; border-bottom: 1px solid var(--hairline); }
+.akfl-scene {
+  isolation: isolate;
+  max-width: 1740px;
+  margin: 0 auto;
+  position: relative;
+}
+.akfl-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 73%;
+  z-index: -1;
+}
+.akfl-art img { object-fit: cover; object-position: 100% 26%; }
+.akfl-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #050505 0%, rgba(5,5,5,.92) 10%, rgba(5,5,5,.64) 23%, transparent 47%),
+    linear-gradient(0deg, #050505 0%, rgba(5,5,5,.25) 15%, transparent 35%);
+}
+.akfl-title {
+  min-height: clamp(515px, 40vw, 696px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: clamp(44px, 4.5vw, 86px);
+}
+.akfl-back, .akfl-read, .akfl-signoff a, .akfl-side button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #b8bab6;
+  transition: color .18s;
+}
+.akfl-back:hover, .akfl-read:hover, .akfl-signoff a:hover, .akfl-side button:hover { color: var(--green); }
+.akfl-back svg, .akfl-signoff svg { color: var(--green); }
+.akfl h1 {
+  margin-block: clamp(26px, 2.7vw, 45px);
+  font-size: clamp(3.25rem, 6.5vw, 6.5rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+  font-weight: 700;
+}
+.akfl h1 em {
+  font: italic 1.07em/.91 var(--serif);
+  color: var(--green);
+  letter-spacing: -.055em;
+}
+.akfl-author p {
+  font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.akfl-author div { margin-top: 2px; color: #b9bbb8; font-size: 1rem; }
+.akfl-author span { margin-inline: 6px; color: var(--green); }
+.akfl-read { margin-top: clamp(32px, 3.7vw, 60px); color: #fff; gap: 13px; font-size: 1rem; }
+.akfl-read span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #050505;
+  transition: transform .2s;
+}
+.akfl-read:hover span { transform: translateY(3px); }
+
+.akfl-paper {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 720px);
+  column-gap: clamp(60px, 9vw, 145px);
+  align-items: start;
+  padding-block: clamp(60px, 6vw, 105px);
+}
+.akfl #letter { scroll-margin-top: 88px; }
+.akfl-side { padding-top: 7px; }
+.akfl-side nav p {
+  color: var(--green);
+  font: 700 .745rem/1.55 var(--sans);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.akfl-side ol { margin-block: 19px; }
+.akfl-side nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0 13px 20px;
+  font-size: .96rem;
+  line-height: 1.4;
+  font-weight: 600;
+  border-left: 2px solid var(--hairline);
+  color: #c0c3bd;
+  transition: border-color .18s, color .18s;
+}
+.akfl-side nav span {
+  color: #969b91;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.akfl-side nav a:hover { color: #fff; }
+.akfl-side nav a[aria-current] {
+  color: #fff;
+  border-color: var(--green);
+}
+.akfl-side nav a:is([aria-current], :hover) span { color: var(--green); }
+.akfl-side button { cursor: pointer; font-size: .875rem; font-weight: 500; }
+@media (scripting: none) { .akfl-side button { display: none; } }
+@media (min-width: 901px) and (min-height: 468px) {
+  .akfl-side { position: sticky; top: 118px; }
+}
+.akfl-copy {
+  color: #c8cbc6;
+  font-size: clamp(1.125rem, 1.39vw, 1.25rem);
+  line-height: 1.73;
+  letter-spacing: -.011em;
+}
+.akfl-copy p { text-wrap: pretty; }
+.akfl-copy p + p, .akfl-copy h2 + p { margin-top: 1.15em; }
+.akfl-copy .akfl-greeting {
+  font-size: clamp(1.5rem, 2.15vw, 2rem);
+  line-height: 1.27;
+  letter-spacing: -.033em;
+  font-weight: 700;
+  color: #fff;
+  text-wrap: balance;
+}
+.akfl-copy .akfl-standout {
+  margin-top: .84em;
+  font: italic clamp(1.9rem, 2.65vw, 2.625rem)/1.2 var(--serif);
+  color: var(--green);
+  letter-spacing: -.034em;
+  text-wrap: balance;
+}
+.akfl-copy section { padding-top: clamp(44px, 4vw, 70px); }
+.akfl-copy section + section {
+  margin-top: clamp(44px, 4vw, 70px);
+  border-top: 1px solid var(--hairline);
+}
+.akfl h2 {
+  font-weight: 700;
+  font-size: clamp(2rem, 3vw, 2.875rem);
+  line-height: 1.12;
+  letter-spacing: -.05em;
+  color: #fff;
+  text-wrap: balance;
+}
+.akfl-closing { color: #fff; font-weight: 700; }
+.akfl-signoff {
+  margin-top: 2.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #afb3ad;
+  break-inside: avoid;
+}
+.akfl-signoff p {
+  color: #fff;
+  margin-bottom: .45rem;
+  font: italic 2.2rem/1.1 var(--serif);
+  letter-spacing: -.045em;
+}
+.akfl-signoff span { color: var(--green); font-weight: 600; }
+
+.akfl-related { border-top: 1px solid var(--hairline); background: #050505; padding-block: clamp(52px, 6vw, 90px); }
+.akfl-links { margin-block: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.akfl-links a {
+  padding: clamp(19px, 1.8vw, 26px);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: #0d0e0d;
+  transition: background .2s, border-color .2s;
+}
+.akfl-links a:is(:hover,:focus-visible) { background: #11160c; border-color: #4e6729; }
+.akfl-links a div { display: flex; justify-content: space-between; color: var(--green); }
+.akfl-links a svg + svg { color: #a9aea3; transition: transform .2s, color .2s; }
+.akfl-links a:hover svg + svg { transform: translate(2px,-2px); color: var(--green); }
+.akfl-links h3 { font-weight: 700; margin-top: 28px; font-size: 1.35rem; letter-spacing: -.035em; }
+.akfl-links p { margin-top: 5px; color: #b0b3ae; font-size: 1rem; line-height: 1.47; text-wrap: pretty; }
+.akfl-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
+
+@media (min-width: 1741px) {
+  .akfl-art { mask-image: linear-gradient(to left, transparent, black 11%); }
+}
+@media (max-width: 1279px) {
+  .akfl .site-container { width: calc(100% - 9vw); }
+  .akfl-paper { column-gap: 6.5vw; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .akfl-art { width: 86%; }
+  .akfl-scene { overflow: clip; }
+  .akfl-art::after {
+    background:
+      linear-gradient(90deg, #050505 0%, rgba(5,5,5,.83) 20%, transparent 43%),
+      linear-gradient(0deg, #050505 0%, transparent 34%);
+  }
+  .akfl-title { min-height: 455px; padding-block: 32px; }
+}
+@media (max-width: 1000px) {
+  .akfl-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .akfl-paper { grid-template-columns: minmax(0, 1fr); max-width: 710px; padding-block: 40px 62px; row-gap: 42px; }
+  .akfl-side { padding: 0 0 24px; border-bottom: 1px solid var(--hairline); position: relative; }
+  .akfl-side ol { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 16px 0 0; gap: 0 8px; }
+  .akfl-side nav a { border: 0; padding: 13px 0; gap: 8px; }
+  .akfl-side button { position: absolute; top: -13px; right: 0; }
+}
+@media (max-width: 700px) {
+  .akfl .site-container { width: calc(100% - 2.75rem); }
+  .akfl-scene { overflow: hidden; }
+  .akfl-art { position: relative; width: 100%; height: min(78vw, 450px); }
+  .akfl-art img { object-position: 96% 25%; }
+  .akfl-art::after { background: linear-gradient(0deg, #050505 0%, rgba(5,5,5,.88) 13%, transparent 42%); }
+  .akfl-title { padding-block: 0 35px; margin-top: max(-10vw, -60px); min-height: 0; }
+  .akfl-back { background: #080908cf; border-radius: 30px; padding-inline: 13px; color: #fff; font-size: .79rem; position: absolute; top: 16px; left: 16px; }
+  .akfl h1 { font-size: clamp(2.95rem, 12.25vw, 4.8rem); margin-block: 0 22px; }
+  .akfl-read { margin-top: 24px; font-size: .94rem; gap: 11px; }
+  .akfl-read span { height: 36px; width: 36px; }
+  .akfl-author div { font-size: .93rem; }
+  .akfl-side ol { display: block; }
+  .akfl-side nav a { gap: 14px; }
+  .akfl-copy { font-size: 1.085rem; line-height: 1.66; }
+  .akfl h2 { font-size: clamp(1.875rem, 7.5vw, 2.25rem); }
+}
+@media (max-width: 560px) {
+  .akfl-back { width: 44px; justify-content: center; padding: 0; left: 12px; top: 12px; }
+  .akfl-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .akfl-links { grid-template-columns: 1fr; margin-block: 24px; gap: 12px; }
+  .akfl-links a { position: relative; padding: 18px 42px 18px 58px; }
+  .akfl-links h3 { margin: 0; font-size: 1.2rem; }
+  .akfl-links p { font-size: .93rem; }
+  .akfl-links a div { position: absolute; inset: 21px 15px auto 17px; }
+  .akfl-actions { flex-direction: column; }
+  .akfl-signoff p { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.akfl) { scroll-behavior: auto; }
+  .akfl * { transition: none !important; transform: none !important; }
+}
+@media print {
+  @page founder-sheet { margin: 14mm 16mm; }
+  html:has(.akfl) { page: founder-sheet; }
+  html:has(.akfl), body:has(.akfl), main:has(> .akfl), .akfl, .akfl * {
+    color: black !important;
+    background: white !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  main:has(> .akfl) > :is(header, footer), .akfl .akfl-art, .akfl .akfl-back, .akfl .akfl-read,
+  .akfl .akfl-related, .akfl .akfl-side, .akfl .akfl-signoff a { display: none; }
+  .akfl, .akfl .akfl-title, .akfl .akfl-paper { display: block; width: 100%; max-width: none; padding: 0; margin: 0; }
+  .akfl .akfl-hero { border: 0; }
+  .akfl h1 { font-size: 24pt; margin: 0 0 5pt; }
+  .akfl h1 br { display: none; }
+
+  .akfl .akfl-author p { display: inline; font-size: 10pt; margin-right: 6pt; }
+  .akfl .akfl-author div { font-size: 10pt; display: inline; }
+  .akfl .akfl-author { margin: 0 0 13pt; }
+  .akfl .akfl-copy { font-size: 11pt; line-height: 1.37; }
+  .akfl .akfl-copy p { margin: 0 0 8pt; }
+  .akfl .akfl-greeting { font-size: 12pt; }
+  .akfl .akfl-copy section { margin: 0; padding: 4pt 0 0; border: 0; }
+  .akfl .akfl-copy h2 { font-size: 15pt; margin: 0 0 6pt; break-after: avoid; }
+  .akfl .akfl-standout, .akfl .akfl-signoff p { font-size: 15pt; }
+  .akfl .akfl-signoff { margin-top: 10pt; font-size: 10pt; }
+}
