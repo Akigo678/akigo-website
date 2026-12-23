@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Building2, CarFront,
-  ChevronDown, Cookie, CreditCard, FileText, Link2, List, LockKeyhole,
-  PackageCheck, Printer, RotateCcw, Search, ShieldCheck, UserRound,
-  UserRoundMinus, X,
+  ChevronDown, CreditCard, FileText, Link2, List,
+  PackageCheck, Printer, RotateCcw, Search, UserRound,
+  X,
 } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing";
 import TermsReader from "./TermsReader";
@@ -1126,28 +1126,32 @@ export default function TermsPage() {
             <h2 id="terms-resources">Your account and privacy</h2>
             <div className="akt-cards">
               {[
-                { icon: ShieldCheck, label: "Community Guidelines", href: "/community-guidelines",
+                { image: "community", label: "Community Guidelines", href: "/community-guidelines",
                   detail: "See what’s expected during rides, deliveries and pickups." },
-                { icon: LockKeyhole, label: "Privacy Policy", href: "/privacy",
+                { image: "privacy", label: "Privacy Policy", href: "/privacy",
                   detail: "Learn how AkiGO uses your information and how to ask about it." },
-                { icon: Cookie, label: "Cookie choices", href: "/cookies#manage",
+                { image: "cookies", label: "Cookie choices", href: "/cookies#manage",
                   detail: "Review your options for data saved in your browser." },
-                { icon: UserRoundMinus, label: "Account deletion", href: "/delete-account",
+                { image: "account", label: "Account deletion", href: "/delete-account",
                   detail: "Find the steps to request deletion with or without the Rider app." },
-              ].map(({ icon: Icon, label, href, detail }) => (
+              ].map(({ image, label, href, detail }) => (
                 <Link className="akt-card" key={href} href={href}>
-                  <div>
-                    <div className="akt-symbol">
-                      <Icon aria-hidden="true" size={24} />
-                      <ArrowUpRight aria-hidden="true" size={20} />
-                    </div>
-                    <h3>{label}</h3>
-                    <p>{detail}</p>
-                  </div>
+                  <span className="akt-art">
+                    {/* The illustration is decorative. The link already names the resource. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={"/images/terms/resources/" + image + ".webp"}
+                      width="762" height="508" alt="" loading="lazy" decoding="async"
+                    />
+                  </span>
+                  <h3>{label}<ArrowUpRight aria-hidden="true" size={20} /></h3>
+                  <p>{detail}</p>
                 </Link>
               ))}
             </div>
             <div className="akt-request">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="akt-agent" src="/images/terms/resources/support.webp" width="360" height="360" alt="" loading="lazy" decoding="async" />
               <div>
                 <p className="akt-overline">General support</p>
                 <h2>Have a question about these Terms?</h2>
