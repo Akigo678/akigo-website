@@ -1,0 +1,99 @@
+.ak-about { position: relative; min-width: 0; }
+.ak-about > summary {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 999px;
+  padding: .75rem 1rem;
+  min-height: 44px;
+  transition: color .16s, background-color .16s;
+}
+.ak-about > summary::-webkit-details-marker { display: none; }
+.ak-about > summary svg { flex-shrink: 0; transition: transform .18s; }
+.ak-about[open] > summary, .ak-about > summary:hover {
+  color: white;
+  background: rgb(255 255 255 / 7%);
+}
+.ak-about[open] > summary svg { transform: rotate(180deg); color: #96ed08; }
+.ak-about > summary:focus-visible, .ak-about-links a:focus-visible {
+  outline: 2px solid #96ed08;
+  outline-offset: 1px;
+}
+.ak-about-wide .ak-about-drop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 15rem;
+  padding-top: .75rem;
+  z-index: 2;
+}
+.ak-about-links {
+  padding: .5rem;
+  color: rgb(255 255 255 / 84%);
+  background: #0b0e09;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 42%);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+.ak-about-wide .ak-about-links, nav.ak-about-scroll {
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: .6rem;
+  scrollbar-width: thin;
+}
+.ak-about-links a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .75rem 1rem;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+  transition: background-color .15s, color .15s;
+}
+.ak-about-links a[aria-current="page"] { color: #96ed08; }
+.ak-about-links a:hover, .ak-about-links a:focus-visible {
+  background: rgb(255 255 255 / 10%);
+  color: white;
+}
+.ak-about-links a:last-child {
+  justify-content: space-between;
+  margin-top: .25rem;
+  background: rgb(150 237 8 / 10%);
+  color: #96ed08;
+  font-weight: 700;
+}
+.ak-about-links a:last-child:is(:hover, :focus-visible) { background: rgb(150 237 8 / 20%); }
+.ak-about-mobile > summary {
+  justify-content: space-between;
+  padding-block: .875rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 70%);
+}
+.ak-about-mobile:not([open]) > summary svg { color: rgb(255 255 255 / 45%); }
+.ak-about-mobile .ak-about-links {
+  margin-block: .25rem .5rem;
+  box-shadow: none;
+  border-color: rgb(255 255 255 / 10%);
+}
+@media (min-width: 80rem) {
+  .ak-about-wide > summary { padding-inline: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-about > summary, .ak-about > summary svg, .ak-about-links a { transition: none; }
+}
+
+/* Leave room for the menu button when people increase text spacing. */
+@media screen and (max-width: 359px) {
+  header > .site-container:has(.ak-about-mobile),
+  header > .site-container > div:has(.ak-about-mobile) { gap: .5rem; }
+  header > .site-container > div:has(.ak-about-mobile) > a[data-akigo-get-ride] { padding-inline: 1rem; }
+}

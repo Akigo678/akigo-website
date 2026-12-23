@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 
 import { primaryNavigation } from "@/data/navigation";
+import { AboutMenu } from "./AboutMenu";
 import { primaryButton } from "./buttons";
 
 
@@ -22,6 +23,7 @@ export function SiteHeader() {
           className="hidden items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-sm font-semibold text-white/70 xl:flex xl:gap-3"
         >
           {primaryNavigation.map((item) => (
+            item.label === "About" ? <AboutMenu key={item.label} /> :
             item.label === "Ride" ? (
               <div key={item.label} className="group/ride relative">
                 <Link href={item.href} className="inline-flex items-center gap-1 rounded-full px-4 py-3 transition-all duration-300 hover:bg-white/[0.07] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#96ed08] xl:px-5">
@@ -65,9 +67,10 @@ export function SiteHeader() {
 
             <nav
               aria-label="Mobile navigation"
-              className="absolute right-0 top-14 w-[min(19rem,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b]/98 p-3 shadow-2xl backdrop-blur-2xl"
+              className="absolute right-0 top-14 w-[min(19rem,calc(100vw-2rem))] ak-about-scroll rounded-3xl border border-white/10 bg-[#0b0b0b]/98 p-3 shadow-2xl backdrop-blur-2xl"
             >
               {primaryNavigation.map((item) => (
+                item.label === "About" ? <AboutMenu key={item.label} mobile /> :
                 <Link
                   key={item.label}
                   href={item.href}
