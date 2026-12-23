@@ -32,15 +32,22 @@ svg{display:block;flex:none}
 .filter svg{height:18px;width:18px}
 .filter.active{background:var(--lime);border-color:var(--lime);color:#0a1103}
 .ride-track{
-  --gap:20px;--n:3;
+  --gap:20px;--n:1;
+  /* Break only the scrolling list out of the centered site container. */
+  width:var(--track-width,100%);
+  margin-inline:calc((100% - var(--track-width,100%)) / 2);
   display:grid;grid-auto-flow:column;
   grid-auto-columns:calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
   gap:var(--gap);
   list-style:none;
   overflow:auto hidden;
   scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
-  scrollbar-width:none;border-radius:22px;
+  scrollbar-width:none;
 }
+.ride-track:focus-visible{outline-offset:-2px}
+.ride-track.is-dragging{scroll-snap-type:none}
+.ride-track.is-dragging,.ride-track.is-dragging a{cursor:grabbing}
+.ride-track a{user-select:none;-webkit-user-drag:none}
 .ride-track::-webkit-scrollbar{display:none}
 .ride-showcase-card{
   display:flex;min-width:0;position:relative;isolation:isolate;
@@ -94,9 +101,8 @@ svg{display:block;flex:none}
   .ride-showcase-card:hover::after{border-color:var(--lime)}
   .ride-open:hover .rider-open-label svg{transform:translate(2px,-2px)}
 }
-@media(min-width:965px){.ride-track.pair{--n:2}}
 @media(max-width:964px){
-  .ride-track{--gap:16px;--n:2}
+  .ride-track{--gap:16px}
   .ride-filters{gap:8px}
   .filter{padding-inline:14px}
 }
@@ -108,7 +114,7 @@ svg{display:block;flex:none}
   .ride-showcase-head{display:contents}
   .ride-showcase{display:flex;flex-direction:column;padding-bottom:36px}
   .ride-showcase-head h2{font-size:clamp(30px,8.9vw,46px)}
-  .ride-track{--n:1;--gap:13px;grid-auto-columns:100%;border-radius:19px}
+  .ride-track{--gap:13px}
 
   .ride-showcase-card{border-radius:19px}
   .all-rides{order:4;justify-content:center;align-self:center;margin-top:16px;font-size:14px}

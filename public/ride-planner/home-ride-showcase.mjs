@@ -20,7 +20,7 @@ const RIDES=Object.freeze([
 ]);
 
 const assetRoot="/images/home-ride-types/";
-const styleUrl=new URL("./home-ride-showcase.css?v=6",import.meta.url).href;
+const styleUrl=new URL("./home-ride-showcase.css?v=7",import.meta.url).href;
 const tag="akigo-home-ride-showcase";
 
 const RIDER_APP_STORE="https://apps.apple.com/us/app/akigo/id6802560351";
@@ -206,10 +206,10 @@ class AkiGoHomeRideShowcase extends HTMLElement {
     const metrics=()=>{
       const step=track.children[1]?.getBoundingClientRect().left-track.children[0]?.getBoundingClientRect().left || track.clientWidth;
       const count=track.children.length;
-      const visible=Math.max(1,Math.min(count,Math.round((track.clientWidth+1)/step)||1));
+      const visible=Number(track.style.getPropertyValue('--n'))||1;
       const max=Math.max(0,track.scrollWidth-track.clientWidth);
       const end=track.scrollLeft>=max-2;
-      const start=end?count-visible:Math.max(0,Math.round(track.scrollLeft/step));
+      const start=end?count-visible:Math.min(count-visible,Math.max(0,Math.round(track.scrollLeft/step)));
       return {step,count,visible,max,start,end};
     };
     const update=()=>{
@@ -223,6 +223,17 @@ class AkiGoHomeRideShowcase extends HTMLElement {
       const progress=$('.rail i');
       progress.style.width=(100*visible/count)+'%';
       progress.style.transform='translateX('+(max>0?Math.min(1,Math.max(0,track.scrollLeft/max))*(count-visible)*100/visible:0)+'%)';
+    };
+    const sizeTrack=()=>{
+      // clientWidth excludes the vertical scrollbar. Keep short filters at a readable size.
+      const width=document.documentElement.clientWidth;
+      if(!width)return;
+      const count=track.children.length;
+      const visible=Math.min(count,Math.max(1,Math.round((width+20)/400)));
+      const span=visible<count?width:Math.min(width,visible*560+(visible-1)*20);
+      track.style.setProperty('--track-width',span+'px');
+      track.style.setProperty('--n',String(visible));
+      update();
     };
     const move=(dir)=>{
       const {step,start,max,visible}=metrics();
@@ -239,11 +250,46 @@ class AkiGoHomeRideShowcase extends HTMLElement {
         button.setAttribute('aria-pressed',String(button===b));
       }
       this.fill(collections[index]);
+      sizeTrack();
       track.scrollLeft=0;
       update();
       announce.textContent=categories[index]+', '+collections[index].length+' options.';
     },{signal});
     track.addEventListener('scroll',update,{signal,passive:true});
+    // Leave touch and trackpad scrolling native. Mouse users can also drag the cards.
+    let drag=null,swallowClick=false;
+    track.addEventListener('pointerdown',e=>{
+      swallowClick=false;
+      if(e.pointerType!=='mouse'||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||footer.hidden)return;
+      drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft};
+    },{signal});
+    track.addEventListener('dragstart',e=>e.preventDefault(),{signal});
+    track.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id||!(e.buttons&1))return;
+      const delta=drag.x-e.clientX;
+      if(!swallowClick){
+        if(Math.abs(delta)<6)return;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('is-dragging');
+        swallowClick=true;
+      }
+      track.scrollLeft=drag.left+delta;
+    },{signal});
+    const finishDrag=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const {left}=drag;
+      drag=null;
+      if(!swallowClick)return;
+      const {step,max}=metrics();
+      const delta=track.scrollLeft-left;
+      const jump=Math.sign(delta)*Math.floor(Math.abs(delta)/step+.8);
+      const target=(Math.round(left/step)+jump)*step;
+      track.classList.remove('is-dragging');
+      track.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?'instant':'smooth'});
+    };
+    for(const name of ['pointerup','pointercancel','lostpointercapture']){
+      window.addEventListener(name,finishDrag,{signal});
+    }
     track.addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey)return;
       if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
@@ -258,6 +304,7 @@ class AkiGoHomeRideShowcase extends HTMLElement {
       track.scrollTo({left:items.indexOf(target)*step,behavior:reduced.matches?'instant':'smooth'});
     },{signal});
     track.addEventListener('click',event=>{
+      if(swallowClick&&event.detail){event.preventDefault();return;}
       const link=event.target?.closest?.('.ride-open');
       if(!link || event.defaultPrevented || event.button!==0 ||event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !isAppleMobile(navigator))return;
       event.preventDefault();
@@ -265,12 +312,13 @@ class AkiGoHomeRideShowcase extends HTMLElement {
       this.cancelRiderLaunch=openRiderApp(window,document,navigator);
     },{signal});
     if(typeof ResizeObserver==='function'){
-      this.observer=new ResizeObserver(update);
-      this.observer.observe(track);
+      this.observer=new ResizeObserver(sizeTrack);
+      this.observer.observe(document.documentElement);
+      this.observer.observe(this);
     }
-    window.addEventListener('resize',update,{signal});
-    root.querySelector('link')?.addEventListener('load',update,{signal,once:true});
-    update();
+    window.addEventListener('resize',sizeTrack,{signal});
+    root.querySelector('link')?.addEventListener('load',sizeTrack,{signal,once:true});
+    sizeTrack();
   }
   disconnectedCallback(){
     this.events?.abort();
@@ -281,7 +329,6 @@ class AkiGoHomeRideShowcase extends HTMLElement {
   }
   fill(indices){
     const track=this.shadowRoot.querySelector('.ride-track');
-    track.classList.toggle('pair',indices.length===2);
     track.setAttribute('aria-label',indices.length+' AkiGO options');
     const fragment=document.createDocumentFragment();
     indices.forEach((index,i)=>{
