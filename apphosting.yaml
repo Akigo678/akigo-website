@@ -1,1 +1,1 @@
-env: []
+env: [{"variable": "INVESTOR_CLOUD_ENABLED", "value": "true", "availability": ["RUNTIME"]}]
