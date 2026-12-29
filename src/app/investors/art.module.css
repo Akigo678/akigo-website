@@ -345,7 +345,16 @@
 }
 .invite .button { flex-shrink: 0; }
 .invite p:last-child { margin-top: 14px; color: #d6e1d7; }
-.legal { padding: 36px 0; font-size: .85rem; color: #556157; max-width: 110ch; text-wrap: pretty; }
+.legal {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-block: 24px;
+  color: #56625b;
+  font-size: .75rem;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
 .roadmap li { display: flex; gap: 22px; padding: clamp(24px, 2.4vw, 38px); }
 .roadmap li > span { font-size: 1.72rem; line-height: 1; font-weight: 800; letter-spacing: -.06em; color: #467202; flex-shrink: 0; }
 .catalog { display: grid; gap: 14px; }
@@ -452,7 +461,7 @@
   .nextLinks a { font-size: .85rem; justify-content: flex-start; gap: 5px; }
   .nextLinks a svg { flex-shrink: 0; }
   .invite .button { width: 100%; padding: 15px 10px; font-size: .92rem; }
-  .legal { padding-block: 28px; font-size: .81rem; }
+  .legal { padding-block: 20px; text-align: start; text-wrap: pretty; }
 }
 @media (max-width: 375px) {
   .hero .actions { gap: 10px; }

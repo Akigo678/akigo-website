@@ -126,10 +126,10 @@ export function Page({ topic, children }: { topic: Topic | "home"; children: Rea
             <Action href={contact} primary>Contact Investor Relations</Action>
           </section>
         )}
-        <p className={s.legal}>
+        <p className={s.legal} data-investor-notice={topic === "contact" ? "inquiry" : "company"}>
           {topic === "contact"
             ? "Submitting an inquiry does not constitute an investment commitment, securities offering or approval of investor access."
-            : "This page is provided for general informational purposes only. It does not constitute an offer or solicitation to purchase securities. Forward-looking statements and future plans are subject to risks, uncertainties and operational readiness."}
+            : "This website provides general information about AkiGO. It does not constitute an offer to sell securities or a solicitation to invest. Future plans and results may vary."}
         </p>
       </div>
     </div>
