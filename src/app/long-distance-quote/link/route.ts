@@ -631,7 +631,7 @@ nav{gap:8px}.hint{font-size:12px}.app{padding:9px 10px}
           <li><div>Go to <b>Rides → My Quotes → Link a website quote</b>. Paste your latest code and tap <b>Link request</b>.</div></li>
           <li><div>Once the fare is approved, select <b>Book ride</b> and complete checkout to confirm your trip.</div></li>
         </ol>
-        <a class="primary" href="akigo:///my-long-distance-quotes">Open AkiGO Rider <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a class="primary" href="https://apps.apple.com/us/app/akigo/id6802560351">Open AkiGO Rider <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <p class="hint">Need the app? <a href="/ride">Get AkiGO Rider</a></p>
       </div>
     </fieldset>
