@@ -1,13 +1,11 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
-import { Resend } from "resend";
 import { getAdminDb } from "@/lib/server/firebase-admin";
-import { LINK_HELP_URL, WEBSITE_QUOTE_CLAIMS, prepareWebsiteQuoteLink } from "@/lib/server/websiteQuoteLink";
+import { LINK_HELP_URL, WEBSITE_QUOTE_CLAIMS, prepareWebsiteQuoteLink, quoteMailbox, quoteMailEnabled, deliverQuoteMail } from "@/lib/server/websiteQuoteLink";
 
 export const runtime = "nodejs";
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const tripTypes = new Set(["one_way", "round_trip"]);
 const vehicleTypes = new Set(["Any suitable vehicle", "Basic", "Comfort", "XL", "XXL", "Executive", "Executive SUV"]);
 
@@ -26,7 +24,7 @@ export async function POST(request: NextRequest) {
     if (field(data.website, 200)) return NextResponse.json({ ok: true, message: "Thank you." });
 
     const name = field(data.name, 120);
-    const email = field(data.email, 254).toLowerCase();
+    const email = quoteMailbox(data.email);
     const phone = field(data.phone, 32);
     const pickup = field(data.pickup, 250);
     const destination = field(data.destination, 250);
@@ -41,7 +39,7 @@ export async function POST(request: NextRequest) {
     const date = new Date(`${departureDate}T12:00:00Z`);
 
     if (
-      name.length < 2 || !emailPattern.test(email) ||
+      name.length < 2 || !email ||
       pickup.length < 5 || destination.length < 5 || pickup.toLowerCase() === destination.toLowerCase() ||
       !/^\d{4}-\d{2}-\d{2}$/.test(departureDate) ||
       Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== departureDate ||
@@ -66,13 +64,13 @@ export async function POST(request: NextRequest) {
     const db = getAdminDb();
     const now = new Date();
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.CONTACT_FROM_EMAIL;
-    const admin = process.env.QUOTE_ADMIN_EMAIL ?? process.env.CONTACT_ADMIN_EMAIL;
+    const mailReady = quoteMailEnabled();
+    const admin = quoteMailbox(process.env.QUOTE_ADMIN_EMAIL ?? process.env.CONTACT_ADMIN_EMAIL);
     const referenceId = `AKG-QUOTE-${now.toISOString().slice(0, 10).replaceAll("-", "")}-${randomUUID().slice(0, 8).toUpperCase()}`;
     const ref = db.collection("websiteLongDistanceQuotes").doc();
     const notification = db.collection("adminNotifications").doc();
-    const link = process.env.AKIGO_WEBSITE_QUOTE_LINK_ENABLED === "1" && apiKey && from
+    const link = tripType === "one_way" && passengers <= 16 &&
+      process.env.AKIGO_WEBSITE_QUOTE_LINK_ENABLED === "1" && mailReady
       ? prepareWebsiteQuoteLink(ref.id, now.getTime()) : null;
 
     const limiters = [db.collection("websiteRateLimits").doc(`long_quote_${hash(ip)}_${hash(email)}`)];
@@ -109,41 +107,19 @@ export async function POST(request: NextRequest) {
     });
 
     let linkEmailAccepted = false;
-    if (apiKey && from) {
-      const resend = new Resend(apiKey);
-      const claimInstructions = link ? [
-        "", "Link to my AkiGO account", LINK_HELP_URL, "Quote link code:", link.code, "",
-        "Open AkiGO Rider. Sign in or create a Rider account and verify this same email address.",
-        "Go to Rides → My Quotes → Link a website quote, and paste the code.",
-        "This code expires in 24 hours. Keep it private. If it expires, contact AkiGO support with your quote reference, not the code.",
-      ].join("\n") : "";
-      const messages = [
-        resend.emails.send({
-          from, to: email,
-          subject: `AkiGO received your long-distance quote request — ${referenceId}`,
-          text: `Hello ${name},\n\nWe received your request for a long-distance ride quote.\nReference: ${referenceId}\nRoute: ${pickup} to ${destination}\nTravel date: ${departureDate}\n\nThis is not a confirmed booking or a fare offer. No payment has been taken and availability is not guaranteed. AkiGO may contact you after reviewing the details.\n${claimInstructions}\nAkiGO`,
-        }),
-      ];
-      if (admin) messages.push(resend.emails.send({
-        from, to: admin, replyTo: email,
-        subject: `[${referenceId}] Long-distance quote request`,
-        text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`,
-          `Pickup: ${pickup}`, `Destination: ${destination}`,
-          `Date/time (local): ${departureDate} ${departureTime}`,
-          `Return date/time: ${tripType === "round_trip" ? `${returnDate} ${returnTime}` : "Not applicable"}`,
-          `Trip: ${tripType}`, `Passengers: ${passengers}`,
-          `Vehicle: ${vehicleType}`, `Notes: ${notes}`].join("\n"),
-      }));
+    if (mailReady) {
+      const messages = [deliverQuoteMail("receipt", email, referenceId, link?.code ?? null)];
+      if (admin) messages.push(deliverQuoteMail("admin", admin, referenceId, null));
       const results = await Promise.allSettled(messages);
-      const receipt = results[0];
-      linkEmailAccepted = Boolean(link && receipt.status === "fulfilled" && !receipt.value.error);
-      if (results.some((result) => result.status === "rejected" || result.value.error)) {
+      linkEmailAccepted = Boolean(link && results[0]?.status === "fulfilled");
+      if (results.some(result => result.status === "rejected")) {
         console.error("LONG_DISTANCE_QUOTE_EMAIL_FAILED");
       }
     }
 
     return NextResponse.json({ ok: true, referenceId, message: linkEmailAccepted
       ? "Request received. Check your email for the code to link it in AkiGO Rider."
+      : link ? "Request received. Save your reference and request a code at " + LINK_HELP_URL
       : "Your quote request was received. AkiGO will review the details." });
   } catch (error) {
     if (error instanceof Error && error.message === "RATE_LIMITED") {
