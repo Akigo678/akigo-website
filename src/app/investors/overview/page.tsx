@@ -1,54 +1,32 @@
+import { Compass, Eye, Target } from "lucide-react";
+import { Action, Art, Detail, investorMetadata, Note } from "../InvestorArt";
+import s from "../art.module.css";
 
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { MarketingLayout } from "@/components/marketing";
-import styles from "../investors.module.css";
+export const metadata = investorMetadata("overview", "Company overview",
+  "Learn about AkiGO Technologies LLC, our focus on Orlando and the people we build transportation and delivery services for.", "orlando");
 
-export const metadata: Metadata = {
-  title: "Company overview",
-  alternates: { canonical: "https://akigo.org/investors/overview" },
-};
-
-const items = [["Our mission", "Make local transportation and delivery more accessible, connected and useful."], ["Our vision", "Build one trusted platform for riders, drivers, merchants and organizations."], ["Our approach", "Validate local operations, strengthen technology and expand responsibly."]];
-
-export default function InvestorDetailPage() {
+export default function Overview() {
   return (
-    <MarketingLayout>
-      <div className={styles.page}>
-        <section className={styles.detailHero}>
-          <div className={styles.inner}>
-            <Link href="/investors" className={styles.backLink}>
-              ← Investor Relations
-            </Link>
-            <span className={styles.kicker}>COMPANY OVERVIEW</span>
-            <h1>{"Building the future of local mobility."}</h1>
-            <p>{"AkiGO Technologies LLC is developing a connected transportation and delivery ecosystem with an initial focus on Orlando, Florida."}</p>
-          </div>
-        </section>
-        <section className={styles.section}>
-          <div className={styles.detailGrid}>
-            {items.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className={styles.cta}>
-          <h2>Connect with AkiGO.</h2>
-          <p>Request more information from our team.</p>
-          <Link href="/investors/contact" className={styles.blackButton}>
-            Contact Investor Relations <ArrowRight size={18}/>
-          </Link>
-        </section>
-        <div className={styles.disclaimer}>
-          General company information only. Not an offer or solicitation
-          to purchase securities. Future plans are subject to risks,
-          uncertainties and operational readiness.
+    <Detail topic="overview" label="Company overview" scene="orlando"
+      title={<>Local mobility, <em>connected.</em></>}
+      intro="AkiGO Technologies LLC is developing a platform for transportation and delivery. We’re starting with the daily needs of people and businesses in Orlando, Florida.">
+      <section className={s.section}>
+        <div className={s.sectionHead}><h2>What guides AkiGO</h2></div>
+        <div className={s.cards}>
+          <Note icon={Target} title="Our mission">Make local trips and deliveries easier to arrange, whether you need a ride or you’re sending an order.</Note>
+          <Note icon={Eye} title="Our vision">Build one platform that riders, drivers, merchants and organizations can rely on.</Note>
+          <Note icon={Compass} title="Our approach">Learn from local operations, improve the technology and expand only when we can support a new market.</Note>
         </div>
-      </div>
-    </MarketingLayout>
+      </section>
+      <section className={s.band}>
+        <div className={s.copy}>
+          <p className={s.eyebrow}>Our platform</p>
+          <h2>One trip, several moving parts.</h2>
+          <p>A rider needs a pickup. A driver needs a clear route. A restaurant needs an order delivered. We’re connecting those everyday tasks through booking, dispatch and payments.</p>
+          <Action href="/investors/business-model">Explore our business model</Action>
+        </div>
+        <Art scene="technology" />
+      </section>
+    </Detail>
   );
 }

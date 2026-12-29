@@ -1,54 +1,21 @@
+import { BriefcaseBusiness, Cpu, Users } from "lucide-react";
+import { Detail, investorMetadata, Note } from "../InvestorArt";
+import s from "../art.module.css";
 
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { MarketingLayout } from "@/components/marketing";
-import styles from "../investors.module.css";
+export const metadata = investorMetadata("leadership", "Leadership",
+  "Meet Sunday Akinnusi, founder of AkiGO, and explore our priorities for product development, technology and local partnerships.", "founder");
 
-export const metadata: Metadata = {
-  title: "Leadership",
-  alternates: { canonical: "https://akigo.org/investors/leadership" },
-};
-
-const items = [["Company leadership", "Product direction, business strategy and responsible company development."], ["Technology", "Platform development, reliability, security and operational infrastructure."], ["Business development", "Community relationships, driver engagement and business partnerships."]];
-
-export default function InvestorDetailPage() {
-  return (
-    <MarketingLayout>
-      <div className={styles.page}>
-        <section className={styles.detailHero}>
-          <div className={styles.inner}>
-            <Link href="/investors" className={styles.backLink}>
-              ← Investor Relations
-            </Link>
-            <span className={styles.kicker}>LEADERSHIP</span>
-            <h1>{"Leadership with a purpose."}</h1>
-            <p>{"AkiGO is founder-led and focused on building practical technology for transportation and local commerce."}</p>
-          </div>
-        </section>
-        <section className={styles.section}>
-          <div className={styles.detailGrid}>
-            {items.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className={styles.cta}>
-          <h2>Connect with AkiGO.</h2>
-          <p>Request more information from our team.</p>
-          <Link href="/investors/contact" className={styles.blackButton}>
-            Contact Investor Relations <ArrowRight size={18}/>
-          </Link>
-        </section>
-        <div className={styles.disclaimer}>
-          General company information only. Not an offer or solicitation
-          to purchase securities. Future plans are subject to risks,
-          uncertainties and operational readiness.
-        </div>
+export default function Leadership() {
+  return <Detail topic="leadership" label="Leadership" scene="founder"
+    title={<>Sunday <em>Akinnusi</em></>}
+    intro="Founder of AkiGO Technologies LLC. Sunday’s experience as a driver informs his work on technology for local transportation and delivery.">
+    <section className={s.section}>
+      <div className={s.sectionHead}><h2>Leadership priorities</h2></div>
+      <div className={s.cards}>
+        <Note icon={BriefcaseBusiness} title="Company direction">Set the product roadmap and business strategy around what riders, drivers and merchants need.</Note>
+        <Note icon={Cpu} title="Technology">Develop a reliable platform and strengthen security and the systems that support daily operations.</Note>
+        <Note icon={Users} title="Business development">Build community relationships, listen to drivers and develop partnerships with local businesses.</Note>
       </div>
-    </MarketingLayout>
-  );
+    </section>
+  </Detail>;
 }

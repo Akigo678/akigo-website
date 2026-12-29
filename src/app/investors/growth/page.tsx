@@ -1,54 +1,36 @@
+import { Action, Art, Detail, investorMetadata } from "../InvestorArt";
+import s from "../art.module.css";
 
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { MarketingLayout } from "@/components/marketing";
-import styles from "../investors.module.css";
+export const metadata = investorMetadata("growth", "Growth strategy",
+  "See how AkiGO plans to evaluate reliability, repeat use and operating readiness in Orlando before expanding.", "growth");
 
-export const metadata: Metadata = {
-  title: "Growth strategy",
-  alternates: { canonical: "https://akigo.org/investors/growth" },
-};
+const stages = [
+  ["Orlando foundation", "Build relationships with local drivers, riders and businesses. Identify where and when people need rides and deliveries."],
+  ["Market validation", "Review completed trips, service reliability, repeat use and revenue relative to costs for each trip."],
+  ["Florida expansion", "Assess additional markets in Florida once driver availability, customer support and safety operations can meet local needs."],
+  ["Long-term growth", "Extend the service network as resources, regulatory requirements and market conditions permit."],
+];
 
-const items = [["Orlando foundation", "Develop local driver supply, customer demand and business relationships."], ["Market validation", "Evaluate completed trips, service reliability, customer retention and unit economics."], ["Florida expansion", "Evaluate additional markets based on demonstrated operational readiness."], ["Long-term growth", "Expand the platform and service network as resources, compliance and market conditions permit."]];
-
-export default function InvestorDetailPage() {
-  return (
-    <MarketingLayout>
-      <div className={styles.page}>
-        <section className={styles.detailHero}>
-          <div className={styles.inner}>
-            <Link href="/investors" className={styles.backLink}>
-              ← Investor Relations
-            </Link>
-            <span className={styles.kicker}>GROWTH STRATEGY</span>
-            <h1>{"Built locally. Designed to scale."}</h1>
-            <p>{"Our growth strategy prioritizes operational readiness, customer retention and sustainable market expansion."}</p>
-          </div>
-        </section>
-        <section className={styles.section}>
-          <div className={styles.detailGrid}>
-            {items.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className={styles.cta}>
-          <h2>Connect with AkiGO.</h2>
-          <p>Request more information from our team.</p>
-          <Link href="/investors/contact" className={styles.blackButton}>
-            Contact Investor Relations <ArrowRight size={18}/>
-          </Link>
-        </section>
-        <div className={styles.disclaimer}>
-          General company information only. Not an offer or solicitation
-          to purchase securities. Future plans are subject to risks,
-          uncertainties and operational readiness.
-        </div>
+export default function Growth() {
+  return <Detail topic="growth" label="Growth strategy" scene="growth"
+    title={<>Start in Orlando. <em>Grow responsibly.</em></>}
+    intro="Our expansion plans depend on reliable service, returning customers and the ability to support each market.">
+    <section className={s.section}>
+      <div className={s.sectionHead}><h2>Our growth plan</h2></div>
+      <ol className={s.roadmap}>
+        {stages.map(([title, text], i) => (
+          <li key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
+    </section>
+    <section className={s.band}>
+      <div className={s.copy}>
+        <p className={s.eyebrow}>Local partnerships</p>
+        <h2>Learning from each market.</h2>
+        <p>A restaurant’s lunch rush and an employer’s shift change create different transportation needs. Working with local organizations helps us plan for both.</p>
+        <Action href="/launch-markets">Explore launch markets</Action>
       </div>
-    </MarketingLayout>
-  );
+      <Art scene="partners" />
+    </section>
+  </Detail>;
 }

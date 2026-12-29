@@ -1,54 +1,35 @@
-
-import type { Metadata } from "next";
+import { ArrowUpRight, ChartColumn, FileText, MessagesSquare, Presentation, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { MarketingLayout } from "@/components/marketing";
-import styles from "../investors.module.css";
+import { Action, contact, Detail, investorMetadata } from "../InvestorArt";
+import s from "../art.module.css";
 
-export const metadata: Metadata = {
-  title: "Investor resources",
-  alternates: { canonical: "https://akigo.org/investors/resources" },
-};
+export const metadata = investorMetadata("resources", "Investor resources",
+  "Read about AkiGO or request a presentation, financial information, operating updates or a conversation with our team.", "resources");
 
-const items = [["Company overview", "Request information about AkiGO and its business strategy."], ["Pitch deck", "Request access to approved investor presentation materials."], ["Financial information", "Request available financial information and planning assumptions."], ["Company performance", "Request verified operational and business development updates."], ["Leadership meeting", "Request a conversation with company leadership."]];
+const materials = [
+  { id: "company-overview", icon: FileText, title: "Company overview", text: "Read about AkiGO’s mission, initial market and approach to local mobility.", href: "/investors/overview" },
+  { id: "pitch-deck", icon: Presentation, title: "Pitch deck", text: "Request the latest approved company presentation and an overview of our strategy.", href: contact },
+  { id: "financial-information", icon: ChartColumn, title: "Financial information", text: "Ask for available financial information and the assumptions behind our plans.", href: contact },
+  { id: "company-performance", icon: TrendingUp, title: "Company performance", text: "Request verified updates on operations, service performance and business development.", href: contact },
+  { id: "leadership-meeting", icon: MessagesSquare, title: "Leadership meeting", text: "Tell us what you’d like to discuss and request a conversation with company leadership.", href: contact },
+];
 
-export default function InvestorDetailPage() {
-  return (
-    <MarketingLayout>
-      <div className={styles.page}>
-        <section className={styles.detailHero}>
-          <div className={styles.inner}>
-            <Link href="/investors" className={styles.backLink}>
-              ← Investor Relations
-            </Link>
-            <span className={styles.kicker}>INVESTOR RESOURCES</span>
-            <h1>{"Explore AkiGO in greater detail."}</h1>
-            <p>{"Contact our team to request current company information. Private materials are subject to review and availability."}</p>
-          </div>
-        </section>
-        <section className={styles.section}>
-          <div className={styles.detailGrid}>
-            {items.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className={styles.cta}>
-          <h2>Connect with AkiGO.</h2>
-          <p>Request more information from our team.</p>
-          <Link href="/investors/contact" className={styles.blackButton}>
-            Contact Investor Relations <ArrowRight size={18}/>
+export default function Resources() {
+  return <Detail topic="resources" label="Investor resources" scene="resources"
+    title={<>A closer look at <em>AkiGO.</em></>}
+    intro="Explore public information or contact our team for company materials. We review requests for private information individually, subject to availability and authorization.">
+    <section className={s.section}>
+      <div className={s.sectionHead}><h2>Information and requests</h2></div>
+      <div className={s.catalog}>
+        {materials.map(({id, icon: Icon, title, text, href}) => (
+          <Link href={href} id={id} key={id}>
+            <span className={s.icon}><Icon size={24} aria-hidden="true" /></span>
+            <div><h3>{title}</h3><p>{text}</p></div>
+            <span className={s.request}>{href === contact ? "Make a request" : "Read overview"}<ArrowUpRight size={18} aria-hidden="true" /></span>
           </Link>
-        </section>
-        <div className={styles.disclaimer}>
-          General company information only. Not an offer or solicitation
-          to purchase securities. Future plans are subject to risks,
-          uncertainties and operational readiness.
-        </div>
+        ))}
       </div>
-    </MarketingLayout>
-  );
+      <div className={s.actions}><Action href="/newsroom">Company news</Action><Action href="/press">Press resources</Action></div>
+    </section>
+  </Detail>;
 }

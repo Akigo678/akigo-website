@@ -1,78 +1,40 @@
-
-import type { Metadata } from "next";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { ShieldCheck, FileText, Users } from "lucide-react";
-import { MarketingLayout } from "@/components/marketing";
+import { Action, Art, investorMetadata, Page } from "../InvestorArt";
 import InvestorInquiryForm from "./InvestorInquiryForm";
-import styles from "../investors.module.css";
+import s from "../art.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact Investor Relations",
-  alternates: {
-    canonical: "https://akigo.org/investors/contact",
-  },
-};
+export const metadata = investorMetadata("contact", "Contact Investor Relations",
+  "Contact AkiGO Investor Relations with a company question, request for information or leadership meeting inquiry.", "contact");
 
-export default function InvestorContactPage() {
-  return (
-    <MarketingLayout>
-      <div className={styles.page}>
-        <section className={styles.detailHero}>
-          <div className={styles.inner}>
-            <Link href="/investors" className={styles.backLink}>
-              ← Investor Relations
-            </Link>
-            <span className={styles.kicker}>INVESTOR RELATIONS</span>
-            <h1>Connect with our team.</h1>
-            <p>
-              Learn more about AkiGO, our business strategy
-              and our approach to responsible growth.
-            </p>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.contactGrid}>
-            <aside>
-              <span className={styles.eyebrow}>GET IN TOUCH</span>
-              <h2>Investor inquiries.</h2>
-              <p className={styles.intro}>
-                Request information or a conversation with
-                AkiGO's leadership team.
-              </p>
-
-              {[
-                {icon: FileText, title: "Company information",
-                 text: "Learn about our platform and business strategy."},
-                {icon: Users, title: "Leadership conversations",
-                 text: "Request a meeting with our team."},
-                {icon: ShieldCheck, title: "Responsible information sharing",
-                 text: "Private materials are subject to review and authorization."},
-              ].map(({icon: Icon, title, text}) => (
-                <div className={styles.contactFeature} key={title}>
-                  <Icon size={25}/>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
-
-              <p className={styles.note}>
-                Do not submit banking information, identity documents,
-                passwords or other sensitive financial information.
-              </p>
-            </aside>
-
-            <InvestorInquiryForm />
-          </div>
-        </section>
-
-        <div className={styles.disclaimer}>
-          Submitting an inquiry does not constitute an investment
-          commitment, securities offering or approval of investor access.
+export default function Contact() {
+  return <Page topic="contact">
+    <div className={s.mast}>
+      <div className={s.wrap}>
+        <Link className={s.back} href="/investors"><ArrowLeft size={17} aria-hidden="true" />Investor Relations</Link>
+        <div className={s.contactTitle}>
+          <p className={s.eyebrow}>Contact Investor Relations</p>
+          <h1>Connect with <em>our team.</em></h1>
         </div>
       </div>
-    </MarketingLayout>
-  );
+    </div>
+    <div className={s.wrap}>
+      <section className={s.contactGrid}>
+        <div>
+          <Art scene="contact" priority />
+          <h2>Investor inquiries</h2>
+          <p>Ask about the company, request materials or arrange a conversation with our leadership team.</p>
+          <aside className={s.reminder}>
+            <ShieldCheck aria-hidden="true" size={25} />
+            <div>
+              <h3>Protect your information</h3>
+              <p>Do not submit banking information, identity documents, passwords or other sensitive financial information. Private materials are subject to review and authorization.</p>
+            </div>
+          </aside>
+          <Action href="/investors/faq">Read investor FAQs</Action>
+        </div>
+        <div className={s.form}><InvestorInquiryForm /></div>
+      </section>
+    </div>
+  </Page>;
 }
