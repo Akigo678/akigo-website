@@ -15,6 +15,7 @@ const footerColumns = [
       { label: "Careers", href: "/careers" },
       { label: "Press", href: "/press" },
       { label: "Newsroom", href: "/newsroom" },
+      { label: "Investor Relations", href: "/investors" },
       { label: "Launch Markets", href: "/launch-markets" },
     ],
   },
