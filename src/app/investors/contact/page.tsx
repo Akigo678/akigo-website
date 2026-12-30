@@ -2,6 +2,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Action, Art, investorMetadata, Page } from "../InvestorArt";
 import InvestorInquiryForm from "./InvestorInquiryForm";
+import { InvestorNavigation } from "../InvestorNavigation";
 import s from "../art.module.css";
 
 export const metadata = investorMetadata("contact", "Contact Investor Relations",
@@ -18,6 +19,7 @@ export default function Contact() {
         </div>
       </div>
     </div>
+    <InvestorNavigation current="contact" />
     <div className={s.wrap}>
       <section className={s.contactGrid}>
         <div>

@@ -1,21 +1,24 @@
-import { Card, Detail, investorMetadata } from "../InvestorArt";
+import { Action, Card, Detail, investorMetadata } from "../InvestorArt";
 import s from "../art.module.css";
 
 export const metadata = investorMetadata("business-model", "Business model",
-  "How completed rides, delivery fees, business arrangements and longer trips fit into AkiGO’s revenue model.", "business");
+  "See how AkiGO connects riders, drivers, local merchants and organizations for rides, deliveries and longer trips.", "business");
 
 export default function BusinessModel() {
   return (
     <Detail topic="business-model" label="Business model" scene="business"
-      title={<>How AkiGO plans to <em>earn revenue.</em></>}
-      intro="AkiGO is developing complementary revenue streams across transportation, delivery and services for businesses.">
+      title={<>One network for <em>rides and deliveries.</em></>}
+      intro="AkiGO connects people and businesses with drivers. The type of trip determines how a customer requests service, how we arrange pickup and how we set a price.">
       <section className={s.section}>
-        <div className={s.sectionHead}><h2>Four sources of potential revenue</h2></div>
+        <div className={s.sectionHead}>
+          <h2>How customers use AkiGO</h2>
+          <Action href="/investors/revenue">How we earn revenue</Action>
+        </div>
         <div className={s.cardGrid}>
-          <Card scene="rides" title="Rideshare" href="/ride">The platform can earn a share of each completed fare after driver compensation and applicable trip costs.</Card>
-          <Card scene="delivery" title="Local delivery" href="/deliver">Delivery fees cover coordination of meals, packages and other goods. Our proposed restaurant model charges 0% commission on food sales.</Card>
-          <Card scene="corporate" title="Corporate transportation" href="/business">Arrangements for employee, client and guest travel could generate recurring revenue as organizations book trips.</Card>
-          <Card scene="distance" title="Long-distance transportation" href="/long-distance-quote">We quote longer journeys based on the route, the traveler’s requirements and driver availability.</Card>
+          <Card scene="rides" title="Rideshare" href="/ride">Riders choose a pickup and destination, review the fare and request a ride. A driver who accepts the trip meets them at the pickup point.</Card>
+          <Card scene="delivery" title="Local delivery" href="/deliver">Restaurants and shops can arrange delivery for an order they already sold. The merchant prepares the order and a driver takes it to the customer.</Card>
+          <Card scene="corporate" title="Business transportation" href="/business">Organizations can coordinate travel for employees, guests and clients. A business may need a single pickup or regular trips around shift changes.</Card>
+          <Card scene="distance" title="Long-distance rides" href="/long-distance-quote">Travelers share their route, timing and vehicle needs in advance. We review availability before quoting a fare for the traveler to consider.</Card>
         </div>
         <p className={s.caption}>Pricing and availability depend on the market, service requirements and applicable agreements.</p>
       </section>

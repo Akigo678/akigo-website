@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
+import { InvestorNavigation } from "./InvestorNavigation";
+import { topics, type InvestorTopic } from "./investorTopics";
 import s from "./art.module.css";
 
 const captions = {
@@ -23,15 +25,9 @@ const captions = {
   founder: "Sunday Akinnusi, founder of AkiGO.",
 };
 type Scene = keyof typeof captions;
-const sections = [
-  ["overview", "Company overview"], ["business-model", "Business model"],
-  ["growth", "Growth strategy"], ["leadership", "Leadership"],
-  ["resources", "Resources"], ["faq", "FAQ"], ["contact", "Contact"],
-] as const;
-type Topic = typeof sections[number][0];
 export const contact = "/investors/contact";
 
-export function investorMetadata(topic: Topic | "home", title: string, description: string, scene: Scene): Metadata {
+export function investorMetadata(topic: InvestorTopic, title: string, description: string, scene: Scene): Metadata {
   const url = topic === "home" ? "/investors" : "/investors/" + topic;
   return {
     title, description, alternates: { canonical: url },
@@ -102,22 +98,31 @@ export function Questions({ short = false }: { short?: boolean }) {
   </div>;
 }
 
-function NextLinks({ current }: { current: Topic }) {
-  return <nav className={s.nextLinks} aria-label="More investor pages">
-    {sections.filter(([path]) => path !== current).map(([path, title]) => (
-      <Link href={"/investors/" + path} key={path}>{title}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-    ))}
-  </nav>;
+function NextLinks({ current }: { current: Exclude<InvestorTopic, "home"> }) {
+  const pages = [...topics, ["faq", "Investor FAQ", "faq"]] as const;
+  const index = pages.findIndex(([slug]) => slug === current);
+  const prev = pages[index - 1];
+  const next = pages[index + 1];
+  return (
+    <nav className={s.nextLinks} aria-label="More investor pages">
+      <Link href={prev ? "/investors/" + prev[0] : "/investors"}>
+        <ArrowLeft size={17} aria-hidden="true" />{prev ? prev[1] : "Investor Relations"}
+      </Link>
+      <Link href={next ? "/investors/" + next[0] : "/investors"}>
+        {next ? next[1] : "Investor Relations"}<ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    </nav>
+  );
 }
 
-export function Page({ topic, children }: { topic: Topic | "home"; children: ReactNode }) {
+export function Page({ topic, children }: { topic: InvestorTopic; children: ReactNode }) {
   return <MarketingLayout>
     <div data-investor-art={topic} className={s.page}>
       {children}
       <div className={s.wrap}>
         {topic !== "home" && <NextLinks current={topic} />}
         {topic !== "contact" && (
-          <section className={s.invite} id="connect">
+          <section className={s.invite}>
             <div>
               <p className={s.eyebrow}>Get in touch</p>
               <h2>Connect with our team.</h2>
@@ -137,7 +142,7 @@ export function Page({ topic, children }: { topic: Topic | "home"; children: Rea
 }
 
 export function Detail({ topic, label, title, intro, scene, children }: {
-  topic: Exclude<Topic, "contact">; label: string; title: ReactNode; intro: string; scene: Scene; children: ReactNode;
+  topic: Exclude<InvestorTopic, "home" | "contact">; label: string; title: ReactNode; intro: string; scene: Scene; children: ReactNode;
 }) {
   return (
     <Page topic={topic}>
@@ -156,6 +161,7 @@ export function Detail({ topic, label, title, intro, scene, children }: {
           </div>
         </div>
       </div>
+      <InvestorNavigation current={topic} />
       <div className={s.wrap}>
         {children}
       </div>
