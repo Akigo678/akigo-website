@@ -35,8 +35,21 @@ export default function LongDistanceQuotePage() {
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.66)_0%,rgba(0,0,0,.44)_37%,rgba(0,0,0,.12)_69%,rgba(0,0,0,0)_100%)]" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/25 via-transparent to-transparent" />
           </div>
-          <div className="site-container py-16 sm:py-24">
-            <Link href="/ride" className="inline-flex items-center gap-2 text-sm font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.9)] hover:text-[#96ed08]"><ArrowLeft size={16} /> Back to Rides</Link>
+          <div className="site-container pb-16 pt-6 sm:pb-24 sm:pt-8">
+            <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
+              <Link href="/ride" className="inline-flex items-center gap-2 text-sm font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.9)] hover:text-[#96ed08]"><ArrowLeft size={16} /> Back to Rides</Link>
+              {process.env.AKIGO_WEBSITE_QUOTE_LINK_ENABLED === "1" && (
+                <aside aria-label="Existing quote" data-existing-quote="intro-v1"
+                  className="flex max-w-full flex-col items-start gap-x-2 sm:flex-row sm:flex-wrap sm:items-center rounded-xl border border-white/15 bg-black/75 px-4 text-sm leading-5 text-white shadow-sm backdrop-blur-sm">
+                  <span className="pt-3 sm:pt-0">Already requested a one-way quote?</span>
+                  <a href="/long-distance-quote/link"
+                    className="inline-flex min-h-11 items-center gap-1.5 py-2 font-bold text-[#b3ff50] underline decoration-[#b3ff50]/60 underline-offset-4 hover:text-white focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    Link your quote in AkiGO Rider
+                    <svg aria-hidden="true" className="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+                  </a>
+                </aside>
+              )}
+            </div>
             <div className="mt-10 max-w-[760px]">
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#b3ff50] drop-shadow-[0_2px_5px_rgba(0,0,0,.95)]">AkiGO Long-Distance Quotes</p>
                 <h1 className="font-display mt-6 max-w-3xl text-5xl font-extrabold leading-[.98] tracking-[-.06em] drop-shadow-[0_3px_12px_rgba(0,0,0,.9)] sm:text-6xl lg:text-7xl">
